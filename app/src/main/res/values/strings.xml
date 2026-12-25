@@ -925,11 +925,13 @@
         <item>Stones(st)</item>
         <item>Tons(US)</item>
         <item>Tons(UK)</item>
-        <item>Catties(斤)</item>
+        <item>Catties(Taiwan 台斤)</item>
         <item>Grains(gr)</item>
         <item>Gigagrams(Gg)</item>
         <item>Teragrams(Tg)</item>
         <item>Petagrams(Pg)</item>
+        <item>Catties(China 市斤)</item>
+        <item>Catties(Hong Kong 司馬斤)</item>
     </string-array>
 
     <string-array name="temperaturelist">

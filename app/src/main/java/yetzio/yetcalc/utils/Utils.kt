@@ -1,5 +1,7 @@
 package yetzio.yetcalc.utils
 
+import java.util.Locale
+import android.content.res.Configuration
 import android.animation.Animator
 import android.animation.ObjectAnimator
 import android.content.ClipData
@@ -146,22 +148,23 @@ fun Context.copyToClipboard(str: String){
     }
 }
 
+private val UNIT_NAMES = mapOf(
+    UnitType.CURRENCY to R.array.currencies_one, UnitType.ANGLE to R.array.anglelist, UnitType.AREA to R.array.arealist,
+    UnitType.DATA to R.array.datalist, UnitType.ENERGY to R.array.energylist, UnitType.LENGTH to R.array.lengthlist,
+    UnitType.POWER to R.array.powerlist, UnitType.PRESSURE to R.array.pressurelist, UnitType.SPEED to R.array.speedlist,
+    UnitType.TEMPERATURE to R.array.temperaturelist, UnitType.TIME to R.array.timelist,
+    UnitType.VOLUME to R.array.volumelist, UnitType.WEIGHT to R.array.weightormasslist
+)
+
 fun Context.getUnitsList(unitType: UnitType) : ArrayList<String>{
-    return when(unitType){
-        UnitType.CURRENCY -> resources.getStringArray(R.array.currencies_one).toCollection(ArrayList())
-        UnitType.ANGLE -> resources.getStringArray(R.array.anglelist).toCollection(ArrayList())
-        UnitType.AREA -> resources.getStringArray(R.array.arealist).toCollection(ArrayList())
-        UnitType.DATA -> resources.getStringArray(R.array.datalist).toCollection(ArrayList())
-        UnitType.ENERGY -> resources.getStringArray(R.array.energylist).toCollection(ArrayList())
-        UnitType.LENGTH -> resources.getStringArray(R.array.lengthlist).toCollection(ArrayList())
-        UnitType.POWER -> resources.getStringArray(R.array.powerlist).toCollection(ArrayList())
-        UnitType.PRESSURE -> resources.getStringArray(R.array.pressurelist).toCollection(ArrayList())
-        UnitType.SPEED -> resources.getStringArray(R.array.speedlist).toCollection(ArrayList())
-        UnitType.TEMPERATURE -> resources.getStringArray(R.array.temperaturelist).toCollection(ArrayList())
-        UnitType.TIME -> resources.getStringArray(R.array.timelist).toCollection(ArrayList())
-        UnitType.VOLUME -> resources.getStringArray(R.array.volumelist).toCollection(ArrayList())
-        UnitType.WEIGHT -> resources.getStringArray(R.array.weightormasslist).toCollection(ArrayList())
-    }
+    val id = UNIT_NAMES.getValue(unitType)
+    val names = resources.getStringArray(id).toCollection(ArrayList())
+
+    // A translation can lack the newest units, which are at the end
+    val config = Configuration(resources.configuration)
+    config.setLocale(Locale.ENGLISH)
+    names.addAll(createConfigurationContext(config).resources.getStringArray(id).drop(names.size))
+    return names
 }
 
 fun doesChipGroupContain(chipGroup: ChipGroup, chipId: Int): Boolean {

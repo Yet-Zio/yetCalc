@@ -89,8 +89,6 @@ class CurrencyFragment : Fragment() {
 
     private var dateText: TextView? = null
 
-    private var convRate = 0f
-
     private val ratesMutex = Mutex()
     private var loadedRates: Pair<String, JSONObject>? = null
 
@@ -286,6 +284,11 @@ class CurrencyFragment : Fragment() {
         }
     }
 
+    // Rates have about 8 digits, more would only look exact
+    private fun formatConverted(value: BigDecimal): String {
+        return value.round(MathContext(12)).stripTrailingZeros().toPlainString()
+    }
+
     private fun fetchApiResults(id: Int){
         val lowerConv = pViewModel._secondcur.value?.lowercase() ?: return
         val baseCur = pViewModel._firstcur.value?.lowercase() ?: return
@@ -293,11 +296,11 @@ class CurrencyFragment : Fragment() {
 
         mCoroutineScope.launch {
             try {
-                convRate = loadRates(baseCur, version, lowerConv).getDouble(lowerConv).toFloat()
+                val rate = BigDecimal.valueOf(loadRates(baseCur, version, lowerConv).getDouble(lowerConv))
 
                 when(id){
                     R.id.firstConvField -> {
-                        val res = ((firstConvTV.text.toString().toFloat()) * convRate).toString()
+                        val res = formatConverted(BigDecimal(firstConvTV.text.toString()) * rate)
 
                         if(res != secondConvTV.text.toString()){
                             secondConvTV.removeTextChangedListener(secondTextWatcher)
@@ -308,7 +311,7 @@ class CurrencyFragment : Fragment() {
                         }
                     }
                     R.id.secondConvField -> {
-                        val res = ((secondConvTV.text.toString().toFloat()) / convRate).toString()
+                        val res = formatConverted(BigDecimal(secondConvTV.text.toString()).divide(rate, MathContext.DECIMAL64))
                         if(res != firstConvTV.text.toString()){
                             firstConvTV.removeTextChangedListener(firstTextWatcher)
                             dateText?.removeTextChangedListener(dateConvWatcher)
@@ -450,7 +453,7 @@ class CurrencyFragment : Fragment() {
                 val converted = rate?.let { amount.multiply(BigDecimal.valueOf(it)) }
 
                 row.findViewById<MaterialTextView>(R.id.currencyAmount).text = converted?.let { formatAmount(it) } ?: "–"
-                row.setTag(R.id.currencyAmount, converted?.round(MathContext(12))?.stripTrailingZeros()?.toPlainString())
+                row.setTag(R.id.currencyAmount, converted?.let { formatConverted(it) })
             }
         }
     }

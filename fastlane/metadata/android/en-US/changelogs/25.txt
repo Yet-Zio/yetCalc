@@ -1,6 +1,6 @@
 New:
 - Date & time mode
-- Quick Settings tile
+- Quick tile
 - 4(5) and 2pi without ×
 - Fractions for decimal results
 - Delete single history entries
@@ -13,9 +13,9 @@ Changed:
 - Exact results: 70% is 0.7
 - 200-10% is now 180
 - A number typed after = starts a new calculation
-- Clear error messages
 
 Fixed:
+- Wrong or rounded unit conversions
 - Currency converter crash
 - Keys and text fit all screens
 - Keyboard popping up

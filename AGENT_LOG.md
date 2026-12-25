@@ -2,6 +2,32 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issue #54
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- `component/Units.kt` has the exact size of every unit in one table and replaces `UnitConv.kt`. Results are calculated with fractions
+  and only rounded for display.
+- `UnitFragment` replaces 12 fragments with the same code. It converts from the field that was typed in last and keeps the text on
+  rotation. Temperatures, power and angles can be negative.
+- Wrong before: dBm (it is a logarithm), angles (pi was 3.14), fortnights, years, binary data sizes, ounces, grains, tons, acres, knots
+  and others with rounded factors. Inches, feet and yards were cut to 4 decimals.
+- The Chinese list called the 600 g catty the one of 500 g. There are now separate catties for Taiwan, China and Hong Kong.
+- `getUnitsList()` adds units that a translation does not have yet. Choosing one of those and changing the language caused a crash.
+- Currency amounts are calculated with decimals instead of `Float`.
+
+**Checked**
+
+- `UnitsTest` checks units against their definitions, using the names from `strings.xml`. All old and new factors were compared once, and
+  every difference was explained.
+- Typing in both fields, swapping, changing units, rotation and Chinese on an Android 15 emulator.
+
+**Good to know**
+
+- Add units at the end of the list in `strings.xml` and in `Units.kt`. Positions are saved.
+
 ## 2026-12-25: Issue #138
 
 **Model:** Claude Opus 5.6

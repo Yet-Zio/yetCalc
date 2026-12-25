@@ -2,6 +2,7 @@ package yetzio.yetcalc.component
 
 import android.content.Context
 import android.content.SharedPreferences
+import yetzio.yetcalc.enums.UnitType
 
 object SharedPrefs {
     // CONFIG
@@ -114,6 +115,22 @@ object SharedPrefs {
     const val KEY_ENABLED_GROUPS = "enabled_groups"
     const val KEY_DISABLED_GROUPS = "disabled_groups"
 }
+
+/** The keys of the first and second unit of each group. */
+val UNIT_POSITION_KEYS = mapOf(
+    UnitType.ANGLE to Pair(SharedPrefs.ANGLE_FIRST, SharedPrefs.ANGLE_SECOND),
+    UnitType.AREA to Pair(SharedPrefs.AREA_FIRST, SharedPrefs.AREA_SECOND),
+    UnitType.DATA to Pair(SharedPrefs.DATA_FIRST, SharedPrefs.DATA_SECOND),
+    UnitType.ENERGY to Pair(SharedPrefs.ENERGY_FIRST, SharedPrefs.ENERGY_SECOND),
+    UnitType.LENGTH to Pair(SharedPrefs.LENGTH_FIRST, SharedPrefs.LENGTH_SECOND),
+    UnitType.POWER to Pair(SharedPrefs.POWER_FIRST, SharedPrefs.POWER_SECOND),
+    UnitType.PRESSURE to Pair(SharedPrefs.PRESSURE_FIRST, SharedPrefs.PRESSURE_SECOND),
+    UnitType.SPEED to Pair(SharedPrefs.SPEED_FIRST, SharedPrefs.SPEED_SECOND),
+    UnitType.TEMPERATURE to Pair(SharedPrefs.TEMPERATURE_FIRST, SharedPrefs.TEMPERATURE_SECOND),
+    UnitType.TIME to Pair(SharedPrefs.TIME_FIRST, SharedPrefs.TIME_SECOND),
+    UnitType.VOLUME to Pair(SharedPrefs.VOLUME_FIRST, SharedPrefs.VOLUME_SECOND),
+    UnitType.WEIGHT to Pair(SharedPrefs.WEIGHT_FIRST, SharedPrefs.WEIGHT_SECOND)
+)
 
 fun Context.getDefSharedPrefs() : SharedPreferences{
     return getSharedPreferences(SharedPrefs.PREF_NAME, SharedPrefs.MODE)

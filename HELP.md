@@ -130,7 +130,11 @@
 
     The rate sources don't have data for every date, especially older ones. Try a more recent date.
 
-9. Can I see an amount in several currencies at once?
+9. How long are a month and a year?
+
+    A year has 365 days and a month is a twelfth of a year, about 30.42 days.
+
+10. Can I see an amount in several currencies at once?
 
     Yes. Scroll down to More currencies and tap Add. The list shows the amount from the first field in every currency you added. Tap a currency to copy its amount, or ✕ to remove it.
 

@@ -30,20 +30,7 @@ private val CHOICES = mapOf(
         listOf(SharedPrefs.YOUSTYLE1, SharedPrefs.YOUSTYLE2, SharedPrefs.YOUSTYLE3, SharedPrefs.YOUSTYLE4)
 )
 
-private val UNIT_POSITIONS = mapOf(
-    SharedPrefs.ANGLE_FIRST to UnitType.ANGLE, SharedPrefs.ANGLE_SECOND to UnitType.ANGLE,
-    SharedPrefs.AREA_FIRST to UnitType.AREA, SharedPrefs.AREA_SECOND to UnitType.AREA,
-    SharedPrefs.DATA_FIRST to UnitType.DATA, SharedPrefs.DATA_SECOND to UnitType.DATA,
-    SharedPrefs.ENERGY_FIRST to UnitType.ENERGY, SharedPrefs.ENERGY_SECOND to UnitType.ENERGY,
-    SharedPrefs.LENGTH_FIRST to UnitType.LENGTH, SharedPrefs.LENGTH_SECOND to UnitType.LENGTH,
-    SharedPrefs.POWER_FIRST to UnitType.POWER, SharedPrefs.POWER_SECOND to UnitType.POWER,
-    SharedPrefs.PRESSURE_FIRST to UnitType.PRESSURE, SharedPrefs.PRESSURE_SECOND to UnitType.PRESSURE,
-    SharedPrefs.SPEED_FIRST to UnitType.SPEED, SharedPrefs.SPEED_SECOND to UnitType.SPEED,
-    SharedPrefs.TEMPERATURE_FIRST to UnitType.TEMPERATURE, SharedPrefs.TEMPERATURE_SECOND to UnitType.TEMPERATURE,
-    SharedPrefs.TIME_FIRST to UnitType.TIME, SharedPrefs.TIME_SECOND to UnitType.TIME,
-    SharedPrefs.VOLUME_FIRST to UnitType.VOLUME, SharedPrefs.VOLUME_SECOND to UnitType.VOLUME,
-    SharedPrefs.WEIGHT_FIRST to UnitType.WEIGHT, SharedPrefs.WEIGHT_SECOND to UnitType.WEIGHT
-)
+private val UNIT_POSITIONS = UNIT_POSITION_KEYS.flatMap { (type, keys) -> keys.toList().map { it to type } }.toMap()
 
 private val UNIT_GROUPS = "Currency,Length,Volume,Area,Weight/Mass,Temperature,Speed,Power,Energy,Pressure,Time,Angle,Data".split(",")
 
