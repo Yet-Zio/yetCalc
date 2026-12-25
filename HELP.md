@@ -143,6 +143,11 @@
     Yes, in every group except currency. Tap a unit to open the list, then Add your own unit. Enter a name and its size in a unit that already exists, for example 1 smoot = 1.7018 metres.
     Your units are at the top of the list, where you can also edit or delete them.
 
+12. Can I convert cups of flour to grams?
+
+    Yes, in the Ingredients group. Tap the ingredient to choose another one, then enter the volume or the weight.
+    The densities are averages. How tightly something is packed makes a difference, so you can change the density of each ingredient.
+
 ## Programmer
 
 (no issue encountered thus far)

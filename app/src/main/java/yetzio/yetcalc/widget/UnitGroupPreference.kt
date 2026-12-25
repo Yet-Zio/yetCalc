@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.RecyclerView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.adapters.UnitGroupAdapter
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.disabledUnitGroups
+import yetzio.yetcalc.component.enabledUnitGroups
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.models.UnitGroup
 
@@ -20,8 +22,6 @@ class UnitGroupPreference(context: Context, attrs: AttributeSet) : Preference(co
     private lateinit var enabledAdapter: UnitGroupAdapter
     private lateinit var disabledAdapter: UnitGroupAdapter
     private val sharedPrefs = context.getDefSharedPrefs()
-
-    private val deflist = "Currency,Length,Volume,Area,Weight/Mass,Temperature,Speed,Power,Energy,Pressure,Time,Angle,Data"
 
     private val enabledGroups = mutableListOf<UnitGroup>()
     private val disabledGroups = mutableListOf<UnitGroup>()
@@ -73,27 +73,11 @@ class UnitGroupPreference(context: Context, attrs: AttributeSet) : Preference(co
     }
 
     private fun loadUnitGroups(){
-        val enabledGroupNames = sharedPrefs.getString(SharedPrefs.KEY_ENABLED_GROUPS, deflist)
-        val disabledGroupNames = sharedPrefs.getString(SharedPrefs.KEY_DISABLED_GROUPS, "")
-
-        val enabledGroupList = enabledGroupNames?.split(",") ?: listOf()
-        val disabledGroupList = disabledGroupNames?.split(",") ?: listOf()
-
-        if (enabledGroupList.isNotEmpty()) {
-            enabledGroupList.forEach { enabledGroupName ->
-                if (enabledGroupName.isNotEmpty()) {
-                    enabledGroups.add(UnitGroup(enabledGroupName, true))
-                }
-            }
-        }
-
-        if (disabledGroupList.isNotEmpty()) {
-            disabledGroupList.forEach { disabledGroupName ->
-                if (disabledGroupName.isNotEmpty()) {
-                    disabledGroups.add(UnitGroup(disabledGroupName, false))
-                }
-            }
-        }
+        // The view can be bound more than once
+        enabledGroups.clear()
+        disabledGroups.clear()
+        sharedPrefs.enabledUnitGroups().mapTo(enabledGroups) { UnitGroup(it, true) }
+        sharedPrefs.disabledUnitGroups().mapTo(disabledGroups) { UnitGroup(it, false) }
     }
 
     private fun setupRecyclerViews(holder: PreferenceViewHolder) {

@@ -2,6 +2,24 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issue #124
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Ingredients group in the converter: volume to weight and back for 29 ingredients, with a density that can be changed
+  (`component/Ingredients.kt`, `IngredientsFragment.kt`).
+- `component/UnitGroups.kt` has the only list of groups. Groups that are new in a version are added for users with a saved order.
+
+**Checked**
+
+- Unit tests, and typing in both amounts, changing the density, rotation, a small screen and a large font on an Android 15 emulator.
+
+**Good to know**
+
+- Densities are rounded averages, so results are shown with 5 digits.
+
 ## 2026-12-25: Issues #18 and #24
 
 **Model:** Claude Opus 5.6

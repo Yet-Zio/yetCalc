@@ -53,7 +53,7 @@ class BackupTest {
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":0.5"))
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.PRECKEY}\":\"abc\""))
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.THEMEKEY}\":{\"a\":1}"))
-        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.KEY_ENABLED_GROUPS}\":\"Length\""))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.KEY_ENABLED_GROUPS}\":\"Length,Length\""))
         assertEquals(mapOf(SharedPrefs.CURRENCY_LIST to "USD"), settings("\"${SharedPrefs.CURRENCY_LIST}\":\"USD,XXX,USD\""))
     }
 

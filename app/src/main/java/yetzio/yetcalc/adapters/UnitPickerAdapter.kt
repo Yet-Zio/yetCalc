@@ -18,8 +18,8 @@ class PickerItem(
 
 class UnitPickerAdapter(
     private val onPicked: (PickerItem) -> Unit,
-    private val onPin: (PickerItem) -> Unit,
-    private val onEdit: (CustomUnit) -> Unit
+    private val onPin: ((PickerItem) -> Unit)? = null,
+    private val onEdit: (CustomUnit) -> Unit = {}
 ) : RecyclerView.Adapter<UnitPickerAdapter.ViewHolder>() {
     private var items = listOf<PickerItem>()
 
@@ -53,7 +53,8 @@ class UnitPickerAdapter(
 
         holder.itemView.setOnClickListener { onPicked(item) }
         holder.editButton.setOnClickListener { item.custom?.let(onEdit) }
-        holder.pinButton.setOnClickListener { onPin(item) }
+        holder.pinButton.isVisible = onPin != null
+        holder.pinButton.setOnClickListener { onPin?.invoke(item) }
     }
 }
 

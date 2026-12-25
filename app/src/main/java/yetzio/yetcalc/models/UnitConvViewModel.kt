@@ -9,6 +9,9 @@ class UnitConvViewModel: ViewModel(){
     /** The last typed text of each group, and if it is in the second field. */
     val typed = mutableMapOf<UnitType, Pair<String, Boolean>>()
 
+    /** The last typed amount of the ingredient, and if it is the weight. */
+    var typedIngredient = Pair("", false)
+
     private val positions = mutableMapOf<Pair<UnitType, Boolean>, MutableLiveData<Int>>()
 
     /** The id of the first or second unit of [type]. */

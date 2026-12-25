@@ -30,9 +30,8 @@ private val CHOICES = mapOf(
         listOf(SharedPrefs.YOUSTYLE1, SharedPrefs.YOUSTYLE2, SharedPrefs.YOUSTYLE3, SharedPrefs.YOUSTYLE4)
 )
 
-private val UNIT_POSITIONS = UNIT_POSITION_KEYS.flatMap { (type, keys) -> keys.toList().map { it to type } }.toMap()
-
-private val UNIT_GROUPS = "Currency,Length,Volume,Area,Weight/Mass,Temperature,Speed,Power,Energy,Pressure,Time,Angle,Data".split(",")
+private val UNIT_POSITIONS = UNIT_POSITION_KEYS.flatMap { (type, keys) -> keys.toList().map { it to type } }.toMap() +
+    mapOf(SharedPrefs.INGREDIENT_VOLUME to UnitType.VOLUME, SharedPrefs.INGREDIENT_WEIGHT to UnitType.WEIGHT)
 
 /** The [history] is null if the backup has none. */
 class Backup(val settings: Map<String, Any>, val pins: Map<UnitType, List<String>>, val history: List<HistoryItem>?)
@@ -46,7 +45,8 @@ class Backup(val settings: Map<String, Any>, val pins: Map<UnitType, List<String
 class BackupFormat(private val currencies: List<String>, private val names: Map<String, Map<String, String>>) {
     val keys = SWITCHES + CHOICES.keys + UNIT_POSITIONS.keys + names.keys + listOf(
         SharedPrefs.CURRENCY_FIRST, SharedPrefs.CURRENCY_SECOND, SharedPrefs.CURRENCY_LIST,
-        SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS, SharedPrefs.CUSTOM_UNITS
+        SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS, SharedPrefs.CUSTOM_UNITS,
+        SharedPrefs.INGREDIENT, SharedPrefs.INGREDIENT_DENSITIES
     )
 
     fun write(backup: Backup): String {
@@ -102,6 +102,8 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
             val unitType = UNIT_POSITIONS[key]
             when {
                 key in SWITCHES -> if (value.isBoolean) settings[key] = value.asBoolean
+                key == SharedPrefs.INGREDIENT ->
+                    value.asString.toIntOrNull()?.takeIf { it in INGREDIENTS.indices }?.let { settings[key] = it }
                 unitType != null ->
                     value.asString.toIntOrNull()?.let { settings[key] = it }
                 value.isString -> readText(key, value.asString)?.let { settings[key] = it }
@@ -112,10 +114,10 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
         val customUnits = customUnits(settings)
         settings.entries.removeAll { (key, id) -> UNIT_POSITIONS[key]?.let { !exists(it, id as Int, customUnits) } == true }
 
-        // Each group has to be in one of the two lists, or it could not be turned on again
+        // Groups that are in neither list, because the file is older, are shown
         val groups = listOf(SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS)
         val names = groups.flatMap { (settings[it] as? String).orEmpty().split(",") }.filter { it.isNotEmpty() }
-        if (names.sorted() != UNIT_GROUPS.sorted()) settings -= groups.toSet()
+        if (!UNIT_GROUPS.containsAll(names) || names.distinct().size != names.size) settings -= groups.toSet()
         return settings
     }
 
@@ -125,6 +127,7 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
             in CHOICES -> value.takeIf { it in CHOICES.getValue(key) }
             SharedPrefs.CURRENCY_FIRST, SharedPrefs.CURRENCY_SECOND -> value.takeIf { it in currencies }
             SharedPrefs.CURRENCY_LIST -> value.split(",").filter { it in currencies }.distinct().joinToString(",")
+            SharedPrefs.INGREDIENT_DENSITIES -> writeDensities(parseDensities(value))
             SharedPrefs.CUSTOM_UNITS -> writeCustomUnits(parseCustomUnits(value))
             else -> value
         }

@@ -1277,6 +1277,42 @@
 
     <string name="appctgtitle">App</string>
 
+    <string name="ingredient">Ingredient</string>
+    <string name="density">Density</string>
+    <string name="density_reset">Reset</string>
+    <string name="density_hint">An average. Change it if yours is packed looser or tighter.</string>
+    <string-array name="ingredients">
+        <item>Water</item>
+        <item>Milk</item>
+        <item>Cream</item>
+        <item>Yogurt</item>
+        <item>Sour cream</item>
+        <item>Vegetable oil</item>
+        <item>Olive oil</item>
+        <item>Butter</item>
+        <item>Honey</item>
+        <item>Maple syrup</item>
+        <item>Flour</item>
+        <item>Whole wheat flour</item>
+        <item>Semolina</item>
+        <item>Corn starch</item>
+        <item>Ground almonds</item>
+        <item>Sugar</item>
+        <item>Brown sugar (packed)</item>
+        <item>Powdered sugar</item>
+        <item>Cocoa powder</item>
+        <item>Chocolate chips</item>
+        <item>Salt</item>
+        <item>Baking powder</item>
+        <item>Baking soda</item>
+        <item>Dry yeast</item>
+        <item>Rice (uncooked)</item>
+        <item>Rolled oats</item>
+        <item>Breadcrumbs</item>
+        <item>Grated cheese</item>
+        <item>Peanut butter</item>
+    </string-array>
+
     <string name="custom_unit_add">Add your own unit</string>
     <string name="custom_unit_edit">Edit unit</string>
     <string name="custom_unit_name">Name</string>

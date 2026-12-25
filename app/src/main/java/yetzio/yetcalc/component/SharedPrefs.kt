@@ -42,6 +42,12 @@ object SharedPrefs {
     // CONVERTER - Units added by the user
     const val CUSTOM_UNITS = "customunits"
 
+    // CONVERTER - Ingredients
+    const val INGREDIENT = "ingredient"
+    const val INGREDIENT_VOLUME = "ingredientvolume"
+    const val INGREDIENT_WEIGHT = "ingredientweight"
+    const val INGREDIENT_DENSITIES = "ingredientdensities"
+
     // CONVERTER - Angle
     const val ANGLE_FIRST = "angleft"
     const val ANGLE_SECOND = "anglesd"

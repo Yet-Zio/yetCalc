@@ -3,6 +3,7 @@ package yetzio.yetcalc.dialogs
 import android.content.Context
 import android.content.DialogInterface
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.EditText
@@ -20,6 +21,7 @@ import yetzio.yetcalc.adapters.PickerItem
 import yetzio.yetcalc.adapters.UnitPickerAdapter
 import yetzio.yetcalc.adapters.UnitPinAdapter
 import yetzio.yetcalc.component.CustomUnit
+import yetzio.yetcalc.component.INGREDIENTS
 import yetzio.yetcalc.component.LinearUnit
 import yetzio.yetcalc.component.UNITS
 import yetzio.yetcalc.component.convertUnit
@@ -64,13 +66,7 @@ fun showUnitPicker(context: Context, type: UnitType, onUnitsChanged: () -> Unit 
     val emptyText: MaterialTextView = view.findViewById(R.id.noUnitsFound)
     val addButton: MaterialButton = view.findViewById(R.id.addUnitButton)
 
-    val dialog = MaterialAlertDialogBuilder(context, R.style.UnitConvDialogTheme)
-        .setView(view)
-        .setBackgroundInsetStart(24)
-        .setBackgroundInsetEnd(24)
-        .setBackgroundInsetTop(32)
-        .setBackgroundInsetBottom(32)
-        .create()
+    val dialog = createPicker(context, view)
 
     var items = pickerItems(context, type)
     lateinit var refresh: () -> Unit
@@ -110,15 +106,8 @@ fun showUnitPicker(context: Context, type: UnitType, onUnitsChanged: () -> Unit 
     searchField.doAfterTextChanged { text ->
         refresh()
         unitList.scrollToPosition(0)
-
-        if (text.isNullOrEmpty()) {
-            searchContainer.setStartIconDrawable(R.drawable.uc_search)
-            searchContainer.setStartIconOnClickListener(null)
-        } else {
-            searchContainer.setStartIconDrawable(R.drawable.uc_back)
-            searchContainer.setStartIconOnClickListener { searchField.setText("") }
-        }
     }
+    setupSearchIcon(searchField, searchContainer)
 
     addButton.isVisible = type != UnitType.CURRENCY
     addButton.setOnClickListener {
@@ -133,6 +122,56 @@ fun showUnitPicker(context: Context, type: UnitType, onUnitsChanged: () -> Unit 
     refresh()
     dialog.show()
     return dialog
+}
+
+private fun createPicker(context: Context, view: View) = MaterialAlertDialogBuilder(context, R.style.UnitConvDialogTheme)
+    .setView(view)
+    .setBackgroundInsetStart(24)
+    .setBackgroundInsetEnd(24)
+    .setBackgroundInsetTop(32)
+    .setBackgroundInsetBottom(32)
+    .create()
+
+/** The icon clears the text while something is typed. */
+private fun setupSearchIcon(field: CalcText, container: TextInputLayout) = field.doAfterTextChanged { text ->
+    if (text.isNullOrEmpty()) {
+        container.setStartIconDrawable(R.drawable.uc_search)
+        container.setStartIconOnClickListener(null)
+    } else {
+        container.setStartIconDrawable(R.drawable.uc_back)
+        container.setStartIconOnClickListener { field.setText("") }
+    }
+}
+
+/** Shows the ingredients to pick one, with the [densities] changed by the user. */
+fun showIngredientPicker(context: Context, densities: Map<Int, String>, onPicked: (Int) -> Unit) {
+    val view = LayoutInflater.from(context).inflate(R.layout.uc_dropsearchdialog, null)
+    val searchField: CalcText = view.findViewById(R.id.unitSearchField)
+    val list: RecyclerView = view.findViewById(R.id.unitsContainer)
+    view.findViewById<View>(R.id.unitPinsContainer).isVisible = false
+    view.findViewById<View>(R.id.addUnitButton).isVisible = false
+
+    val items = context.resources.getStringArray(R.array.ingredients).mapIndexed { position, name ->
+        val ingredient = INGREDIENTS[position]
+        PickerItem(position.toString(), name, "${densities[position] ?: ingredient.density} g/ml", ingredient.icon)
+    }
+
+    val dialog = createPicker(context, view)
+    val adapter = UnitPickerAdapter({ item ->
+        dialog.dismiss()
+        onPicked(item.key.toInt())
+    })
+    list.layoutManager = LinearLayoutManager(context)
+    list.adapter = adapter
+    adapter.show(items)
+
+    searchField.doAfterTextChanged { text ->
+        val found = items.filter { it.title.contains(text.toString().trim(), true) }
+        adapter.show(found)
+        view.findViewById<View>(R.id.noUnitsFound).isVisible = found.isEmpty()
+    }
+    setupSearchIcon(searchField, view.findViewById(R.id.unitSearchFieldContainer))
+    dialog.show()
 }
 
 /** Adds a unit, or edits [unit]. [onChanged] gets the saved unit, or null if it was deleted. */
@@ -178,7 +217,7 @@ private fun showCustomUnitDialog(context: Context, type: UnitType, unit: CustomU
         update()
     }
     listOf(nameField, sizeField, offsetField).forEach { field -> field.doAfterTextChanged { (field.parent.parent as? TextInputLayout)?.error = null; update() } }
-    view.findViewById<android.view.View>(R.id.customUnitOffsetContainer).isVisible = type == UnitType.TEMPERATURE
+    view.findViewById<View>(R.id.customUnitOffsetContainer).isVisible = type == UnitType.TEMPERATURE
     update()
 
     val builder = MaterialAlertDialogBuilder(context, R.style.UnitConvDialogTheme)
