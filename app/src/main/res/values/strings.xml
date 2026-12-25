@@ -1275,6 +1275,26 @@
 
     <string name="appctgtitle">App</string>
 
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_summary">Save your settings to a file or load them</string>
+    <string name="backup_include_history">Include history</string>
+    <string name="backup_include_history_summary">Also save your calculations in the file</string>
+    <string name="backup_save">Save to a file</string>
+    <string name="backup_save_summary">Choose where to save your settings, pinned units and currencies</string>
+    <string name="backup_load">Load from a file</string>
+    <string name="backup_load_summary">Replace your settings with those from a backup</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="backup_save_failed">The backup could not be saved</string>
+    <string name="backup_load_failed">This file is not a yetCalc backup, or it is damaged. Nothing was changed.</string>
+    <string name="backup_confirm">Replace your current settings with the ones from this file?</string>
+    <plurals name="backup_confirm_history">
+        <item quantity="one">It also has %d calculation. It is added to your history, and nothing is removed.</item>
+        <item quantity="other">It also has %d calculations. They are added to your history, and nothing is removed.</item>
+    </plurals>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_settings_only">Settings only</string>
+
     <string name="donatetitle">Donate</string>
     <string name="donatesubtext">Make a difference with your contribution.</string>
 

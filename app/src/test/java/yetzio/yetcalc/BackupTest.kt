@@ -1,0 +1,67 @@
+package yetzio.yetcalc
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+import yetzio.yetcalc.component.Backup
+import yetzio.yetcalc.component.BackupFormat
+import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.enums.UnitType
+import yetzio.yetcalc.models.HistoryItem
+
+class BackupTest {
+    private val units = mapOf(UnitType.CURRENCY to listOf("EUR", "USD", "GBP"), UnitType.LENGTH to listOf("m", "km"))
+    private fun format(dark: String) = BackupFormat(units, mapOf(SharedPrefs.THEMEKEY to mapOf("light" to "Light", "dark" to dark)))
+    private val english = format("Dark")
+
+    private fun settings(json: String) = english.read("""{"app":"yetCalc","format":1,"settings":{$json}}""")!!.settings
+
+    @Test
+    fun keepsEverything() {
+        val settings = mapOf(
+            SharedPrefs.HAPTICKEY to false, SharedPrefs.LENGTH_FIRST to 1, SharedPrefs.TEXTSIZEKEY to "large",
+            SharedPrefs.CURRENCY_LIST to "GBP,EUR", SharedPrefs.THEMEKEY to "Dark"
+        )
+        val history = listOf(HistoryItem("2026-01-02T03:04:05Z", "1<2 \"x\"", "4÷5"))
+        val backup = english.read(english.write(Backup(settings, mapOf(UnitType.LENGTH to listOf("km")), history)))!!
+
+        assertEquals(settings, backup.settings)
+        assertEquals(listOf("km"), backup.pins[UnitType.LENGTH])
+        assertEquals(history, backup.history)
+    }
+
+    @Test
+    fun themeWorksInAnotherLanguage() {
+        val text = english.write(Backup(mapOf(SharedPrefs.THEMEKEY to "Dark"), emptyMap(), null))
+        val backup = format("Sombre").read(text)!!
+        assertEquals("Sombre", backup.settings[SharedPrefs.THEMEKEY])
+        assertNull(backup.history)
+    }
+
+    @Test
+    fun leavesOutPrivateAndUnknownValues() {
+        val text = english.write(Backup(mapOf(SharedPrefs.CALCEXPR to "1+1", "other" to 1), emptyMap(), null))
+        assertEquals(emptyMap<String, Any>(), english.read(text)!!.settings)
+    }
+
+    @Test
+    fun ignoresWrongValues() {
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.HAPTICKEY}\":\"yes\""))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":2"))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":-1"))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":0.5"))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.PRECKEY}\":\"abc\""))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.THEMEKEY}\":{\"a\":1}"))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.KEY_ENABLED_GROUPS}\":\"Length\""))
+        assertEquals(mapOf(SharedPrefs.CURRENCY_LIST to "USD"), settings("\"${SharedPrefs.CURRENCY_LIST}\":\"USD,XXX,USD\""))
+    }
+
+    @Test
+    fun rejectsOtherFiles() {
+        for (text in listOf("", "hello", "[]", "{}", "null", "{\"app\":\"yetCalc\"", "{\"app\":\"other\",\"format\":1,\"settings\":{}}",
+            "{\"app\":\"yetCalc\",\"format\":2,\"settings\":{}}", "{\"app\":\"yetCalc\",\"format\":1}",
+            "{\"app\":\"yetCalc\",\"format\":1,\"settings\":{},\"history\":[{\"time\":\"x\"}]}")) {
+            assertNull(text, english.read(text))
+        }
+    }
+}

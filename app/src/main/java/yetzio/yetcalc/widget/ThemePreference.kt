@@ -245,25 +245,20 @@ class ThemePreference(context: Context, attrs: AttributeSet) : Preference(contex
         applyTheme(theme)
     }
 
-    fun applyThemeAndRecreateActivities(context: Context) {
-        (context as? Activity)?.runOnUiThread {
-            val tracker = (context.applicationContext as YetCalc).activityTracker
-            tracker.recreateAllActivities()
-        }
+    private fun applyTheme(theme: String) = applyTheme(context, theme)
+}
+
+/** Shows the saved [theme] in every open screen. */
+fun applyTheme(context: Context, theme: String) {
+    when (theme) {
+        context.getString(R.string.system_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        context.getString(R.string.light_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        context.getString(R.string.dark_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        context.getString(R.string.abyss_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        context.getString(R.string.materialyou_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
     }
 
-    private fun applyTheme(theme: String) {
-        // Implement the logic to apply the theme based on the selected value
-        when (theme) {
-            context.getString(R.string.system_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-            context.getString(R.string.light_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-            context.getString(R.string.dark_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            context.getString(R.string.abyss_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            context.getString(R.string.materialyou_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-        }
-
-        applyThemeAndRecreateActivities(context)
+    (context as? Activity)?.runOnUiThread {
+        (context.applicationContext as YetCalc).activityTracker.recreateAllActivities()
     }
-
-
 }

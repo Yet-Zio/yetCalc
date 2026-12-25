@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        app:key="backuphistory"
+        app:persistent="false"
+        app:icon="@drawable/round_history_24"
+        app:title="@string/backup_include_history"
+        app:summary="@string/backup_include_history_summary" />
+
+    <Preference
+        app:key="backupsave"
+        app:icon="@drawable/round_upload_file_24"
+        app:title="@string/backup_save"
+        app:summary="@string/backup_save_summary" />
+
+    <Preference
+        app:key="backupload"
+        app:icon="@drawable/round_settings_backup_restore_24"
+        app:title="@string/backup_load"
+        app:summary="@string/backup_load_summary" />
+</androidx.preference.PreferenceScreen>

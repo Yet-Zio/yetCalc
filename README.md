@@ -79,6 +79,8 @@ Theme Changes
 
     <br>
 
+- Settings, pinned units and optionally the history can be saved to a file and loaded again.
+
 - Unit Converter
     - **Currency**: Conversions are handled through [fawazahmed0/currency-api](https://github.com/fawazahmed0/currency-api) and requires an Internet connection. An amount can be shown in several currencies at once.
     - **Length**: Conversions to and from Femtometres, Picometres, Nanometres, Micrometres, Millimetres, Centimetres, Decimetres, Metres, Decametres, Hectometres, Kilometres, Inches, Feet, Yards, Miles, Nautical Miles, Megametres, Gigametres, Terametres, Petametres, Furlongs

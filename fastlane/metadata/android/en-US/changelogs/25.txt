@@ -5,13 +5,13 @@ New:
 - Fractions for decimal results
 - Delete single history entries
 - List of several currencies
+- Backup and restore
 - More currency sources
 - French and Turkish
 
 Changed:
 - Exact results: 70% is 0.7
 - 200-10% is now 180
-- Large numbers shown in full
 - A number typed after = starts a new calculation
 - Clear error messages
 

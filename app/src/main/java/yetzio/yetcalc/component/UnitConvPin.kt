@@ -119,4 +119,10 @@ class UnitConvPin(storeType: UnitType) {
         return resultMap
     }
 
+    fun replacePins(pins: List<String>){
+        ctx?.openFileOutput(store_name, Context.MODE_PRIVATE).use {
+            it?.write(gson.toJson(pins.associateWith { pin -> pin }).toByteArray())
+        }
+    }
+
 }

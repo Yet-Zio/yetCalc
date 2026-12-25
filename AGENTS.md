@@ -66,6 +66,7 @@ For everything else:
 - **Theme and start mode are saved as translated text.** `chosenTheme` and `prefmodekey` hold the value of a string
   resource such as `R.string.dark_theme`. `component/LocalizedPrefs.kt` converts values saved in another language at
   startup. When adding a language, add its tag to the list there.
+- **Backups only contain known settings.** Add every new preference key to `component/Backup.kt`.
 - **= must finish before the next key is handled.** Fast typing breaks otherwise. Use `ResultLoader` for calculations
   instead of starting coroutines directly.
 - **Some strings are used as keys, not only as labels.** Search for usages before changing or removing a string.

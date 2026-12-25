@@ -36,6 +36,12 @@
         app:title="@string/appctgtitle">
 
         <Preference
+            android:key="backup"
+            app:title="@string/backup_title"
+            app:summary="@string/backup_summary"
+            app:icon="@drawable/round_settings_backup_restore_24" />
+
+        <Preference
             app:title="@string/donatetitle"
             app:summary="@string/donatesubtext"
             app:icon="@drawable/round_volunteer_activism_24">

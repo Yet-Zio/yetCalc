@@ -9,23 +9,33 @@ import java.util.Locale
 // Every language the app ships strings for
 private val APP_LANGUAGES = listOf("en-US", "cs", "fr", "ru", "tr", "zh-CN")
 
-private val THEME_NAMES = listOf(
-    R.string.system_theme, R.string.light_theme, R.string.dark_theme,
-    R.string.abyss_theme, R.string.materialyou_theme
+// The fixed names are used in backup files
+private val THEME_NAMES = mapOf(
+    "system" to R.string.system_theme, "light" to R.string.light_theme, "dark" to R.string.dark_theme,
+    "abyss" to R.string.abyss_theme, "materialyou" to R.string.materialyou_theme
 )
 
-private val MODE_NAMES = listOf(R.string.calculator, R.string.converter, R.string.programmer, R.string.date_mode)
+private val MODE_NAMES = mapOf(
+    "calculator" to R.string.calculator, "converter" to R.string.converter,
+    "programmer" to R.string.programmer, "date" to R.string.date_mode
+)
+
+/** The settings that are saved as translated text: the fixed name and the current text of each value. */
+fun Context.localizedPrefNames(): Map<String, Map<String, String>> = mapOf(
+    SharedPrefs.THEMEKEY to THEME_NAMES.mapValues { getString(it.value) },
+    SharedPrefs.PREFMODEKEY to MODE_NAMES.mapValues { getString(it.value) }
+)
 
 /**
  * The theme and start mode are saved as translated text, so a saved value stops matching when the
  * app language or a translation changes. Rewrites such values in the current language.
  */
 fun Context.migrateLocalizedPrefs() {
-    migrateLocalizedPref(SharedPrefs.THEMEKEY, THEME_NAMES)
-    migrateLocalizedPref(SharedPrefs.PREFMODEKEY, MODE_NAMES)
+    migrateLocalizedPref(SharedPrefs.THEMEKEY, THEME_NAMES.values)
+    migrateLocalizedPref(SharedPrefs.PREFMODEKEY, MODE_NAMES.values)
 }
 
-private fun Context.migrateLocalizedPref(key: String, names: List<Int>) {
+private fun Context.migrateLocalizedPref(key: String, names: Collection<Int>) {
     val prefs = getDefSharedPrefs()
     val saved = prefs.getString(key, null) ?: return
     if (names.any { getString(it) == saved }) return

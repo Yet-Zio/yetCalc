@@ -68,6 +68,15 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
 
+        findPreference<Preference>("backup")?.setOnPreferenceClickListener {
+            parentFragmentManager
+                .beginTransaction()
+                .replace(R.id.settingslyt, BackupPreferenceFragment())
+                .addToBackStack(BackupPreferenceFragment::class.java.name)
+                .commit()
+            true
+        }
+
         findPreference<Preference>("aboutkey")?.setOnPreferenceClickListener {
             parentFragmentManager
                 .beginTransaction()

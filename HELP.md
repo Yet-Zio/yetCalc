@@ -6,6 +6,12 @@
 
     Go to Settings > General > Turn the switch off for disabling Haptic Feedback
 
+2. How do I move my settings to another device?
+
+    Go to Settings > Backup and restore > Save to a file, and open that file on the other device with Load from a file.
+    Your calculations are only saved if you turn on Include history. The file is not encrypted.
+    When you load a file, your settings are replaced. Its calculations are added to your history and nothing is removed.
+
 ## Calculator
 
 1. How do I access Scientific mode?

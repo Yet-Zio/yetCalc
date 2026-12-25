@@ -2,6 +2,25 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issue #138
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Settings > Backup and restore saves the settings, pinned units and optionally the history to a file the user chooses, and loads them
+  (`component/Backup.kt`, `BackupPreferenceFragment.kt`). No permission is needed.
+- New history entries are saved with a fixed time format. One entry with an unreadable time no longer hides the whole history.
+
+**Checked**
+
+- Unit tests, release build, and on an Android 15 emulator: saving, loading, a wrong file, settings only and a fresh install.
+
+**Good to know**
+
+- Add new settings to the lists in `Backup.kt`, otherwise they are left out of backups. Every value is checked when it is read, because
+  a wrong type or unit position would crash a screen.
+
 ## 2026-12-25: Issue #171
 
 **Model:** Claude Opus 5.6
