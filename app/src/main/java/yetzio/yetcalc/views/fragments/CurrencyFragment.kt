@@ -155,12 +155,20 @@ class CurrencyFragment : Fragment() {
         }
     }
 
+    // The locale has no country when the app language is set to e.g. just "French"
+    private fun defaultCurrencyCode(): String {
+        return try {
+            Currency.getInstance(Locale.getDefault())?.currencyCode ?: "EUR"
+        }
+        catch (e: IllegalArgumentException){
+            "EUR"
+        }
+    }
+
     private fun createConv(inflater: LayoutInflater, container: ViewGroup?): View?{
         val view = inflater.inflate(R.layout.fragment_currency, container, false)
 
-        val currentLocale: Locale = Locale.getDefault()
-        val currency : Currency = Currency.getInstance(currentLocale)
-        val currencyCode = currency.currencyCode
+        val currencyCode = defaultCurrencyCode()
 
         val saveRecentUnitPref = p_preferences.getBoolean(SharedPrefs.SAVE_RECENT_UNITKEY, true)
         val initFirst = p_preferences.getString(SharedPrefs.CURRENCY_FIRST, currencyCode).toString()
