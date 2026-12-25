@@ -1419,4 +1419,7 @@
 
     <string name="dtmFormattitle">Date Format (Currency)</string>
     <string name="dtmFormatsubtext">Select the desired date format that you understand</string>
+    <string name="help_summary">Questions and answers about the app</string>
+    <string name="help_open">Open</string>
+    <string name="help_closed">Closed</string>
 </resources>

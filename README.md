@@ -33,6 +33,7 @@ We’d love your help translating **yetCalc** into more languages!
 - Date & time mode: days between dates, time zones on a world clock, age, adding time and playback length
 - Floating calculator that stays above other apps, and tiles for Quick Settings
 - Festive themes, starting with Christmas, and your own themes from a file
+- Help inside the app, also without internet
 - Backup and restore for settings, themes and history
 - Converter: several currencies at once, your own units, cooking ingredients and exact unit sizes
 - Calculator: exact results, fractions, relative percentages (200-10% is 180) and input like 2pi or 4(5)

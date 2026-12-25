@@ -95,7 +95,8 @@ For everything else:
   `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (500 characters at most).
 - A larger release can get a new code name: change `VERSION_NAMEANDNUM` and `back_nin_naction` in every `values*/strings.xml`, and the picture of the
   hidden version screen (`NorthernLightsView`).
-- Update `HELP.md` when users will notice the change.
+- Update `HELP.md` when users will notice the change. The app shows it in Settings > About > Help, so only use what `HelpText.kt` can read:
+  sections with `##`, numbered questions, indented answers, numbered lists, links and inline code. `HelpTextTest` checks this.
 - Do not push, tag, publish or change signing unless the maintainer asks.
 
 ## Agent log

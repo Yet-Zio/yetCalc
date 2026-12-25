@@ -3,6 +3,13 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <Preference
+        android:key="helppref"
+        app:title="@string/helpmenu"
+        app:summary="@string/help_summary"
+        app:icon="@drawable/round_help_24">
+    </Preference>
+
+    <Preference
         app:title="@string/viewsourcetitle"
         app:summary="@string/interestedinsource"
         app:icon="@drawable/ic_baseline_code_24">

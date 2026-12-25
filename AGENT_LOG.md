@@ -2,6 +2,19 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Help inside the app
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Settings > About > Help shows `HELP.md` as questions that open when tapped (`HelpFragment`, `component/HelpText.kt`). The Gradle task `copyHelp`
+  puts the file into the app, so it works offline and matches the version. There is no new dependency and no network access.
+
+**Checks**
+
+- Unit tests (the whole `HELP.md` is parsed), debug and release builds, and an Android 15 emulator.
+
 ## 2026-12-25: New look for the keypads, converter, history and settings
 
 **Model:** Claude Opus 5.6

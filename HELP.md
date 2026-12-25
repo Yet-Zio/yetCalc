@@ -179,7 +179,7 @@
 1. Is this app free? like really? and open source too?
 
     Yea it is and will always be that way, here's the repo: https://github.com/Yet-Zio/yetCalc
-    Or you can just go to Settings -> About -> Tap View on Github
+    Or you can just go to Settings -> About -> Tap View Source Code
 
 2. Which Android versions are supported?
 

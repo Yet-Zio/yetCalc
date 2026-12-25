@@ -371,6 +371,15 @@ class AboutPreferenceFragment : PreferenceFragmentCompat() {
             true
         }
 
+        findPreference<Preference>("helppref")?.setOnPreferenceClickListener {
+            parentFragmentManager
+                .beginTransaction()
+                .replace(R.id.settingslyt, HelpFragment())
+                .addToBackStack(HelpFragment::class.java.name)
+                .commit()
+            true
+        }
+
         val verionPref = findPreference<Preference>("versionpref")
         verionPref?.setOnPreferenceClickListener {
             mViewModel.clickCount.value = mViewModel.clickCount.value?.plus(1)
