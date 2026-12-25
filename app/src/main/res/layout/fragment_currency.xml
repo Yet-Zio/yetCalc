@@ -130,33 +130,81 @@
                     android:orientation="horizontal"
                     android:gravity="center">
 
-                    <com.google.android.material.textview.MaterialTextView
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/datecurrencyconv"
+                        style="@style/Widget.Material3.Button.TonalButton.Icon"
                         android:layout_width="wrap_content"
-                        android:hint=""
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="?attr/calcButtonClickedColor"
                         android:fontFamily="@font/nunitosans"
-                        android:inputType="date"
-                        android:layout_height="wrap_content"/>
+                        android:text="@string/date_select"
+                        android:textColor="?attr/textExpressionColor"
+                        app:icon="@drawable/calendar_edit"
+                        app:iconSize="20dp"
+                        app:iconTint="?attr/textExpressionColor" />
 
                 </LinearLayout>
+            </LinearLayout>
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/calenderFloatButton"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosans"
+                        android:text="@string/more_currencies"
+                        android:textColor="?attr/textExpressionColor"
+                        android:textSize="18sp" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/currencyListInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:fontFamily="@font/nunitosans"
+                        android:textColor="?attr/textResultColor"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/addCurrencyButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="end"
-                    android:layout_marginEnd="20dp"
-                    app:elevation="0dp"
-                    android:src="@drawable/calendar_edit"
-                    android:backgroundTint="?attr/calcButtonClickedColor"
-                    app:tint="?attr/textExpressionColor"
-                    />
+                    android:backgroundTint="?attr/equalsButtonColor"
+                    android:fontFamily="@font/nunitosans"
+                    android:text="@string/add_currency"
+                    android:textColor="?attr/equalsButtonTextColor"
+                    app:icon="@drawable/round_add_24"
+                    app:iconSize="20dp"
+                    app:iconTint="?attr/equalsButtonTextColor"
+                    app:rippleColor="?attr/equalsButtonClickedColor" />
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/currencyList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:paddingBottom="16dp" />
 
         </LinearLayout>
 
     </ScrollView>
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

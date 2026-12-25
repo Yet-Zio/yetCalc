@@ -6,7 +6,15 @@ import yetzio.yetcalc.enums.UnitType
 
 class UnitConvViewModel: ViewModel(){
 
+    /** If set, gets the next picked unit instead of the first or second field. */
+    var onUnitPicked: ((String) -> Unit)? = null
+
     fun setUnitPosition(isFirst: Boolean, unitType: UnitType?, position: Int, value: String) {
+        onUnitPicked?.let {
+            it(value)
+            return
+        }
+
         if(isFirst) {
             when (unitType) {
                 UnitType.CURRENCY -> _firstcur.value = value

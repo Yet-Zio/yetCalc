@@ -36,6 +36,7 @@ object SharedPrefs {
     // CONVERTER - Currency
     const val CURRENCY_FIRST = "currencyft"
     const val CURRENCY_SECOND = "currencysd"
+    const val CURRENCY_LIST = "currencylist"
 
     // CONVERTER - Angle
     const val ANGLE_FIRST = "angleft"

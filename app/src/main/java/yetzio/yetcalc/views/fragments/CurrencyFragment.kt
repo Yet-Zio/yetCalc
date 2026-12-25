@@ -9,12 +9,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AutoCompleteTextView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.datepicker.MaterialDatePicker
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.CoroutineScope
@@ -36,10 +36,22 @@ import java.util.Calendar
 import java.util.Currency
 import java.util.Locale
 import java.util.TimeZone
+import android.widget.LinearLayout
+import androidx.core.view.children
+import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import yetzio.yetcalc.component.currencyFlag
+import yetzio.yetcalc.component.currencyName
+import yetzio.yetcalc.component.formatAmount
+import java.math.BigDecimal
+import java.math.MathContext
 
 class CurrencyFragment : Fragment() {
-
-    var API = ""
 
     // Text Container - First
     private lateinit var firstConvField: TextInputLayout
@@ -75,10 +87,17 @@ class CurrencyFragment : Fragment() {
 
     private val mCoroutineScope = CoroutineScope(Dispatchers.Main)
 
-    private var dateText: MaterialTextView? = null
-    private var datePkr: FloatingActionButton? = null
+    private var dateText: TextView? = null
 
     private var convRate = 0f
+
+    private val ratesMutex = Mutex()
+    private var loadedRates: Pair<String, JSONObject>? = null
+
+    // More currencies
+    private lateinit var currencyList: LinearLayout
+    private lateinit var currencyListInfo: MaterialTextView
+    private var listJob: Job? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -123,7 +142,7 @@ class CurrencyFragment : Fragment() {
     }
 
     private fun setupDatePicker(){
-        datePkr?.setOnClickListener {
+        dateText?.setOnClickListener {
             val datePicker = MaterialDatePicker.Builder.datePicker()
                 .setTheme(R.style.DatePickerTheme)
                 .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
@@ -196,7 +215,6 @@ class CurrencyFragment : Fragment() {
         secondConvDropDownField = view.findViewById(R.id.secondConvDropDownField)
 
         dateText = view.findViewById(R.id.datecurrencyconv)
-        datePkr = view.findViewById(R.id.calenderFloatButton)
 
         switchUnitsButton = view.findViewById(R.id.switchUnitsButton)
 
@@ -209,6 +227,7 @@ class CurrencyFragment : Fragment() {
         setupSelections()
         setupDatePicker()
         textChanged()
+        setupCurrencyList(view)
 
         return view
     }
@@ -220,56 +239,61 @@ class CurrencyFragment : Fragment() {
         return connection.getInputStream().bufferedReader().use { it.readText() }
     }
 
-    private fun fetchApiResults(id: Int){
-        val lowerConv = pViewModel._secondcur.value?.lowercase()
-        val baseCur = pViewModel._firstcur.value?.lowercase()
-        // thanks to https://github.com/fawazahmed0/exchange-api
-        var version = "latest"
+    private fun requestedVersion(): String {
+        val date = pViewModel.current_date.value
+        return if(dateText?.text.isNullOrBlank() || date.isNullOrBlank()) "latest" else date
+    }
 
-        if(dateText != null){
-            if(dateText!!.text.isNotEmpty() && dateText!!.text.isNotBlank()){
-                version = "${pViewModel.current_date.value}"
-            }
+    /**
+     * All rates of [base], from the last request if it was for the same currency and day. The mutex lets
+     * calls that come in meanwhile wait for that request instead of starting their own.
+     */
+    private suspend fun loadRates(base: String, version: String, needed: String? = null): JSONObject = ratesMutex.withLock {
+        val key = "$base $version"
+        loadedRates?.let { (loadedKey, rates) ->
+            if(loadedKey == key && (needed == null || rates.has(needed))) return@withLock rates
         }
 
         // Tried in order until one returns the requested rate: jsDelivr, then the
         // pages.dev mirror recommended by the exchange-api README, then
         // allratestoday.com, which serves the same JSON (latest and dated) for
         // ~30 ECB currencies and returns 404 for the rest.
+        // thanks to https://github.com/fawazahmed0/exchange-api
         val apiUrls = listOf(
-            "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${version}/v1/currencies/${baseCur}.json",
-            "https://${version}.currency-api.pages.dev/v1/currencies/${baseCur}.json",
-            "https://allratestoday.com/api/compat/currency-api/${version}/v1/currencies/${baseCur}.json"
+            "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${version}/v1/currencies/${base}.json",
+            "https://${version}.currency-api.pages.dev/v1/currencies/${base}.json",
+            "https://allratestoday.com/api/compat/currency-api/${version}/v1/currencies/${base}.json"
         )
-        API = apiUrls[0]
+
+        // withContext, not async: a failed async would cancel mCoroutineScope
+        // and block every later conversion
+        withContext(Dispatchers.IO){
+            var lastError: Exception? = null
+            for (url in apiUrls) {
+                try {
+                    val rates = JSONObject(readUrl(url)).getJSONObject(base)
+                    if(needed != null) rates.getDouble(needed)
+
+                    loadedRates = Pair(key, rates)
+                    return@withContext rates
+                }
+                catch (e: Exception){
+                    Log.w("yetCalc", "Currency API failed: $url", e)
+                    lastError = e
+                }
+            }
+            throw lastError ?: Exception("No currency API available")
+        }
+    }
+
+    private fun fetchApiResults(id: Int){
+        val lowerConv = pViewModel._secondcur.value?.lowercase() ?: return
+        val baseCur = pViewModel._firstcur.value?.lowercase() ?: return
+        val version = requestedVersion()
 
         mCoroutineScope.launch {
             try {
-                // withContext, not async: a failed async would cancel mCoroutineScope
-                // and block every later conversion
-                val rate = withContext(Dispatchers.IO){
-                    var lastError: Exception? = null
-                    for (url in apiUrls) {
-                        try {
-                            val apiresult = readUrl(url)
-                            val jsonObj = baseCur?.let { JSONObject(apiresult).getJSONObject(it) }
-
-                            return@withContext if (lowerConv != null) {
-                                jsonObj?.getDouble(lowerConv)?.toFloat()
-                            }
-                            else{
-                                0f
-                            }
-                        }
-                        catch (e: Exception){
-                            Log.w("yetCalc", "Currency API failed: $url", e)
-                            lastError = e
-                        }
-                    }
-                    throw lastError ?: Exception("No currency API available")
-                }
-
-                convRate = rate ?: 0f
+                convRate = loadRates(baseCur, version, lowerConv).getDouble(lowerConv).toFloat()
 
                 when(id){
                     R.id.firstConvField -> {
@@ -330,30 +354,112 @@ class CurrencyFragment : Fragment() {
         }
     }
 
+    private fun pickCurrency(first: Boolean, onPicked: ((String) -> Unit)? = null){
+        pViewModel.currentUnit.value = UnitType.CURRENCY
+        pViewModel.first.value = first
+        pViewModel.onUnitPicked = onPicked
+        unitConvDialog = showUnitConvSearchDialog(requireContext(), requireActivity().applicationContext, resources.getStringArray(R.array.currencies_one).toCollection(ArrayList()), pViewModel, viewLifecycleOwner)
+    }
+
+    private fun savedCurrencies(): List<String> {
+        return p_preferences.getString(SharedPrefs.CURRENCY_LIST, "").orEmpty().split(",").filter { it.isNotEmpty() }
+    }
+
+    private fun saveCurrencies(codes: List<String>){
+        p_editor.putString(SharedPrefs.CURRENCY_LIST, codes.joinToString(","))
+        p_editor.apply()
+    }
+
+    private fun setupCurrencyList(view: View){
+        currencyList = view.findViewById(R.id.currencyList)
+        currencyListInfo = view.findViewById(R.id.currencyListInfo)
+        savedCurrencies().forEach { addCurrencyRow(it) }
+
+        view.findViewById<MaterialButton>(R.id.addCurrencyButton).setOnClickListener {
+            pickCurrency(first = false){ code ->
+                unitConvDialog?.dismiss()
+                pViewModel.onUnitPicked = null
+
+                if(code !in savedCurrencies()){
+                    saveCurrencies(savedCurrencies() + code)
+                    addCurrencyRow(code)
+                    updateCurrencyList()
+                }
+            }
+        }
+
+        // Also follows amounts that are calculated from the second field
+        firstConvTV.doAfterTextChanged { updateCurrencyList() }
+        dateText?.doAfterTextChanged { updateCurrencyList() }
+        pViewModel._firstcur.observe(viewLifecycleOwner) { updateCurrencyList() }
+    }
+
+    private fun addCurrencyRow(code: String){
+        val row = layoutInflater.inflate(R.layout.item_currency, currencyList, false)
+        val badge = row.findViewById<MaterialTextView>(R.id.currencyBadge)
+        val name = currencyName(code)
+
+        badge.text = currencyFlag(code)?.takeIf { badge.paint.hasGlyph(it) } ?: code.take(1)
+        row.findViewById<MaterialTextView>(R.id.currencyCode).text = code
+        row.findViewById<MaterialTextView>(R.id.currencyName).apply {
+            text = name
+            isVisible = name != null
+        }
+
+        row.tag = code
+        row.setOnClickListener {
+            (row.getTag(R.id.currencyAmount) as? String)?.let { amount -> context?.applicationContext?.copyToClipboard(amount) }
+        }
+        row.findViewById<MaterialButton>(R.id.removeCurrency).apply {
+            contentDescription = getString(R.string.remove_currency, code)
+            setOnClickListener {
+                saveCurrencies(savedCurrencies() - code)
+                currencyList.removeView(row)
+                updateCurrencyList()
+            }
+        }
+        currencyList.addView(row)
+    }
+
+    private fun updateCurrencyList(){
+        listJob?.cancel()
+
+        val base = pViewModel._firstcur.value
+        if(currencyList.childCount == 0 || base == null){
+            currencyListInfo.setText(R.string.more_currencies_hint)
+            return
+        }
+
+        // Shows the rates for 1 while nothing is typed
+        val amount = firstConvTV.text.toString().toBigDecimalOrNull() ?: BigDecimal.ONE
+        currencyListInfo.text = getString(R.string.currency_equals, formatAmount(amount), base)
+
+        listJob = viewLifecycleOwner.lifecycleScope.launch {
+            val rates = try {
+                loadRates(base.lowercase(), requestedVersion())
+            }
+            catch (e: CancellationException){
+                throw e
+            }
+            catch (e: Exception){
+                null
+            }
+
+            for(row in currencyList.children){
+                val rate = rates?.optDouble((row.tag as String).lowercase())?.takeIf { !it.isNaN() }
+                val converted = rate?.let { amount.multiply(BigDecimal.valueOf(it)) }
+
+                row.findViewById<MaterialTextView>(R.id.currencyAmount).text = converted?.let { formatAmount(it) } ?: "–"
+                row.setTag(R.id.currencyAmount, converted?.round(MathContext(12))?.stripTrailingZeros()?.toPlainString())
+            }
+        }
+    }
+
     private fun setupSelections(){
-        firstConvDropField.setEndIconOnClickListener {
-            pViewModel.currentUnit.value = UnitType.CURRENCY
-            pViewModel.first.value = true
-            unitConvDialog = showUnitConvSearchDialog(requireContext(), requireActivity().applicationContext, resources.getStringArray(R.array.currencies_one).toCollection(ArrayList()), pViewModel, viewLifecycleOwner)
-        }
-
-        firstConvDropDownField.setOnClickListener {
-            pViewModel.currentUnit.value = UnitType.CURRENCY
-            pViewModel.first.value = true
-            unitConvDialog = showUnitConvSearchDialog(requireContext(), requireActivity().applicationContext, resources.getStringArray(R.array.currencies_one).toCollection(ArrayList()), pViewModel, viewLifecycleOwner)
-        }
-
-        secondConvDropField.setEndIconOnClickListener {
-            pViewModel.currentUnit.value = UnitType.CURRENCY
-            pViewModel.first.value = false
-            unitConvDialog = showUnitConvSearchDialog(requireContext(), requireActivity().applicationContext, resources.getStringArray(R.array.currencies_one).toCollection(ArrayList()), pViewModel, viewLifecycleOwner)
-        }
-
-        secondConvDropDownField.setOnClickListener {
-            pViewModel.currentUnit.value = UnitType.CURRENCY
-            pViewModel.first.value = false
-            unitConvDialog = showUnitConvSearchDialog(requireContext(), requireActivity().applicationContext, resources.getStringArray(R.array.currencies_one).toCollection(ArrayList()), pViewModel, viewLifecycleOwner)
-        }
+        firstConvDropField.setEndIconOnClickListener { pickCurrency(first = true) }
+        firstConvDropDownField.setOnClickListener { pickCurrency(first = true) }
+        secondConvDropField.setEndIconOnClickListener { pickCurrency(first = false) }
+        secondConvDropDownField.setOnClickListener { pickCurrency(first = false) }
 
         switchUnitsButton.setOnClickListener {
             val temp = pViewModel._firstcur.value

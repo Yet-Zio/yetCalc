@@ -88,7 +88,7 @@
 
 2. Currency conversion takes longer than others?
 
-    Yes, this is because when you enter data, an API request is made to [fawazahmed0/currency-api](https://github.com/fawazahmed0/currency-api) So this depends upon your internet connection speed, the value entered, the currencies selected on both sides.
+    Only the first time. The rates of a currency are loaded from [fawazahmed0/currency-api](https://github.com/fawazahmed0/currency-api) when you first convert from it, so this depends upon your internet connection speed. After that they are kept until you leave the currency converter.
 
 3. Does the converter remember the last group and units I used?
 
@@ -123,6 +123,10 @@
 8. Why is there no result for the date I picked?
 
     The rate sources don't have data for every date, especially older ones. Try a more recent date.
+
+9. Can I see an amount in several currencies at once?
+
+    Yes. Scroll down to More currencies and tap Add. The list shows the amount from the first field in every currency you added. Tap a currency to copy its amount, or ✕ to remove it.
 
 ## Programmer
 

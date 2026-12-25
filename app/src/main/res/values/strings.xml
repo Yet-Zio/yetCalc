@@ -1231,6 +1231,11 @@
         <item quantity="other">%d days</item>
     </plurals>
 
+    <string name="more_currencies">More currencies</string>
+    <string name="add_currency">Add</string>
+    <string name="more_currencies_hint">Add currencies to see an amount in all of them at once</string>
+    <string name="currency_equals">%1$s %2$s equals</string>
+    <string name="remove_currency">Remove %s</string>
     <string name="undo">Undo</string>
     <plurals name="history_selected">
         <item quantity="one">%d selected</item>

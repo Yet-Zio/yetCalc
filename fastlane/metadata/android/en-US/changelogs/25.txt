@@ -4,6 +4,7 @@ New:
 - 4(5) and 2pi without ×
 - Fractions for decimal results
 - Delete single history entries
+- List of several currencies
 - More currency sources
 - French and Turkish
 
@@ -13,7 +14,6 @@ Changed:
 - Large numbers shown in full
 - A number typed after = starts a new calculation
 - Clear error messages
-- Unfinished calculations are kept
 
 Fixed:
 - Currency converter crash

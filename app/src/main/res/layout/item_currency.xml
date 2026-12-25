@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/currency_row_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="68dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="4dp">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/currencyBadge"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/currency_badge_bg"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:textColor="?attr/textExpressionColor"
+        android:textSize="20dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingVertical="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/currencyCode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/nunitosans"
+                android:maxLines="1"
+                android:textColor="?attr/textExpressionColor"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/currencyAmount"
+                android:layout_width="0dp"
+                android:layout_height="28dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/nunitosans"
+                android:gravity="center_vertical|end"
+                android:maxLines="1"
+                android:textColor="?attr/textExpressionColor"
+                app:autoSizeMaxTextSize="20sp"
+                app:autoSizeMinTextSize="6dp"
+                app:autoSizeTextType="uniform" />
+        </LinearLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/currencyName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/nunitosans"
+            android:maxLines="1"
+            android:textColor="?attr/textResultColor"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/removeCurrency"
+        style="@style/CircularButton"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:backgroundTint="@android:color/transparent"
+        android:minWidth="0dp"
+        app:icon="@drawable/round_close_24"
+        app:iconGravity="textStart"
+        app:iconSize="18dp"
+        app:iconTint="?attr/altIconColor"
+        app:rippleColor="?attr/altRippleColor" />
+</LinearLayout>

@@ -2,6 +2,21 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issue #171
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- List of more currencies below the two fields of the currency converter (`component/CurrencyList.kt`, `item_currency.xml`).
+- `CurrencyFragment.loadRates()` keeps the rates of a base currency and date, instead of requesting them on every key.
+- The date is now a labelled button that also shows the picked date.
+
+**Checked**
+
+- Unit tests, release build, and adding, removing, saving, swapping and picking a date on an Android 15 emulator, also with a small
+  screen and a large font.
+
 ## 2026-12-25: Layout issues #154, #158, #169, #177, #178 and #182
 
 **Model:** Claude Opus 5.6
