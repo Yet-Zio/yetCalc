@@ -472,6 +472,19 @@
         <item name="android:textSelectHandleRight">@drawable/textrighthandle</item>
     </style>
 
+    <style name="CustomUnitField" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">?attr/boxBackgroundColor</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="android:textColorHint">?attr/textResultColor</item>
+        <item name="hintTextColor">?attr/calcTextDefaultColor</item>
+        <item name="cursorColor">?attr/calcTextDefaultColor</item>
+    </style>
+
     <style name="UnitConvDialogTheme" parent="MaterialAlertDialog.Material3">
         <item name="android:backgroundTint">?attr/calcBackgroundDefault</item>
     </style>

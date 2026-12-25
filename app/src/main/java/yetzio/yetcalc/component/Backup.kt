@@ -41,12 +41,12 @@ class Backup(val settings: Map<String, Any>, val pins: Map<UnitType, List<String
  * Writes and reads backup files. Everything that is read is checked, because a file can be edited or
  * come from another version of the app, and a wrong value could make a screen crash.
  *
- * [units] are the names of the units, [names] the settings saved as translated text with a fixed name for each value.
+ * [currencies] are the codes of all currencies, [names] the settings saved as translated text with a fixed name for each value.
  */
-class BackupFormat(private val units: Map<UnitType, List<String>>, private val names: Map<String, Map<String, String>>) {
+class BackupFormat(private val currencies: List<String>, private val names: Map<String, Map<String, String>>) {
     val keys = SWITCHES + CHOICES.keys + UNIT_POSITIONS.keys + names.keys + listOf(
         SharedPrefs.CURRENCY_FIRST, SharedPrefs.CURRENCY_SECOND, SharedPrefs.CURRENCY_LIST,
-        SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS
+        SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS, SharedPrefs.CUSTOM_UNITS
     )
 
     fun write(backup: Backup): String {
@@ -86,7 +86,10 @@ class BackupFormat(private val units: Map<UnitType, List<String>>, private val n
     fun read(text: String): Backup? = try {
         val root = JsonParser.parseString(text).asJsonObject
         if (root["app"].asString != APP || root["format"].asInt != FORMAT) null
-        else Backup(readSettings(root["settings"].asJsonObject), readPins(root["pins"]), root["history"]?.let(::readHistory))
+        else {
+            val settings = readSettings(root["settings"].asJsonObject)
+            Backup(settings, readPins(root["pins"], customUnits(settings)), root["history"]?.let(::readHistory))
+        }
     } catch (_: Exception) {
         // Gson reports broken files and unexpected types with different exceptions
         null
@@ -100,10 +103,14 @@ class BackupFormat(private val units: Map<UnitType, List<String>>, private val n
             when {
                 key in SWITCHES -> if (value.isBoolean) settings[key] = value.asBoolean
                 unitType != null ->
-                    value.asString.toIntOrNull()?.takeIf { it in units[unitType].orEmpty().indices }?.let { settings[key] = it }
+                    value.asString.toIntOrNull()?.let { settings[key] = it }
                 value.isString -> readText(key, value.asString)?.let { settings[key] = it }
             }
         }
+
+        // The units added by the user are only known now
+        val customUnits = customUnits(settings)
+        settings.entries.removeAll { (key, id) -> UNIT_POSITIONS[key]?.let { !exists(it, id as Int, customUnits) } == true }
 
         // Each group has to be in one of the two lists, or it could not be turned on again
         val groups = listOf(SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS)
@@ -113,20 +120,28 @@ class BackupFormat(private val units: Map<UnitType, List<String>>, private val n
     }
 
     private fun readText(key: String, value: String): String? {
-        val currencies = units[UnitType.CURRENCY].orEmpty()
         return when (key) {
             in names -> names.getValue(key)[value]
             in CHOICES -> value.takeIf { it in CHOICES.getValue(key) }
             SharedPrefs.CURRENCY_FIRST, SharedPrefs.CURRENCY_SECOND -> value.takeIf { it in currencies }
             SharedPrefs.CURRENCY_LIST -> value.split(",").filter { it in currencies }.distinct().joinToString(",")
+            SharedPrefs.CUSTOM_UNITS -> writeCustomUnits(parseCustomUnits(value))
             else -> value
         }
     }
 
-    private fun readPins(json: JsonElement?): Map<UnitType, List<String>> {
+    private fun customUnits(settings: Map<String, Any>) =
+        (settings[SharedPrefs.CUSTOM_UNITS] as? String)?.let(::parseCustomUnits).orEmpty()
+
+    private fun exists(type: UnitType, id: Int, customUnits: List<CustomUnit>) =
+        id in UNITS.getValue(type).indices || customUnits.any { it.type == type && it.id == id }
+
+    private fun readPins(json: JsonElement?, customUnits: List<CustomUnit>): Map<UnitType, List<String>> {
         val pins = json?.asJsonObject ?: return emptyMap()
-        return units.mapValues { (type, names) ->
-            pins[type.name.lowercase()]?.asJsonArray?.map { it.asString }?.filter { it in names }.orEmpty()
+        return UnitType.entries.associateWith { type ->
+            pins[type.name.lowercase()]?.asJsonArray?.map { it.asString }?.filter { pin ->
+                if (type == UnitType.CURRENCY) pin in currencies else pin.toIntOrNull()?.let { exists(type, it, customUnits) } == true
+            }.orEmpty()
         }
     }
 
@@ -135,13 +150,11 @@ class BackupFormat(private val units: Map<UnitType, List<String>>, private val n
     }
 }
 
-private fun Context.backupFormat() = BackupFormat(UnitType.entries.associateWith { getUnitsList(it) }, localizedPrefNames())
-
-private fun Context.pinStore(type: UnitType) = UnitConvPin.getConvPinStore(type).also { it.ctx = applicationContext }
+private fun Context.backupFormat() = BackupFormat(getUnitsList(UnitType.CURRENCY), localizedPrefNames())
 
 fun Context.createBackup(history: History?): String {
     val settings = getDefSharedPrefs().all.mapNotNull { (key, value) -> value?.let { key to it } }.toMap()
-    val pins = UnitType.entries.associateWith { pinStore(it).getAllPins().keys.toList() }
+    val pins = UnitType.entries.associateWith { getPins(it) }
     return backupFormat().write(Backup(settings, pins, history?.exportItems()))
 }
 
@@ -160,6 +173,6 @@ fun Context.restoreBackup(backup: Backup, history: History?) {
             }
         }
     }
-    for ((type, pinned) in backup.pins) pinStore(type).replacePins(pinned)
+    for ((type, pinned) in backup.pins) savePins(type, pinned)
     backup.history?.let { history?.importItems(it) }
 }

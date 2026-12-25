@@ -1277,6 +1277,20 @@
 
     <string name="appctgtitle">App</string>
 
+    <string name="custom_unit_add">Add your own unit</string>
+    <string name="custom_unit_edit">Edit unit</string>
+    <string name="custom_unit_name">Name</string>
+    <string name="custom_unit_unnamed">new unit</string>
+    <string name="custom_unit_size">%1$s %2$s equals</string>
+    <string name="custom_unit_equals">%1$s %2$s = %3$s %4$s</string>
+    <string name="custom_unit_save">Save</string>
+    <string name="custom_unit_delete">Delete</string>
+    <string name="custom_unit_no_name">Enter a name</string>
+    <string name="custom_unit_name_taken">There is already a unit with this name</string>
+    <string name="custom_unit_no_size">Enter a number above 0</string>
+    <string name="no_units_found">Nothing found</string>
+    <string name="pin_unit">Pin</string>
+
     <string name="backup_title">Backup and restore</string>
     <string name="backup_summary">Save your settings to a file or load them</string>
     <string name="backup_include_history">Include history</string>

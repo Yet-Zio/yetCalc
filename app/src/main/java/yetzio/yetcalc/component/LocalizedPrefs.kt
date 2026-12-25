@@ -7,7 +7,7 @@ import yetzio.yetcalc.R
 import java.util.Locale
 
 // Every language the app ships strings for
-private val APP_LANGUAGES = listOf("en-US", "cs", "fr", "ru", "tr", "zh-CN")
+internal val APP_LANGUAGES = listOf("en-US", "cs", "fr", "ru", "tr", "zh-CN")
 
 // The fixed names are used in backup files
 private val THEME_NAMES = mapOf(

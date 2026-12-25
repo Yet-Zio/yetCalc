@@ -11,7 +11,6 @@ import android.view.ViewGroup
 import android.widget.AutoCompleteTextView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.datepicker.MaterialDatePicker
@@ -24,7 +23,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
-import yetzio.yetcalc.dialogs.showUnitConvSearchDialog
+import yetzio.yetcalc.dialogs.showUnitPicker
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.models.UnitConvViewModel
 import yetzio.yetcalc.utils.copyToClipboard
@@ -77,7 +76,6 @@ class CurrencyFragment : Fragment() {
     private lateinit var p_editor: SharedPreferences.Editor
 
     private lateinit var selectedDateFormat: String
-    var unitConvDialog: AlertDialog? = null
 
     private var tryAgainBT: MaterialButton? = null
 
@@ -357,11 +355,8 @@ class CurrencyFragment : Fragment() {
         }
     }
 
-    private fun pickCurrency(first: Boolean, onPicked: ((String) -> Unit)? = null){
-        pViewModel.currentUnit.value = UnitType.CURRENCY
-        pViewModel.first.value = first
-        pViewModel.onUnitPicked = onPicked
-        unitConvDialog = showUnitConvSearchDialog(requireContext(), requireActivity().applicationContext, resources.getStringArray(R.array.currencies_one).toCollection(ArrayList()), pViewModel, viewLifecycleOwner)
+    private fun pickCurrency(onPicked: (String) -> Unit){
+        showUnitPicker(requireContext(), UnitType.CURRENCY, onPicked = onPicked)
     }
 
     private fun savedCurrencies(): List<String> {
@@ -379,10 +374,7 @@ class CurrencyFragment : Fragment() {
         savedCurrencies().forEach { addCurrencyRow(it) }
 
         view.findViewById<MaterialButton>(R.id.addCurrencyButton).setOnClickListener {
-            pickCurrency(first = false){ code ->
-                unitConvDialog?.dismiss()
-                pViewModel.onUnitPicked = null
-
+            pickCurrency { code ->
                 if(code !in savedCurrencies()){
                     saveCurrencies(savedCurrencies() + code)
                     addCurrencyRow(code)
@@ -459,10 +451,10 @@ class CurrencyFragment : Fragment() {
     }
 
     private fun setupSelections(){
-        firstConvDropField.setEndIconOnClickListener { pickCurrency(first = true) }
-        firstConvDropDownField.setOnClickListener { pickCurrency(first = true) }
-        secondConvDropField.setEndIconOnClickListener { pickCurrency(first = false) }
-        secondConvDropDownField.setOnClickListener { pickCurrency(first = false) }
+        firstConvDropField.setEndIconOnClickListener { pickCurrency { pViewModel._firstcur.value = it } }
+        firstConvDropDownField.setOnClickListener { pickCurrency { pViewModel._firstcur.value = it } }
+        secondConvDropField.setEndIconOnClickListener { pickCurrency { pViewModel._secondcur.value = it } }
+        secondConvDropDownField.setOnClickListener { pickCurrency { pViewModel._secondcur.value = it } }
 
         switchUnitsButton.setOnClickListener {
             val temp = pViewModel._firstcur.value
@@ -475,7 +467,6 @@ class CurrencyFragment : Fragment() {
             p_editor.apply()
 
             firstConvDropDownField.setText(newValue)
-            unitConvDialog?.dismiss()
 
             if(isNetworkAvailable(context?.applicationContext)){
                 firstConvTV.id.let { getApiResults(it) }
@@ -491,7 +482,6 @@ class CurrencyFragment : Fragment() {
             p_editor.apply()
 
             secondConvDropDownField.setText(newValue)
-            unitConvDialog?.dismiss()
 
             if(isNetworkAvailable(context?.applicationContext)){
                 firstConvTV.id.let { getApiResults(it) }

@@ -39,6 +39,9 @@ object SharedPrefs {
     const val CURRENCY_SECOND = "currencysd"
     const val CURRENCY_LIST = "currencylist"
 
+    // CONVERTER - Units added by the user
+    const val CUSTOM_UNITS = "customunits"
+
     // CONVERTER - Angle
     const val ANGLE_FIRST = "angleft"
     const val ANGLE_SECOND = "anglesd"

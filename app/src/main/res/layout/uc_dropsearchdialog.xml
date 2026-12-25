@@ -29,6 +29,32 @@
         android:layout_height="wrap_content"
         android:scrollbars="horizontal"/>
     
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/addUnitButton"
+        style="@style/Widget.Material3.Button.TonalButton.Icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="4dp"
+        android:backgroundTint="?attr/calcButtonClickedColor"
+        android:fontFamily="@font/nunitosans"
+        android:text="@string/custom_unit_add"
+        android:textColor="?attr/textExpressionColor"
+        app:icon="@drawable/round_add_24"
+        app:iconSize="20dp"
+        app:iconTint="?attr/textExpressionColor" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/noUnitsFound"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="center"
+        android:text="@string/no_units_found"
+        android:textColor="?attr/textResultColor"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/unitsContainer"
         android:layout_width="match_parent"

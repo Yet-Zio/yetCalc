@@ -7,7 +7,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AutoCompleteTextView
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.edit
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -15,14 +14,14 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputLayout
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
-import yetzio.yetcalc.component.UNITS
+import yetzio.yetcalc.component.NamedUnit
 import yetzio.yetcalc.component.UNIT_POSITION_KEYS
 import yetzio.yetcalc.component.convertUnit
-import yetzio.yetcalc.dialogs.showUnitConvSearchDialog
+import yetzio.yetcalc.component.unitsOf
+import yetzio.yetcalc.dialogs.showUnitPicker
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.models.UnitConvViewModel
 import yetzio.yetcalc.utils.copyToClipboard
-import yetzio.yetcalc.utils.getUnitsList
 import yetzio.yetcalc.views.UnitConvActivity
 import yetzio.yetcalc.widget.CalcText
 
@@ -48,7 +47,7 @@ abstract class UnitFragment(private val type: UnitType) : Fragment() {
     private lateinit var firstText: CalcText
     private lateinit var secondText: CalcText
 
-    private var unitDialog: AlertDialog? = null
+    private lateinit var units: Map<Int, NamedUnit>
 
     private var secondTyped = false
     // Changes made by the app are not typed
@@ -60,6 +59,8 @@ abstract class UnitFragment(private val type: UnitType) : Fragment() {
         viewModel = activity.mViewModel
         preferences = activity.preferences
         updating = true
+
+        units = requireContext().unitsOf(type).associateBy { it.id }
 
         firstText = view.findViewById(R.id.firstConvField)
         secondText = view.findViewById(R.id.secondConvField)
@@ -108,34 +109,39 @@ abstract class UnitFragment(private val type: UnitType) : Fragment() {
     }
 
     private fun setupUnit(container: TextInputLayout, field: AutoCompleteTextView, isFirst: Boolean) {
-        val names = requireContext().getUnitsList(type)
         val key = UNIT_POSITION_KEYS.getValue(type).let { if (isFirst) it.first else it.second }
         val position = viewModel.position(type, isFirst)
 
         val remember = preferences.getBoolean(SharedPrefs.SAVE_RECENT_UNITKEY, true)
-        position.value = if (remember) preferences.getInt(key, 0).takeIf { it in names.indices } ?: 0 else 0
+        position.value = if (remember) preferences.getInt(key, 0).takeIf { it in units } ?: 0 else 0
 
         val pick = View.OnClickListener {
-            viewModel.currentUnit.value = type
-            viewModel.first.value = isFirst
-            unitDialog = showUnitConvSearchDialog(requireContext(), requireActivity().applicationContext, names, viewModel, viewLifecycleOwner)
+            showUnitPicker(requireContext(), type, ::reloadUnits) { position.value = it.toInt() }
         }
         container.setEndIconOnClickListener(pick)
         field.setOnClickListener(pick)
 
         position.observe(viewLifecycleOwner) { newValue ->
             preferences.edit { putInt(key, newValue) }
-            field.setText(names[newValue])
-            unitDialog?.dismiss()
+            field.setText(units.getValue(newValue).name)
             convert()
+        }
+    }
+
+    // Shows changed names and sizes, and the first unit instead of a deleted one
+    private fun reloadUnits() {
+        units = requireContext().unitsOf(type).associateBy { it.id }
+        for (isFirst in listOf(true, false)) {
+            val position = viewModel.position(type, isFirst)
+            position.value = position.value.takeIf { it in units } ?: 0
         }
     }
 
     private fun convert() {
         if (updating) return
 
-        val first = UNITS.getValue(type)[viewModel.position(type, true).value ?: return]
-        val second = UNITS.getValue(type)[viewModel.position(type, false).value ?: return]
+        val first = units[viewModel.position(type, true).value]?.unit ?: return
+        val second = units[viewModel.position(type, false).value]?.unit ?: return
 
         updating = true
         if (secondTyped) firstText.setText(convertUnit(secondText.text.toString(), second, first))

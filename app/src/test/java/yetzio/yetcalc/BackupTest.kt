@@ -5,13 +5,14 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import yetzio.yetcalc.component.Backup
 import yetzio.yetcalc.component.BackupFormat
+import yetzio.yetcalc.component.CustomUnit
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.writeCustomUnits
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.models.HistoryItem
 
 class BackupTest {
-    private val units = mapOf(UnitType.CURRENCY to listOf("EUR", "USD", "GBP"), UnitType.LENGTH to listOf("m", "km"))
-    private fun format(dark: String) = BackupFormat(units, mapOf(SharedPrefs.THEMEKEY to mapOf("light" to "Light", "dark" to dark)))
+    private fun format(dark: String) = BackupFormat(listOf("EUR", "USD", "GBP"), mapOf(SharedPrefs.THEMEKEY to mapOf("light" to "Light", "dark" to dark)))
     private val english = format("Dark")
 
     private fun settings(json: String) = english.read("""{"app":"yetCalc","format":1,"settings":{$json}}""")!!.settings
@@ -23,10 +24,10 @@ class BackupTest {
             SharedPrefs.CURRENCY_LIST to "GBP,EUR", SharedPrefs.THEMEKEY to "Dark"
         )
         val history = listOf(HistoryItem("2026-01-02T03:04:05Z", "1<2 \"x\"", "4÷5"))
-        val backup = english.read(english.write(Backup(settings, mapOf(UnitType.LENGTH to listOf("km")), history)))!!
+        val backup = english.read(english.write(Backup(settings, mapOf(UnitType.LENGTH to listOf("10")), history)))!!
 
         assertEquals(settings, backup.settings)
-        assertEquals(listOf("km"), backup.pins[UnitType.LENGTH])
+        assertEquals(listOf("10"), backup.pins[UnitType.LENGTH])
         assertEquals(history, backup.history)
     }
 
@@ -47,13 +48,24 @@ class BackupTest {
     @Test
     fun ignoresWrongValues() {
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.HAPTICKEY}\":\"yes\""))
-        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":2"))
+        assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":21"))
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":-1"))
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.LENGTH_FIRST}\":0.5"))
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.PRECKEY}\":\"abc\""))
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.THEMEKEY}\":{\"a\":1}"))
         assertEquals(emptyMap<String, Any>(), settings("\"${SharedPrefs.KEY_ENABLED_GROUPS}\":\"Length\""))
         assertEquals(mapOf(SharedPrefs.CURRENCY_LIST to "USD"), settings("\"${SharedPrefs.CURRENCY_LIST}\":\"USD,XXX,USD\""))
+    }
+
+    @Test
+    fun keepsCustomUnitsAndTheirPositions() {
+        val units = writeCustomUnits(listOf(CustomUnit(5000, UnitType.LENGTH, "smoot", "1.7018", 7)))
+        val settings = mapOf(SharedPrefs.CUSTOM_UNITS to units, SharedPrefs.LENGTH_FIRST to 5000, SharedPrefs.AREA_FIRST to 5000)
+        val backup = english.read(english.write(Backup(settings, mapOf(UnitType.LENGTH to listOf("5000", "6000")), null)))!!
+
+        // There is no area unit with this id
+        assertEquals(settings - SharedPrefs.AREA_FIRST, backup.settings)
+        assertEquals(listOf("5000"), backup.pins[UnitType.LENGTH])
     }
 
     @Test

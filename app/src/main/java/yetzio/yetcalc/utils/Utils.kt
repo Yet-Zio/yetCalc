@@ -156,14 +156,20 @@ private val UNIT_NAMES = mapOf(
     UnitType.VOLUME to R.array.volumelist, UnitType.WEIGHT to R.array.weightormasslist
 )
 
-fun Context.getUnitsList(unitType: UnitType) : ArrayList<String>{
+/** The names in the language of the app, or in [language]. */
+fun Context.getUnitsList(unitType: UnitType, language: String? = null) : ArrayList<String>{
     val id = UNIT_NAMES.getValue(unitType)
-    val names = resources.getStringArray(id).toCollection(ArrayList())
+    fun namesIn(locale: Locale): Array<String> {
+        val config = Configuration(resources.configuration)
+        config.setLocale(locale)
+        return createConfigurationContext(config).resources.getStringArray(id)
+    }
+
+    val names = (if(language == null) resources.getStringArray(id) else namesIn(Locale.forLanguageTag(language)))
+        .toCollection(ArrayList())
 
     // A translation can lack the newest units, which are at the end
-    val config = Configuration(resources.configuration)
-    config.setLocale(Locale.ENGLISH)
-    names.addAll(createConfigurationContext(config).resources.getStringArray(id).drop(names.size))
+    names.addAll(namesIn(Locale.ENGLISH).drop(names.size))
     return names
 }
 

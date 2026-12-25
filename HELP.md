@@ -138,6 +138,11 @@
 
     Yes. Scroll down to More currencies and tap Add. The list shows the amount from the first field in every currency you added. Tap a currency to copy its amount, or ✕ to remove it.
 
+11. Can I add my own units?
+
+    Yes, in every group except currency. Tap a unit to open the list, then Add your own unit. Enter a name and its size in a unit that already exists, for example 1 smoot = 1.7018 metres.
+    Your units are at the top of the list, where you can also edit or delete them.
+
 ## Programmer
 
 (no issue encountered thus far)

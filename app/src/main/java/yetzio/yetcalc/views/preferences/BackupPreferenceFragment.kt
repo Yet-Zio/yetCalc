@@ -1,6 +1,5 @@
 package yetzio.yetcalc.views.preferences
 
-import android.content.DialogInterface
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -24,7 +23,7 @@ import yetzio.yetcalc.component.createBackup
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.component.readBackup
 import yetzio.yetcalc.component.restoreBackup
-import yetzio.yetcalc.utils.getThemeColor
+import yetzio.yetcalc.dialogs.colorButtons
 import yetzio.yetcalc.views.SettingsActivity
 import yetzio.yetcalc.widget.applyTheme
 import java.io.ByteArrayOutputStream
@@ -102,11 +101,7 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
             .setPositiveButton(R.string.backup_restore) { _, _ -> restore(backup, true) }
             .setNegativeButton(android.R.string.cancel, null)
         if (entries > 0) dialog.setNeutralButton(R.string.backup_settings_only) { _, _ -> restore(backup, false) }
-
-        val shown = dialog.show()
-        for (button in listOf(DialogInterface.BUTTON_POSITIVE, DialogInterface.BUTTON_NEGATIVE, DialogInterface.BUTTON_NEUTRAL)) {
-            shown.getButton(button)?.setTextColor(requireContext().getThemeColor(R.attr.calcTextDefaultColor))
-        }
+        dialog.show().colorButtons()
     }
 
     private fun restore(backup: Backup, withHistory: Boolean) {

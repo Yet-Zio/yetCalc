@@ -2,6 +2,26 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issues #18 and #24
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- #18: users can add, edit and delete their own units in every group except currency (`component/CustomUnits.kt`). They are included in
+  backups.
+- #24: the currency picker shows flags and names, and the search finds names too. Codes without a name only show the code.
+- `showUnitPicker()` returns the choice with a callback, instead of shared values in the view model.
+- Pins are saved as unit ids. Pins that older versions saved as names are still read, in any language of the app.
+
+**Checked**
+
+- Unit tests, release build, and searching, pinning, adding, editing and deleting on an Android 15 emulator in light and dark theme.
+
+**Good to know**
+
+- Ids below 1000 are positions in `Units.kt`, larger ones belong to units of the user. Use `unitsOf()` to get both.
+
 ## 2026-12-25: Issue #54
 
 **Model:** Claude Opus 5.6
