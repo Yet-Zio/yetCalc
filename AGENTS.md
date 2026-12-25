@@ -75,6 +75,8 @@ For everything else:
 - **Some strings are used as keys, not only as labels.** Search for usages before changing or removing a string.
 - **Translations come from [Toolate](https://toolate.othing.xyz/engage/yetcalc/) (Weblate).** Add new strings to
   `values/strings.xml` only, and do not hand-edit other languages unless a build or a crash requires it.
+- **F-Droid compares its build with the APK on GitHub.** Both must be identical, so text files that go into the APK as they are need fixed line ends in
+  `.gitattributes`.
 - **The licence notes and `dependenciesInfo`/`vcsInfo` settings exist for F-Droid.** Leave them in place.
 - **Themes made of a few colors** use the style `ColorTheme`. A new festive theme needs its colors, a style, an icon and an entry in `FestiveTheme`; the unit
   test checks that it is readable. Do not use fixed colors in layouts, they ignore the theme.

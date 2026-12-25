@@ -10,6 +10,8 @@ Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENT
 
 - Settings > About > Help shows `HELP.md` as questions that open when tapped (`HelpFragment`, `component/HelpText.kt`). The Gradle task `copyHelp`
   puts the file into the app, so it works offline and matches the version. There is no new dependency and no network access.
+- `.gitattributes` keeps the line ends of `cities.txt` and `HELP.md`. A checkout on Windows changed them, and the APK would have differed from the
+  build of F-Droid.
 
 **Checks**
 
