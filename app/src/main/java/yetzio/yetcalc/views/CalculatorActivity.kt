@@ -179,6 +179,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         }
 
         textres = findViewById(R.id.textres)
+        setupDisplay(textexpression, textres)
 
         if(getScreenOrientation(applicationContext) == Configuration.ORIENTATION_PORTRAIT){
             dropContainer = findViewById(R.id.dropContainer)
@@ -310,6 +311,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 val customFont = ResourcesCompat.getFont(this, R.font.nunitosans)
                 textexpression.typeface = customFont
             }
+            setupDisplay(textexpression, textres)
 
             mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
             initCalculationPrefs()
@@ -734,10 +736,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTRES, true)
 
         if (leftjustres) {
-            val maxScrollX = textexpression.layout.getLineLeft(0).toInt().coerceAtLeast(0)
-            textexpression.post {
-                textexpression.scrollTo(maxScrollX, 0)
-            }
+            textexpression.scrollToStart()
         }
 
         result = resultText

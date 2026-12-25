@@ -2,6 +2,27 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Layout issues #154, #158, #169, #177, #178 and #182
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- `widget/KeypadLayout.kt` is a grid that divides its space evenly and sizes the keys and their text to fit. The calculator and
+  programmer layouts use it, so `layout` and `layout-land` are enough for all screens. The `sw407dp` and `sw447dp` copies only differed
+  in sizes and are gone.
+- `CalcBaseActivity.setupDisplay()` sets the text sizes of the calculation and the result. `CalcText.maxTextSize` makes long text smaller.
+- #182: Text Size setting.
+
+**Checked**
+
+- Screenshots from 480x800 to 2560x1600 in portrait and landscape, with normal and large system fonts, in light and dark theme.
+
+**Good to know**
+
+- Setting the text size of a `TextView` removes its layout until the next measure pass. Use `CalcText.scrollToStart()` instead of
+  reading `layout` right away.
+
 ## 2026-12-25: Issues #190, #191, #192 and #195
 
 **Model:** Claude Opus 5.6

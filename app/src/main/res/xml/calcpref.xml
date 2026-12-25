@@ -9,6 +9,16 @@
         android:summary="@string/precisionsubtext"
         />
 
+    <ListPreference
+        app:key="textsizekey"
+        app:icon="@drawable/systemfont"
+        app:title="@string/textsizetitle"
+        app:entries="@array/text_sizes"
+        app:entryValues="@array/text_size_values"
+        app:defaultValue="normal"
+        app:negativeButtonText=""
+        app:useSimpleSummaryProvider="true"/>
+
     <SwitchPreferenceCompat
         app:key="usesystemfontcalc"
         app:icon="@drawable/systemfont"

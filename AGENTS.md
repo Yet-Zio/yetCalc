@@ -61,6 +61,8 @@ For everything else:
 
 ## Things that are easy to break
 
+- **Do not give calculator keys fixed sizes.** `KeypadLayout` sizes them for every screen. Check a small phone, a large system font and
+  a tablet after layout changes.
 - **Theme and start mode are saved as translated text.** `chosenTheme` and `prefmodekey` hold the value of a string
   resource such as `R.string.dark_theme`. `component/LocalizedPrefs.kt` converts values saved in another language at
   startup. When adding a language, add its tag to the list there.

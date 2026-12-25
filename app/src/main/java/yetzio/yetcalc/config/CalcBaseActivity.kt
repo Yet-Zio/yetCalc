@@ -30,6 +30,15 @@ import yetzio.yetcalc.views.DateCalcActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import kotlin.properties.Delegates
+import android.util.TypedValue
+import android.widget.TextView
+import androidx.core.view.updateLayoutParams
+import androidx.core.widget.TextViewCompat
+import yetzio.yetcalc.widget.CalcText
+import kotlin.math.min
+
+// The line height of the font, with room for accents and brackets
+private const val LINE_HEIGHT = 1.4f
 
 open class CalcBaseActivity : AppCompatActivity() {
     lateinit var theme: String
@@ -151,6 +160,33 @@ open class CalcBaseActivity : AppCompatActivity() {
             view.setPadding(0, systemBarsInsets.top, 0, systemBarsInsets.bottom) // Adjust padding
             insets
         }
+    }
+
+    // The heights follow from the text size, so large system fonts are not cut off
+    protected fun setupDisplay(expression: CalcText, result: TextView){
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val factor = when(getDefSharedPrefs().getString(SharedPrefs.TEXTSIZEKEY, "normal")){
+            "small" -> 0.75f
+            "large" -> 1.3f
+            else -> 1f
+        }
+        val metrics = resources.displayMetrics
+        fun sizeOf(sp: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp * factor, metrics)
+
+        // Landscape tablets have more height than phones
+        val space = if(isLandscape) (resources.configuration.screenHeightDp / 400f).coerceIn(1f, 1.6f) else 1f
+        val expressionSize = min(sizeOf(if(isLandscape) 28f * space else 52f), metrics.heightPixels * 0.085f)
+        val resultSize = min(sizeOf(if(isLandscape) 16f * space else 18f), metrics.heightPixels * 0.045f)
+
+        expression.setPadding(expression.paddingLeft, 0, expression.paddingRight, 0)
+        expression.updateLayoutParams { height = (expressionSize * LINE_HEIGHT).toInt() }
+        expression.maxTextSize = expressionSize
+
+        result.maxLines = 1
+        result.updateLayoutParams { height = (resultSize * LINE_HEIGHT).toInt() }
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+            result, (resultSize * 0.5f).toInt(), resultSize.toInt(), 1, TypedValue.COMPLEX_UNIT_PX
+        )
     }
 
     private class Mode(val view: CalcView, val name: Int, val icon: Int, val activity: Class<out CalcBaseActivity>)

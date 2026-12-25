@@ -50,4 +50,12 @@
     <!-- Unit Conversion -->
     <attr name="tabNotSelectedColor" format="color" />
     <attr name="tabSelectedColor" format="color" />
+
+    <declare-styleable name="KeypadLayout">
+        <attr name="keypadColumns" format="integer" />
+        <attr name="keypadPill" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="KeypadLayout_Layout">
+        <attr name="layout_keypadSpan" format="integer" />
+    </declare-styleable>
 </resources>

@@ -15,7 +15,7 @@
         <AutoCompleteTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/AutoCompleteTVTheme"
+            style="@style/AutoCompleteTVThemeLand"
             android:fontFamily="@font/nunitosans"
             android:inputType="none" />
 

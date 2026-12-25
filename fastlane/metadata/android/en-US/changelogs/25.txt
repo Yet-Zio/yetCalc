@@ -17,6 +17,6 @@ Changed:
 
 Fixed:
 - Currency converter crash
+- Keys and text fit all screens
 - Keyboard popping up
-- RAD lost after rotating
-- Theme lost after a language change
+- Theme lost on language change

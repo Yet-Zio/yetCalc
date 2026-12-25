@@ -246,14 +246,34 @@
     </style>
 
     <style name="AutoCompleteTVTheme">
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
         <item name="android:popupBackground">@drawable/dropdown_last_bg</item>
     </style>
 
     <style name="AutoCompleteTVThemePort">
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
         <item name="android:popupBackground">@drawable/dropdown_last_bg</item>
-        <item name="android:textSize">10sp</item>
+        <item name="android:textSize">12dp</item>
+    </style>
+
+    <style name="AutoCompleteTVThemeLand">
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">none</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:textColor">?attr/calcTextDefaultColor</item>
+        <item name="android:popupBackground">@drawable/dropdown_last_bg</item>
+        <item name="android:textSize">14dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
     </style>
 
     <style name="CalcTextRes">

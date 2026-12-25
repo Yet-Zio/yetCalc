@@ -46,9 +46,10 @@
    In versions before 2.0.9 percentages were always a part of 1, so 200-10% was 199.9. If you prefer that, go to
    Settings > Calculator > turn on Strict Percentages.
 
-6. The screen gets cuts off and the buttons look weird?
+6. Can I change the size of the text?
 
-    You might have a really small screen to support this app. Minimum 5 or 5.5 inches is required since the buttons, result, progressive result tab take up space. We are extremely sorry. Nowadays, vendors provide devices with larger screen sizes so this is not a concerning issue but still this feels bad.
+   Yes, go to Settings > Calculator > Text Size. It changes the calculation and the result, also in Programmer mode. The keys always
+   fill the screen, and long calculations get smaller to fit.
 
 7. How do I stop results from showing up like 1.0E20 or 1.0E-7?
 
@@ -175,8 +176,8 @@
     
     In the end, I created this because I needed a calculator with a simple UI like Google's one with features that are usually and should be provided, more features that are typically not on Android or others. It didn't     become so simple or advanced but it was worth it. It's free, it's open source and it's yet another calculator.
 
-(you can notify us if an issue is not mentioned here!)
-
 6. How do I open the app from Quick Settings?
 
     Edit your Quick Settings and add the yetCalc tile. It opens the app in your preferred mode.
+
+(you can notify us if an issue is not mentioned here!)
