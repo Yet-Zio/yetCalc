@@ -1010,6 +1010,9 @@
         <item>Baryes(Ba)</item>
         <item>Sthenes(sn)</item>
         <item>Millimetres of mercury(mmHg)</item>
+        <item>Inches of mercury(inHg)</item>
+        <item>Inches of water(inH₂O)</item>
+        <item>Millibars(mbar)</item>
     </string-array>
 
     <string-array name="timelist">
@@ -1163,7 +1166,7 @@
     <string name="error_undefined">Undefined result</string>
     <string name="error_invalid_expression">Invalid expression</string>
 
-    <string name="date_mode">Date</string>
+    <string name="date_mode">Date &amp; time</string>
     <string name="date_difference">Difference</string>
     <string name="date_age">Age</string>
     <string name="date_add_subtract">Add or subtract</string>
@@ -1177,6 +1180,26 @@
     <string name="date_next_birthday">Next birthday: %1$s (in %2$s)</string>
     <string name="date_add">Add</string>
     <string name="date_subtract">Subtract</string>
+    <string name="date_playback">Playback</string>
+    <string name="playback_speed">Speed</string>
+    <string name="playback_invalid_speed">The speed has to be above 0</string>
+    <string name="playback_saved">%s shorter</string>
+    <string name="playback_longer">%s longer</string>
+    <string name="playback_hours_hint">Hours</string>
+    <string name="playback_minutes_hint">Minutes</string>
+    <string name="playback_seconds_hint">Seconds</string>
+    <plurals name="time_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="time_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="time_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
     <string name="date_years_hint">Years</string>
     <string name="date_months_hint">Months</string>
     <string name="date_days_hint">Days</string>

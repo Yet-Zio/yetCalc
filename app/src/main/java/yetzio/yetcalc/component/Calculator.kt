@@ -19,7 +19,8 @@ class Calculator{
     val npr = Function("nPr(n, r) = nPk(n, r)")
 
     fun evaluate(expr: String): CalcResult {
-        val prepared = if(strictPercentages) expr else applyRelativePercentages(expr)
+        val complete = addImplicitMultiplication(expr)
+        val prepared = if(strictPercentages) complete else applyRelativePercentages(complete)
         return exactCalculator.evaluate(prepared)?.let { exactResult(it) } ?: approximateResult(prepared)
     }
 

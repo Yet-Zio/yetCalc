@@ -2,6 +2,27 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issues #190, #191, #192 and #195
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- #190: `component/ImplicitMultiplication.kt` adds the * in 4(5), (2)(3) and 2pi before the expression is calculated.
+- #191: Quick Settings tile (`config/CalcTileService.kt`) that opens the preferred mode.
+- #192: inHg, inH2O and mbar, and exact factors for Torr, mmHg and psi. New units go at the end of the list, because units are
+  addressed by their position.
+- #195: Playback tab in the Date mode, which is now called Date & time.
+- The result preview also follows keys typed on a hardware keyboard.
+
+**Checked**
+
+- Unit tests, and each feature on an Android 15 emulator.
+
+**Good to know**
+
+- Android ignores a tile for a while after the app was force-stopped, for example by a test script.
+
 ## 2026-12-25: Issues #186, #197, #202, #215 and #220
 
 **Model:** Claude Opus 5.6

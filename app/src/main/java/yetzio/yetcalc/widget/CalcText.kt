@@ -8,6 +8,7 @@ import android.content.Intent
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.ActionMode
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
@@ -138,6 +139,14 @@ class CalcText : TextInputEditText {
             android.R.id.copy -> onTextCopy()
         }
         return consumed
+    }
+
+    // Keys of a hardware keyboard
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        val before = text.toString()
+        val handled = super.onKeyDown(keyCode, event)
+        if(text.toString() != before) onTextPaste()
+        return handled
     }
 
     fun onTextCut() {

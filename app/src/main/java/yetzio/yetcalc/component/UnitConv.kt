@@ -1740,6 +1740,13 @@ class UnitConv{
 
     class Pressure{
         companion object{
+            private const val PASCALS_PER_TORR = 101325.0 / 760
+            private const val PASCALS_PER_MMHG = 133.322387415
+            private const val PASCALS_PER_PSI = 6894.757293168361
+            private const val PASCALS_PER_INHG = PASCALS_PER_MMHG * 25.4
+            private const val PASCALS_PER_INH2O = 249.08891
+            private const val PASCALS_PER_MBAR = 100.0
+
             var from = 0
             var to = 0
 
@@ -1768,6 +1775,9 @@ class UnitConv{
                     9 -> BaryesToPascal(value)
                     10 -> SthenesToPascal(value)
                     11 -> MilliMToPascal(value)
+                    12 -> value * PASCALS_PER_INHG
+                    13 -> value * PASCALS_PER_INH2O
+                    14 -> value * PASCALS_PER_MBAR
                     else -> {
                         value
                     }
@@ -1785,6 +1795,9 @@ class UnitConv{
                     9 -> PascalToBaryes(temp)
                     10 -> PascalToSthenes(temp)
                     11 -> PascalToMilliM(temp)
+                    12 -> temp / PASCALS_PER_INHG
+                    13 -> temp / PASCALS_PER_INH2O
+                    14 -> temp / PASCALS_PER_MBAR
                     else -> {
                         temp
                     }
@@ -1798,7 +1811,7 @@ class UnitConv{
             }
 
             fun TorrToPascal(torr: Double): Double{
-                return torr * 133.322
+                return torr * PASCALS_PER_TORR
             }
 
             fun KiloPsToPascal(kilops: Double): Double{
@@ -1806,11 +1819,11 @@ class UnitConv{
             }
 
             fun KipsPerSqInchToPascal(kipsqinch: Double): Double{
-                return kipsqinch * BigDecimal("6894757.2931783").toDouble()
+                return kipsqinch * (PASCALS_PER_PSI * 1000)
             }
 
             fun PoundsPerSqInchToPascal(pdsqinch: Double): Double{
-                return pdsqinch * 6894.76
+                return pdsqinch * PASCALS_PER_PSI
             }
 
             fun FeetSeaWaterToPascal(ftswtr: Double): Double{
@@ -1834,7 +1847,7 @@ class UnitConv{
             }
 
             fun MilliMToPascal(millim: Double): Double{
-                return millim * 133.322
+                return millim * PASCALS_PER_MMHG
             }
 
             // Order 2 - Pascal to others
@@ -1844,7 +1857,7 @@ class UnitConv{
             }
 
             fun PascalToTorr(pascal: Double): Double{
-                return pascal / 133.322
+                return pascal / PASCALS_PER_TORR
             }
 
             fun PascalToKiloPs(pascal: Double): Double{
@@ -1852,11 +1865,11 @@ class UnitConv{
             }
 
             fun PascalToKipsPerSqInch(pascal: Double): Double{
-                return pascal / BigDecimal("6894757.2931783").toDouble()
+                return pascal / (PASCALS_PER_PSI * 1000)
             }
 
             fun PascalToPoundsPerSqInch(pascal: Double): Double{
-                return pascal / 6894.76
+                return pascal / PASCALS_PER_PSI
             }
 
             fun PascalToFeetSeaWater(pascal: Double): Double{
@@ -1880,7 +1893,7 @@ class UnitConv{
             }
 
             fun PascalToMilliM(pascal: Double): Double{
-                return pascal / 133.322
+                return pascal / PASCALS_PER_MMHG
             }
         }
     }

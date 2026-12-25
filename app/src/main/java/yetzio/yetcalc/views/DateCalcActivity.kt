@@ -2,6 +2,7 @@ package yetzio.yetcalc.views
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.EditText
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.PluralsRes
@@ -15,6 +16,7 @@ import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.DateCalculator
 import yetzio.yetcalc.component.DateDifference
+import yetzio.yetcalc.component.playbackDuration
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
 import yetzio.yetcalc.models.DateCalcViewModel
@@ -37,6 +39,10 @@ class DateCalcActivity : CalcBaseActivity() {
     private lateinit var yearsField: EditText
     private lateinit var monthsField: EditText
     private lateinit var daysField: EditText
+    private lateinit var hoursField: EditText
+    private lateinit var minutesField: EditText
+    private lateinit var secondsField: EditText
+    private lateinit var speedField: EditText
     private lateinit var resultText: MaterialTextView
     private lateinit var detailText: MaterialTextView
 
@@ -63,6 +69,10 @@ class DateCalcActivity : CalcBaseActivity() {
         yearsField = findViewById(R.id.yearsField)
         monthsField = findViewById(R.id.monthsField)
         daysField = findViewById(R.id.daysField)
+        hoursField = findViewById(R.id.hoursField)
+        minutesField = findViewById(R.id.minutesField)
+        secondsField = findViewById(R.id.secondsField)
+        speedField = findViewById(R.id.speedField)
         resultText = findViewById(R.id.dateResult)
         detailText = findViewById(R.id.dateDetail)
 
@@ -80,7 +90,7 @@ class DateCalcActivity : CalcBaseActivity() {
 
         tabs.setOnCheckedStateChangeListener { _, _ -> update() }
         signChips.setOnCheckedStateChangeListener { _, _ -> update() }
-        for(field in listOf(yearsField, monthsField, daysField)){
+        for(field in listOf(yearsField, monthsField, daysField, hoursField, minutesField, secondsField, speedField)){
             field.doAfterTextChanged { update() }
         }
 
@@ -116,14 +126,20 @@ class DateCalcActivity : CalcBaseActivity() {
 
     private fun update(){
         val isAdd = tabs.checkedChipId == R.id.addChip
-        secondLabel.isVisible = !isAdd
-        secondDate.isVisible = !isAdd
+        val isPlayback = tabs.checkedChipId == R.id.playbackChip
+        firstLabel.isVisible = !isPlayback
+        firstDate.isVisible = !isPlayback
+        secondLabel.isVisible = !isAdd && !isPlayback
+        secondDate.isVisible = !isAdd && !isPlayback
         signChips.isVisible = isAdd
-        findViewById<android.view.View>(R.id.amountContainer).isVisible = isAdd
+        findViewById<View>(R.id.amountContainer).isVisible = isAdd
+        findViewById<View>(R.id.durationContainer).isVisible = isPlayback
+        findViewById<View>(R.id.speedContainer).isVisible = isPlayback
 
         when(tabs.checkedChipId){
             R.id.ageChip -> showAge()
             R.id.addChip -> showAdd()
+            R.id.playbackChip -> showPlayback()
             else -> showDifference()
         }
         detailText.isVisible = detailText.text.isNotEmpty()
@@ -181,6 +197,26 @@ class DateCalcActivity : CalcBaseActivity() {
         detailText.text = ""
     }
 
+    private fun showPlayback(){
+        val original = number(hoursField) * 3600 + number(minutesField) * 60 + number(secondsField)
+        val speed = speedField.text.toString().toBigDecimalOrNull()
+        val duration = speed?.let { playbackDuration(original, it) }
+
+        resultText.text = duration?.let { formatDuration(it) } ?: getString(R.string.playback_invalid_speed)
+        detailText.text = when {
+            duration == null || duration == original -> ""
+            duration < original -> getString(R.string.playback_saved, formatDuration(original - duration))
+            else -> getString(R.string.playback_longer, formatDuration(duration - original))
+        }
+    }
+
+    private fun formatDuration(seconds: Long): String = joinAmounts(
+        R.plurals.time_hours to seconds / 3600,
+        R.plurals.time_minutes to seconds / 60 % 60,
+        R.plurals.time_seconds to seconds % 60,
+        zero = R.plurals.time_seconds
+    )
+
     // Not needed if the result is already in days only
     private fun totalDays(difference: DateDifference): String? {
         return if(difference.period.toTotalMonths() == 0L) null else amount(R.plurals.date_days, difference.totalDays)
@@ -199,9 +235,9 @@ class DateCalcActivity : CalcBaseActivity() {
     )
 
     // Leaves out zeros, "0 days" if there is nothing else
-    private fun joinAmounts(vararg amounts: Pair<Int, Long>): String {
+    private fun joinAmounts(vararg amounts: Pair<Int, Long>, @PluralsRes zero: Int = R.plurals.date_days): String {
         return amounts.filter { it.second != 0L }.joinToString(", ") { amount(it.first, it.second) }
-            .ifEmpty { amount(R.plurals.date_days, 0) }
+            .ifEmpty { amount(zero, 0) }
     }
 
     private fun amount(@PluralsRes unit: Int, count: Long): String {

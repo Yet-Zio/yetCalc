@@ -74,6 +74,10 @@
     After =, an exact decimal result is also shown as a fraction, like 3/4 for 0.75. Long fractions are left out. You can turn this off in
     Settings > Calculator > Show Fractions.
 
+12. Do I have to type × in 4(5) or 2pi?
+
+    No, 4(5), (2)(3), 2pi and 2sin(30) work without it. It counts as a normal ×, so 6/2(3) is 9.
+
 ## Converter
 
 1. Does the converter require an Internet connections?
@@ -123,11 +127,12 @@
 
 (no issue encountered thus far)
 
-## Date
+## Date & time
 
-1. What can I do in Date mode?
+1. What can I do in Date & time mode?
 
     Get the time between two dates, calculate an age and the days until the next birthday, or add and subtract years, months and days from a date.
+    Playback shows how long a video or audio takes at another speed.
 
 ## Other
 
@@ -171,3 +176,7 @@
     In the end, I created this because I needed a calculator with a simple UI like Google's one with features that are usually and should be provided, more features that are typically not on Android or others. It didn't     become so simple or advanced but it was worth it. It's free, it's open source and it's yet another calculator.
 
 (you can notify us if an issue is not mentioned here!)
+
+6. How do I open the app from Quick Settings?
+
+    Edit your Quick Settings and add the yetCalc tile. It opens the app in your preferred mode.

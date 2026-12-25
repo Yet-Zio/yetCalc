@@ -1,8 +1,10 @@
 New:
-- Date mode: difference, age, add or subtract
+- Date & time mode
+- Quick Settings tile
+- 4(5) and 2pi without ×
 - Fractions for decimal results
 - Delete single history entries
-- Fallback sources for currency rates
+- More currency sources
 - French and Turkish
 
 Changed:
@@ -10,7 +12,7 @@ Changed:
 - 200-10% is now 180
 - Large numbers shown in full
 - A number typed after = starts a new calculation
-- Clear messages instead of NaN
+- Clear error messages
 - Unfinished calculations are kept
 
 Fixed:

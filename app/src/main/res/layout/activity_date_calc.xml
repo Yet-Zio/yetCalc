@@ -51,6 +51,14 @@
                     android:text="@string/date_add_subtract"
                     app:chipIconVisible="false" />
 
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/playbackChip"
+                    style="@style/UnitConvContainerChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/date_playback"
+                    app:chipIconVisible="false" />
+
             </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -224,6 +232,102 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/durationContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:hint="@string/playback_hours_hint"
+                    android:textColorHint="?attr/textResultColor"
+                    app:boxStrokeColor="?attr/textExpressionColor"
+                    app:hintTextColor="?attr/textExpressionColor">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/hoursField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosans"
+                        android:inputType="number"
+                        android:maxLength="6"
+                        android:textColor="?attr/textExpressionColor" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:hint="@string/playback_minutes_hint"
+                    android:textColorHint="?attr/textResultColor"
+                    app:boxStrokeColor="?attr/textExpressionColor"
+                    app:hintTextColor="?attr/textExpressionColor">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/minutesField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosans"
+                        android:inputType="number"
+                        android:maxLength="6"
+                        android:textColor="?attr/textExpressionColor" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:hint="@string/playback_seconds_hint"
+                    android:textColorHint="?attr/textResultColor"
+                    app:boxStrokeColor="?attr/textExpressionColor"
+                    app:hintTextColor="?attr/textExpressionColor">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/secondsField"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosans"
+                        android:inputType="number"
+                        android:maxLength="6"
+                        android:textColor="?attr/textExpressionColor" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/speedContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_marginTop="8dp"
+                android:hint="@string/playback_speed"
+                android:textColorHint="?attr/textResultColor"
+                app:boxStrokeColor="?attr/textExpressionColor"
+                app:hintTextColor="?attr/textExpressionColor">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/speedField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/nunitosans"
+                    android:inputType="numberDecimal"
+                    android:maxLength="6"
+                    android:text="1.5"
+                    android:textColor="?attr/textExpressionColor" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/dateResult"

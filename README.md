@@ -53,7 +53,7 @@ Theme Changes
 - (🧑‍🔬)Scientific Calculator
 - (📏)Unit Converter
 - (👨‍💻)Programmer
-- (📅)Date
+- (📅)Date & time
 
 ## Features
 
@@ -101,10 +101,11 @@ Theme Changes
     - Support for commonly used number systems: Binary, Octal, Decimal and Hexadecimal
     
 
-- Date
+- Date & time
     - Difference between two dates
     - Age calculator with the days until the next birthday
     - Add or subtract years, months and days
+    - Length of a video or audio at another playback speed
 
 ## Install
 
