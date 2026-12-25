@@ -2,8 +2,12 @@ package yetzio.yetcalc.views
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
+import androidx.preference.PreferenceFragmentCompat
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.appbar.MaterialToolbar
@@ -11,6 +15,7 @@ import yetzio.yetcalc.R
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.preferences.SettingsFragment
+import yetzio.yetcalc.widget.SettingsCards
 
 class SettingsActivity : CalcBaseActivity() {
 
@@ -21,6 +26,12 @@ class SettingsActivity : CalcBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
+
+        supportFragmentManager.registerFragmentLifecycleCallbacks(object : FragmentManager.FragmentLifecycleCallbacks() {
+            override fun onFragmentViewCreated(manager: FragmentManager, fragment: Fragment, view: View, state: Bundle?) {
+                if (fragment is PreferenceFragmentCompat) SettingsCards.apply(fragment)
+            }
+        }, false)
 
         if (savedInstanceState == null) {
             supportFragmentManager

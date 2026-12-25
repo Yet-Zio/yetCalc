@@ -36,7 +36,7 @@
     <string name="numbertwo" translatable="false">2</string>
     <string name="numberthree" translatable="false">3</string>
     <string name="plusop" translatable="false">+</string>
-    <string name="numberzero" translatable="false">𝟬</string>
+    <string name="numberzero" translatable="false">0</string>
     <string name="point_text" translatable="false">.</string>
     <string name="equalop" translatable="false">=</string>
     <string name="radiantext" translatable="false">RAD</string>
@@ -1201,6 +1201,7 @@
     <string name="date_result">Result</string>
     <string name="date_select_birth">Select your date of birth</string>
     <string name="playback_speed_times">%s×</string>
+    <string name="swap_units">Swap</string>
     <string name="date_share">Share</string>
     <string name="time_zones">Time zones</string>
     <string name="time_zones_places">Places</string>

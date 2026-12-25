@@ -2,7 +2,6 @@ package yetzio.yetcalc.adapters
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.models.HistoryItem
-import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.utils.setVibOnClick
 
 class HistoryAdapter(
@@ -54,6 +52,7 @@ class HistoryAdapter(
     override fun getItemCount(): Int = histList.size
 
     inner class HistoryViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val card: View = itemView.findViewById(R.id.histLayout)
         private val timestampView: MaterialTextView = itemView.findViewById(R.id.timestamptext)
         private val expView: MaterialTextView = itemView.findViewById(R.id.histexp)
         private val resView: MaterialTextView = itemView.findViewById(R.id.histres)
@@ -76,9 +75,7 @@ class HistoryAdapter(
             expView.text = historyItem.expression
             resView.text = historyItem.result
             itemView.isSelected = isSelected
-            itemView.setBackgroundColor(
-                if (isSelected) context.getThemeColor(R.attr.altButtonClickedColor) else Color.TRANSPARENT
-            )
+            card.setBackgroundResource(if (isSelected) R.drawable.history_selected_bg else R.drawable.date_card_bg)
         }
 
         private fun select() {

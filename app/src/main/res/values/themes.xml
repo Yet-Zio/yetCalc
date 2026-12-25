@@ -306,6 +306,9 @@
         <item name="boxCornerRadiusBottomStart">100dp</item>
         <item name="boxCornerRadiusBottomEnd">100dp</item>
         <item name="boxStrokeColor">@color/selector</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="boxBackgroundColor">?attr/boxBackgroundColor</item>
         <item name="endIconMode">dropdown_menu</item>
         <item name="endIconDrawable">@drawable/dropdownicon</item>
         <item name="endIconTint">?attr/calcTextDefaultColor</item>
@@ -431,24 +434,28 @@
     </style>
 
     <style name="ACButton" parent="CircularButton">
+        <item name="layout_keyRole">operator</item>
         <item name="backgroundTint">?attr/acButtonDarkColor</item>
         <item name="rippleColor">?attr/acButtonColor</item>
         <item name="android:textColor">?attr/acButtonLightColor</item>
     </style>
 
     <style name="SpecialButtons" parent="CircularButton">
+        <item name="layout_keyRole">operator</item>
         <item name="backgroundTint">?attr/calcButtonColor</item>
         <item name="rippleColor">?attr/calcButtonClickedColor</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
     </style>
 
     <style name="NumberButton" parent="CircularButton">
+        <item name="layout_keyRole">number</item>
         <item name="backgroundTint">?attr/numberButtonColor</item>
         <item name="rippleColor">?attr/numberButtonClickedColor</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
     </style>
 
     <style name="EqualButton" parent="CircularButton">
+        <item name="layout_keyRole">equals</item>
         <item name="backgroundTint">?attr/equalsButtonColor</item>
         <item name="rippleColor">?attr/equalsButtonClickedColor</item>
         <item name="android:textColor">?attr/equalsButtonTextColor</item>
@@ -472,6 +479,7 @@
         <item name="endIconTint">?attr/textExpressionColor</item>
         <item name="endIconMode">clear_text</item>
         <item name="endIconMinSize">20dp</item>
+        <item name="hintEnabled">false</item>
         <item name="startIconDrawable">@drawable/uc_copy</item>
         <item name="startIconTint">?attr/altIconColor</item>
         <item name="android:paddingStart">10dp</item>
@@ -489,12 +497,13 @@
     </style>
 
     <style name="UnitConvTextField">
+        <item name="android:textColorHint">?attr/disabledTextColor</item>
         <item name="android:textAlignment">textEnd</item>
         <item name="android:layout_marginEnd">5dp</item>
         <item name="android:layout_marginTop">10dp</item>
         <item name="android:layout_marginStart">5dp</item>
         <item name="android:layout_height">60dp</item>
-        <item name="android:textSize">20sp</item>
+        <item name="android:textSize">30sp</item>
         <item name="android:textColor">?attr/textExpressionColor</item>
         <item name="android:inputType">textNoSuggestions</item>
         <item name="android:textSelectHandle">@drawable/textmiddlehandle</item>

@@ -2,6 +2,29 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: New look for the keypads, converter, history and settings
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Keys have a visible fill by role (number, operator, equals) and become squarer while pressed. The shades come from the theme (`KeypadLayout`,
+  `layout_keyRole`).
+- Converter: one card for each side with a swap button between them. History entries and groups of settings are cards (`SettingsCards`).
+- The mode selector is filled. The = key in the Abyss theme is lighter, and the precision slider shows the filled part in the accent color.
+- No key, setting or function was moved or removed.
+
+**Checks**
+
+- Unit tests, debug and release builds.
+- Android 15 emulator: light, dark, Abyss, Material You, Christmas and a custom theme, landscape, a small screen with large font, quick key taps,
+  number bases, converting and swapping, selecting and deleting history, and the floating calculator.
+- Not tested on a real phone or on Android 9 and 10.
+
+**Notes**
+
+- `segmented_pref_theme` exists in three folders (`layout`, `layout-v28`, `layout-v31`). Change all of them.
+
 ## 2026-12-25: Time zones and a new look for Date & time
 
 **Model:** Claude Opus 5.6

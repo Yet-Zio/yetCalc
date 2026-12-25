@@ -204,7 +204,7 @@ class UnitConvActivity : CalcBaseActivity() {
 
                     horizontalScrollView.post {
                         val chipLeftPosition = selectedChip.left
-                        horizontalScrollView.smoothScrollTo(chipLeftPosition, 0)
+                        horizontalScrollView.smoothScrollTo(chipLeftPosition - unitChipsContainer.paddingLeft, 0)
                     }
                 }
 

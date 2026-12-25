@@ -29,6 +29,7 @@ We’d love your help translating **yetCalc** into more languages!
 
 ## What's new in 2.1.0
 
+- New look: colored keys that react to touch, and cards in the converter, history and settings
 - Date & time mode: days between dates, time zones on a world clock, age, adding time and playback length
 - Floating calculator that stays above other apps, and tiles for Quick Settings
 - Festive themes, starting with Christmas, and your own themes from a file

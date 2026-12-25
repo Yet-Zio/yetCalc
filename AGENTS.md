@@ -61,6 +61,9 @@ For everything else:
 
 ## Things that are easy to break
 
+- **Keys get their fill from `layout_keyRole`** (number, operator or equals), which the key styles set. `KeypadLayout` computes the shades from the
+  theme, so do not set key backgrounds in layouts.
+- **Settings screens are drawn as cards by `SettingsCards`.** Custom preference layouts need their own padding and no background.
 - **Do not give calculator keys fixed sizes.** `KeypadLayout` sizes them for every screen. Check a small phone, a large system font and
   a tablet after layout changes.
 - **Theme and start mode are saved as translated text.** `chosenTheme` and `prefmodekey` hold the value of a string

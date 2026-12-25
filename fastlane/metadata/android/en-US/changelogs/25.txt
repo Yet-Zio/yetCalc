@@ -11,7 +11,7 @@ New:
 Better:
 - More accurate results
 - Percentages work as expected: 200-10% = 180
-- Better layout on all screens
+- Modern look on all screens
 - Support for Android 17
 
 Many bugs were fixed too. Thanks to everyone who reported them!

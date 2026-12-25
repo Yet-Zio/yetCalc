@@ -2,7 +2,9 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
     <LinearLayout
         app:layout_constraintTop_toTopOf="parent"
@@ -44,10 +46,13 @@
         android:valueFrom="0"
         android:valueTo="3"
         android:stepSize="1"
-        app:trackColor="?attr/calcTextDefaultColor"
-        app:thumbColor="?attr/calcButtonClickedColor"
+        app:trackColorActive="?attr/calcTextDefaultColor"
+        app:trackColorInactive="?attr/calcButtonClickedColor"
+        app:tickColorActive="?attr/calcButtonClickedColor"
+        app:tickColorInactive="?attr/calcTextDefaultColor"
+        app:thumbColor="?attr/calcTextDefaultColor"
         app:thumbStrokeWidth="3dp"
-        app:thumbStrokeColor="?attr/calcButtonClickedColor"
+        app:thumbStrokeColor="?attr/calcTextDefaultColor"
         app:layout_constraintTop_toBottomOf="@id/precisionContainer" />
 
     <com.google.android.material.textview.MaterialTextView

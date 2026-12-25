@@ -72,5 +72,12 @@
     </declare-styleable>
     <declare-styleable name="KeypadLayout_Layout">
         <attr name="layout_keypadSpan" format="integer" />
+        <!-- Set by the styles of the keys. Decides how the key is filled -->
+        <attr name="layout_keyRole" format="enum">
+            <enum name="plain" value="0" />
+            <enum name="number" value="1" />
+            <enum name="operator" value="2" />
+            <enum name="equals" value="3" />
+        </attr>
     </declare-styleable>
 </resources>

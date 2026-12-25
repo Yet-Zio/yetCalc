@@ -5,7 +5,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingBottom="20dp">
+    android:paddingHorizontal="16dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="18dp">
 
     <LinearLayout
         android:id="@+id/themeTitleContainer"
@@ -13,14 +15,13 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/themetogglegroup"
-        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="10dp"
-        android:layout_marginStart="10dp"
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/round_format_paint_24"
             app:tint="?attr/calcTextDefaultColor" />
 
@@ -28,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginStart="10dp">
+            android:layout_marginStart="32dp">
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="wrap_content"
@@ -47,7 +48,7 @@
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/themetogglegroup"
         app:singleSelection="true"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="14dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/themeTitleContainer"
@@ -56,29 +57,38 @@
         <com.google.android.material.button.MaterialButton
             style="?attr/materialButtonOutlinedStyle"
             android:id="@+id/systemDefaultBt"
-            android:layout_width="70dp"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             app:icon="@drawable/round_sysdefault_24"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
             android:fontFamily="@font/nunitosans"
             app:iconTint="?attr/textExpressionColor"
             />
         <com.google.android.material.button.MaterialButton
             style="?attr/materialButtonOutlinedStyle"
             android:id="@+id/lightThBt"
-            android:layout_width="70dp"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:fontFamily="@font/nunitosans"
             android:layout_height="wrap_content"
             app:icon="@drawable/outline_light_mode_24"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
             app:iconTint="?attr/textExpressionColor"
             android:textColor="?attr/textExpressionColor"
             />
         <com.google.android.material.button.MaterialButton
             style="?attr/materialButtonOutlinedStyle"
             android:id="@+id/darkThBt"
-            android:layout_width="70dp"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:fontFamily="@font/nunitosans"
             app:icon="@drawable/outline_dark_mode_24"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
             app:iconTint="?attr/textExpressionColor"
             android:textColor="?attr/textExpressionColor"
             />
@@ -89,14 +99,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/themetogglegroup"
-        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="20dp"
-        android:layout_marginStart="10dp"
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/eye_circle"
             app:tint="?attr/calcTextDefaultColor" />
 
@@ -105,7 +114,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginStart="10dp">
+            android:layout_marginStart="32dp">
 
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="wrap_content"
@@ -124,7 +133,7 @@
             android:id="@+id/abyssSwitch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="5dp"
+            android:layout_marginStart="12dp"
             app:thumbTint="@color/switch_thumb_tint"
             app:trackTint="@color/switch_track_tint"
             android:layout_gravity="center_vertical" />
@@ -136,15 +145,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/amoledDarkContainer"
-        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="20dp"
-        android:layout_marginStart="10dp"
         android:orientation="horizontal">
 
         <ImageView
             android:id="@+id/matYouImg"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:src="@drawable/palette_swatch_variant"
             app:tint="?attr/calcTextDefaultColor" />
 
@@ -153,7 +161,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginStart="10dp">
+            android:layout_marginStart="32dp">
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/matYouText"
@@ -174,7 +182,7 @@
             android:id="@+id/materialYouSwitch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="5dp"
+            android:layout_marginStart="12dp"
             app:thumbTint="@color/switch_thumb_tint"
             app:trackTint="@color/switch_track_tint"
             android:layout_gravity="center_vertical" />
