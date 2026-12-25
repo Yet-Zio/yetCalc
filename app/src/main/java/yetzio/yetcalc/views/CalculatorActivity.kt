@@ -357,7 +357,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString(getString(R.string.text_res), result)
+        outState.putString(getString(R.string.text_res), textres.text.toString())
 
         super.onSaveInstanceState(outState)
     }
@@ -710,7 +710,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         resultLoader.loadNow(expression){ res ->
             when(res){
-                is CalcResult.Value -> commitResult(expression, res.text)
+                is CalcResult.Value -> commitResult(expression, res)
                 is CalcResult.Error -> {
                     textres.setText(res.message)
                     result = ""
@@ -719,13 +719,16 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         }
     }
 
-    private fun commitResult(expression: String, resultText: String){
+    private fun commitResult(expression: String, res: CalcResult.Value){
+        val resultText = res.text
         IOCoroutineScope.launch {
             Calc.addToHistory(expression, resultText)
         }
 
+        val showFraction = preferences.getBoolean(SharedPrefs.SHOWFRACTIONKEY, true)
+
         textexpression.setText(resultText)
-        textres.text = ""
+        textres.text = if(showFraction) res.fraction ?: "" else ""
         textexpression.setSelection(textexpression.text!!.length)
 
         val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTRES, true)

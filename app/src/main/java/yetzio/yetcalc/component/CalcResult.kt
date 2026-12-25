@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import yetzio.yetcalc.R
 
 sealed interface CalcResult {
-    data class Value(val text: String) : CalcResult
+    data class Value(val text: String, val fraction: String? = null) : CalcResult
 
     enum class Error(@StringRes val message: Int) : CalcResult {
         DIVIDE_BY_ZERO(R.string.error_divide_by_zero),

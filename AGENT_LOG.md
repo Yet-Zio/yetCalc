@@ -2,6 +2,29 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issues #186, #197, #202, #215 and #220
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- #186, #220: `component/ExactCalculator.kt` calculates + - * / % !, brackets and whole powers with exact fractions. It returns null
+  for everything else, which is then left to mXparser. Rounded results are remembered, so 1/3 = and then *3 gives 1.
+- #215: `component/ResultFormat.kt` shows up to 15 digits in full by default.
+- #197: fraction after =, with a setting.
+- #202: the calculator fields no longer offer an input connection to keyboards, and the keyboard is hidden on these screens.
+
+**Checked**
+
+- Unit tests, including random expressions compared with mXparser, and an Android 15 emulator. #202 did not happen with Gboard before
+  the change either, so it still needs a check with SwiftKey.
+
+**Good to know**
+
+- mXparser reads -2^2 as (-2)^2. The app keeps that, because x² after a negative result needs it.
+- mXparser rejects 7--10 and calculates 1+6/-(2) wrong. The exact calculator handles both.
+- `CalcText` is also used in the converter and its search dialog, which need the keyboard.
+
 ## 2026-12-25: Issues #225 to #228 and #3
 
 **Model:** Claude Opus 5.6

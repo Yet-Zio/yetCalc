@@ -14,7 +14,7 @@ class FormatResultTest {
 
     @Test
     fun scientificNotationIsKeptByDefault() {
-        assertEquals("1.0E10", formatResult(1e10, false))
+        assertEquals("10000000000", formatResult(1e10, false))
         assertEquals("1.0E-7", formatResult(1e-7, false))
         assertEquals("-1.0E20", formatResult(-1e20, false))
     }

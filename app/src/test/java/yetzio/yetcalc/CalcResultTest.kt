@@ -34,9 +34,9 @@ class CalcResultTest {
     @Test
     fun errorsDoNotAffectLaterCalculations() {
         calc.evaluate("5/0")
-        assertEquals(value("1.5"), calc.evaluate("1.5"))
+        assertEquals(CalcResult.Value("1.5", "3/2"), calc.evaluate("1.5"))
         assertEquals(value("15"), calc.evaluate("7+8"))
-        assertEquals(value("2.9512665430652752E94"), calc.evaluate("9^99"))
+        assertEquals(value("2.951266543065275E94"), calc.evaluate("9^99"))
     }
 
     @Test

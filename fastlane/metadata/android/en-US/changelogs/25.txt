@@ -1,17 +1,20 @@
 New:
 - Date mode: difference, age, add or subtract
+- Fractions for decimal results
 - Delete single history entries
-- Option to disable scientific notation
 - Fallback sources for currency rates
 - French and Turkish
 
 Changed:
+- Exact results: 70% is 0.7
 - 200-10% is now 180
+- Large numbers shown in full
 - A number typed after = starts a new calculation
 - Clear messages instead of NaN
 - Unfinished calculations are kept
 
 Fixed:
-- Currency converter crash and stuck conversions
-- RAD calculated as DEG after rotating
+- Currency converter crash
+- Keyboard popping up
+- RAD lost after rotating
 - Theme lost after a language change

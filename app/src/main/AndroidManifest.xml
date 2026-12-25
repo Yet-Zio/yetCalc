@@ -39,7 +39,8 @@
         <activity
             android:name=".views.ProgramCalcActivity"
             android:exported="false"
-            android:label="@string/programmer" />
+            android:label="@string/programmer"
+            android:windowSoftInputMode="stateAlwaysHidden" />
         <activity
             android:name=".views.DateCalcActivity"
             android:exported="false"
@@ -52,7 +53,8 @@
         <activity
             android:name=".views.CalculatorActivity"
             android:exported="false"
-            android:label="@string/calculator"></activity>
+            android:label="@string/calculator"
+            android:windowSoftInputMode="stateAlwaysHidden" />
     </application>
 
 </manifest>

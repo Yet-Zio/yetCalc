@@ -9,7 +9,7 @@ class PercentageTest {
     private val calc = Calculator()
 
     private fun check(expected: String, expr: String) {
-        assertEquals(expr, CalcResult.Value(expected), calc.evaluate(expr))
+        assertEquals(expr, expected, (calc.evaluate(expr) as CalcResult.Value).text)
     }
 
     @Test
@@ -40,7 +40,7 @@ class PercentageTest {
         check("90", "max(50,100-10%)")
         check("9", "sqrt(100)-10%")
         check("1.8E-7", "2.0E-7-10%")
-        check("1.8E10", "2.0E10-10%")
+        check("18000000000", "2.0E10-10%")
     }
 
     @Test

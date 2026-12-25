@@ -27,14 +27,16 @@
     
     Normally this doesn't cause much issues for calculations, but if you are working with really small numbers you can toggle this setting from our app.
     
-4. Can't get right answers from 0.1 + 0.2/there is a precision problem/I get answers like 0.30000000000000004/What is Canonical Rounding? Why is it disabled by default?
-    
-    Issues like 0.1 + 0.2 or 0.1 + 0.1 + 0.1 might equal 0.30000000000000004 instead of 0.3. This can be solved by enabling canonical rounding 
-    in Settings -> Canonical Rounding, but there is a risk of using it as well. Calculations including very small numbers, for example 
-    0.00000000003 * 0.00000000004 might yield 0 even on a higher precision setting. Therefore canonical rounding is disabled by default. 
-    This is a setting taken directly from mXparser and as the docs say:
-    
-        It solves a huge part of the problem, but comes at a cost in computing performance.
+4. Are results exact? What is Canonical Rounding?
+
+    Since 2.0.9, calculations with + - * / % !, brackets and whole powers are exact: 0.1+0.2 is 0.3, 70% is 0.7 and 2^64 is
+    18446744073709551616. Results that never end or have more than 25 digits, like 1/3, are shown with 16 digits, but the app keeps
+    calculating with the exact value: 1/3 = and then *3 gives 1.
+
+    Functions, constants and roots, like sin or pi, are calculated by mXparser with about 16 digits. The settings Precision, Almost
+    Integer Rounding and Canonical Rounding only affect these. Canonical Rounding can fix small rounding errors, but may turn very
+    small results into 0, so it is disabled by default. This is a setting taken directly from mXparser:
+    [mXparser](https://mathparser.org/)
 
 5. How do percentages work?
 
@@ -48,12 +50,11 @@
 
     You might have a really small screen to support this app. Minimum 5 or 5.5 inches is required since the buttons, result, progressive result tab take up space. We are extremely sorry. Nowadays, vendors provide devices with larger screen sizes so this is not a concerning issue but still this feels bad.
 
-7. How do I stop results from showing up like 1.0E10 or 1.0E-7?
+7. How do I stop results from showing up like 1.0E20 or 1.0E-7?
 
-    This is scientific notation, it is used for very large and very small results. If you'd rather see the full number,
-    go to Settings > Calculator > turn on Disable Scientific Notation. 1.0E10 will then be shown as 10000000000 and 1.0E-7 as 0.0000001.
-
-    This only changes how the result is displayed, the precision of the calculation stays the same.
+    This is scientific notation. It is used for numbers with more than 15 digits before the point, unless the full number is just as short,
+    and for numbers below 0.000001. If you'd rather always see the full number, go to
+    Settings > Calculator > turn on Disable Scientific Notation. 1.0E20 will then be shown as 100000000000000000000 and 1.0E-7 as 0.0000001.
 
 8. Why does typing a number after = start a new calculation?
 
@@ -67,6 +68,11 @@
 10. How do I delete single entries from the history?
 
     Swipe an entry to the side, or long press it to select one or more entries and then tap the delete button. You can undo this for a few seconds.
+
+11. What is the small fraction above the result?
+
+    After =, an exact decimal result is also shown as a fraction, like 3/4 for 0.75. Long fractions are left out. You can turn this off in
+    Settings > Calculator > Show Fractions.
 
 ## Converter
 

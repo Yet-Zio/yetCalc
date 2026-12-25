@@ -11,6 +11,8 @@ import android.view.ActionMode
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
@@ -57,6 +59,11 @@ class CalcText : TextInputEditText {
 
             override fun onDestroyActionMode(mode: ActionMode) {}
         }
+    }
+
+    // Some keyboards show up by themselves for text editors, even with showSoftInputOnFocus turned off
+    override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
+        return if(showSoftInputOnFocus) super.onCreateInputConnection(outAttrs) else null
     }
 
     fun addListener(listener: CalcTextListener) {
