@@ -1,0 +1,17 @@
+Version 2.1.0 is a big update!
+
+New:
+- Date & time mode with a world clock
+- Floating calculator that stays above other apps
+- Christmas theme, and custom themes you can make yourself
+- Convert to several currencies at once, add your own units
+- Backup and restore
+- French and Turkish
+
+Better:
+- More accurate results
+- Percentages work as expected: 200-10% = 180
+- Modern look on all screens
+- Support for Android 17
+
+Many bugs were fixed too. Thanks to everyone who reported them!

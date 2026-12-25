@@ -1,14 +1,27 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+/** Puts HELP.md into the app, where Settings > About > Help shows it. */
+abstract class CopyHelpTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val help: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    // The same line ends on every system keep the build reproducible
+    @TaskAction
+    fun copy() = output.file("HELP.md").get().asFile.writeText(help.get().asFile.readText().replace("\r\n", "\n"))
+}
+
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.jetbrainsKotlinAndroid)
     alias(libs.plugins.aboutLibraries)
 }
 
 android {
     namespace = "yetzio.yetcalc"
-    compileSdk = 36
+    compileSdk = 37
 
     dependenciesInfo {
         includeInApk = false
@@ -26,9 +39,9 @@ android {
     defaultConfig {
         applicationId = "yetzio.yetcalc"
         minSdk = 28
-        targetSdk = 36
-        versionCode = 24
-        versionName = "2.0.8"
+        targetSdk = 37
+        versionCode = 25
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -49,6 +62,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+}
+
+val copyHelp = tasks.register<CopyHelpTask>("copyHelp") {
+    help = rootProject.layout.projectDirectory.file("HELP.md")
+}
+
+androidComponents {
+    onVariants { it.sources.assets?.addGeneratedSourceDirectory(copyHelp, CopyHelpTask::output) }
 }
 
 kotlin {

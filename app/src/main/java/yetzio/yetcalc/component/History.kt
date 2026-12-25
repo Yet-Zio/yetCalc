@@ -6,12 +6,11 @@ import com.google.gson.reflect.TypeToken
 import yetzio.yetcalc.models.HistoryItem
 import yetzio.yetcalc.models.HistoryViewModel
 import java.io.File
+import java.time.DateTimeException
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import java.time.temporal.TemporalQueries
-import java.util.Locale
 
 class History {
     private val mdbName = "calchistory.json"
@@ -20,23 +19,17 @@ class History {
     val type = object : TypeToken<ArrayList<HistoryItem>>() {}.type
     private val gson = Gson()
 
-    val dateFormats = listOf(
-        "FormatStyle.MEDIUM" to DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM).withLocale(Locale.getDefault()),
-        "dd, MMMM yyyy HH:mm:ss" to DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss"),
-        "yyyy, MMMM dd HH:mm:ss" to DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
+    private val dateFormats = listOf(
+        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM),
+        DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss"),
+        DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
     )
 
+    @Synchronized
     fun addToDb(ex: String, res: String) {
         println("DEBUG: Starting write operation for $ex = $res")
         try {
-            val prefs = ctx?.getDefSharedPrefs()
-            val datefmr = when (prefs?.getString(SharedPrefs.DATEHISTKEY, "Default format")) {
-                "dd, MMMM yyyy HH:mm:ss" -> DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss")
-                "yyyy, MMMM dd HH:mm:ss" -> DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
-                else -> DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
-            }.withZone(ZoneOffset.systemDefault()).format(Instant.now())
-
-            val histOut = HistoryItem(datefmr, ex, res)
+            val histOut = HistoryItem(Instant.now().toString(), ex, res)
             val dbFile = File(ctx?.filesDir, mdbName)
 
             // Read existing items
@@ -76,6 +69,7 @@ class History {
         }
     }
 
+    @Synchronized
     fun getHistoryItems(): ArrayList<HistoryItem> {
         println("DEBUG: Starting read operation")
         val retList = arrayListOf<HistoryItem>()
@@ -91,23 +85,15 @@ class History {
                     val histItems = gson.fromJson<ArrayList<HistoryItem>>(dbContent, type)
                     println("DEBUG: Parsed ${histItems.size} items")
 
+                    val displayFormat = when (ctx?.getDefSharedPrefs()
+                        ?.getString(SharedPrefs.DATEHISTKEY, "Default format")) {
+                        "dd, MMMM yyyy HH:mm:ss" -> DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss")
+                        "yyyy, MMMM dd HH:mm:ss" -> DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
+                        else -> DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
+                    }.withZone(ZoneOffset.systemDefault())
+
                     for (histItem in histItems) {
-                        val datefmr = when (detectDateFormat(histItem.timestamp, dateFormats)) {
-                            "dd, MMMM yyyy HH:mm:ss" -> DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss")
-                            "yyyy, MMMM dd HH:mm:ss" -> DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
-                            else -> DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
-                        }.withZone(ZoneOffset.systemDefault())
-
-                        val parsedInstant = datefmr.parse(histItem.timestamp, Instant::from)
-                        val desFmr = when (ctx?.getDefSharedPrefs()
-                            ?.getString(SharedPrefs.DATEHISTKEY, "Default format")) {
-                            "dd, MMMM yyyy HH:mm:ss" -> DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss")
-                            "yyyy, MMMM dd HH:mm:ss" -> DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
-                            else -> DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
-                        }.withZone(ZoneOffset.systemDefault())
-
-                        val formattedDate = desFmr.format(parsedInstant)
-                        histItem.timestamp = formattedDate
+                        parseTime(histItem.timestamp)?.let { histItem.timestamp = displayFormat.format(it) }
                     }
                     retList.addAll(histItems.reversed())
                 } catch (e: Exception) {
@@ -126,6 +112,36 @@ class History {
 
     }
 
+    /** Deletes the entries at [positions] of the list from [getHistoryItems] and returns them for [restoreItems]. */
+    @Synchronized
+    fun removeItems(positions: Set<Int>): Map<Int, HistoryItem> {
+        val items = readItems()
+        // The file has the oldest entry first, the list the newest
+        val removed = positions.map { items.size - 1 - it }.filter { it in items.indices }.sorted().associateWith { items[it] }
+
+        writeItems(items.filterIndexed { index, _ -> index !in removed })
+        return removed
+    }
+
+    @Synchronized
+    fun restoreItems(removed: Map<Int, HistoryItem>) {
+        val items = readItems()
+        for ((index, item) in removed) items.add(index.coerceAtMost(items.size), item)
+        writeItems(items)
+    }
+
+    private fun readItems(): ArrayList<HistoryItem> {
+        if (!File(ctx?.filesDir, mdbName).exists()) return arrayListOf()
+        val content = ctx?.openFileInput(mdbName)?.bufferedReader()?.use { it.readText() }
+        return gson.fromJson<ArrayList<HistoryItem>>(content, type) ?: arrayListOf()
+    }
+
+    private fun writeItems(items: List<HistoryItem>) {
+        ctx?.openFileOutput(mdbName, Context.MODE_PRIVATE)?.use { it.write(gson.toJson(items).toByteArray()) }
+        histViewModel?.listCount?.postValue(items.size)
+    }
+
+    @Synchronized
     fun emptyDB() {
         println("DEBUG: Emptying database")
         val dbfile = File(ctx?.filesDir, mdbName)
@@ -137,20 +153,30 @@ class History {
         }
     }
 
-    private fun detectDateFormat(dateString: String, dateFormats: List<Pair<String, DateTimeFormatter>>): String? {
-        for ((formatName, formatter) in dateFormats) {
+    /** The entries with times that do not depend on the language or the settings, for a backup. */
+    @Synchronized
+    fun exportItems(): List<HistoryItem> = readItems().onEach { item ->
+        parseTime(item.timestamp)?.let { item.timestamp = it.toString() }
+    }
+
+    /** Adds the entries that are not in the history yet. */
+    @Synchronized
+    fun importItems(items: List<HistoryItem>) {
+        val current = exportItems()
+        val all = current + (items - current.toSet())
+        // Entries without a readable time are the oldest
+        writeItems(all.sortedBy { parseTime(it.timestamp) ?: Instant.MIN })
+    }
+
+    // New entries are saved in a fixed format, older versions saved the text that was shown
+    private fun parseTime(text: String): Instant? {
+        for (formatter in listOf(DateTimeFormatter.ISO_INSTANT) + dateFormats) {
             try {
-                val parsedDate = formatter.parse(dateString)
-                if (formatter != DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM) || parsedDate.query(
-                        TemporalQueries.zoneId()) != null) {
-                    return formatName
-                }
-            } catch (e: Exception) {
-                println("DEBUG: Format $formatName didn't match.")
+                return formatter.withZone(ZoneOffset.systemDefault()).parse(text, Instant::from)
+            } catch (_: DateTimeException) {
+                // Try the next format
             }
         }
         return null
     }
-
-
 }

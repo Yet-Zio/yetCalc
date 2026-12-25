@@ -18,7 +18,7 @@
     <color name="altbuttonclicked">#313131</color>
 
     <color name="calc_textdef">#A0CAAB</color>
-    <color name="eastereggTextColor">#A0CAAB</color>
+    <color name="eastereggTextColor">#D9F7E6</color>
 
     <color name="modeborder">#50A0CAAB</color>
     <color name="popupBG">#464646</color>
@@ -87,8 +87,8 @@
 
     <color name="amoled_numberbutton_clicked">#1A1A1A</color>
 
-    <color name="amoled_eqbutton">#1A1A1A</color>
-    <color name="amoled_eqbutton_clicked">#2D2D2D</color>
+    <color name="amoled_eqbutton">#3D3D3D</color>
+    <color name="amoled_eqbutton_clicked">#525252</color>
     <color name="amoled_eqbuttonText">#A0A0A0</color>
 
     <color name="amoled_tabnotselected">#808080</color>

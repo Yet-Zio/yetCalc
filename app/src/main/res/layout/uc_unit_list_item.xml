@@ -1,39 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/unitTextContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/container_round_ripple"
     android:clickable="true"
     android:focusable="true"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
     android:orientation="horizontal"
-    android:paddingTop="5dp"
-    android:paddingStart="5dp"
-    android:paddingEnd="5dp"
-    android:paddingBottom="5dp">
+    android:padding="5dp">
 
     <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/unitTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_marginStart="10dp"
-        android:layout_weight="1"
+        android:id="@+id/unitBadge"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/currency_row_bg"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
         android:textColor="?attr/textExpressionColor"
-        android:gravity="center|start"
-        android:text="Item Name" />
+        android:textSize="20dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/unitTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="?attr/textExpressionColor" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/unitSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/nunitosans"
+            android:maxLines="1"
+            android:textColor="?attr/textResultColor"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/editItemButton"
+        style="@style/PinButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:contentDescription="@string/custom_unit_edit"
+        app:icon="@drawable/round_edit_24"
+        app:iconGravity="textStart"
+        app:iconSize="22dp"
+        app:iconTint="?attr/textExpressionColor"
+        app:rippleColor="?attr/altRippleColor" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/pinItemButton"
+        style="@style/PinButton"
         android:layout_width="50dp"
         android:layout_height="50dp"
-        style="@style/PinButton"
+        android:contentDescription="@string/pin_unit"
         app:icon="@drawable/outline_push_pin_24"
-        app:iconSize="24dp"
         app:iconGravity="textStart"
+        app:iconSize="24dp"
         app:iconTint="?attr/textExpressionColor"
-        app:rippleColor="?attr/altRippleColor"
-        android:clickable="true"
-        android:focusable="true"
-        />
+        app:rippleColor="?attr/altRippleColor" />
 </LinearLayout>

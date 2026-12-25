@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/floating_bg"
+    android:clipToOutline="true"
+    android:foreground="@drawable/floating_border"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/floatingHeader"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/round_drag_handle_24"
+            android:tint="?attr/altIconColor"
+            tools:ignore="UseAppTint" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/nunitosans"
+            android:maxLines="1"
+            android:text="@string/app_name"
+            android:textColor="?attr/calcTextDefaultColor"
+            android:textSize="15sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingCopy"
+            style="@style/CircularButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:backgroundTint="@android:color/transparent"
+            android:contentDescription="@string/floating_copy"
+            android:minWidth="0dp"
+            app:icon="@drawable/ic_content_copy_24"
+            app:iconGravity="textStart"
+            app:iconSize="20dp"
+            app:iconTint="?attr/altIconColor"
+            app:rippleColor="?attr/altRippleColor" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingClose"
+            style="@style/CircularButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:backgroundTint="@android:color/transparent"
+            android:contentDescription="@string/floating_close"
+            android:minWidth="0dp"
+            app:icon="@drawable/round_close_24"
+            app:iconGravity="textStart"
+            app:iconSize="20dp"
+            app:iconTint="?attr/altIconColor"
+            app:rippleColor="?attr/altRippleColor" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/floatingExpression"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="start"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="end"
+        android:paddingHorizontal="18dp"
+        android:singleLine="true"
+        android:textColor="?attr/textExpressionColor"
+        android:textSize="28sp" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/floatingResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="end"
+        android:paddingHorizontal="18dp"
+        android:paddingBottom="8dp"
+        android:singleLine="true"
+        android:textColor="?attr/textResultColor"
+        android:textSize="17sp" />
+
+    <yetzio.yetcalc.widget.KeypadLayout
+        android:id="@+id/floatingKeypad"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:background="?attr/darkViewColor"
+        android:padding="6dp"
+        app:keypadColumns="4">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingClear"
+            style="@style/ACButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="@string/ac_buttontext" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingBracket"
+            style="@style/SpecialButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="( )" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingPercent"
+            style="@style/SpecialButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="@string/percent_bttext" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingDivide"
+            style="@style/SpecialButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="@string/dividetext"
+            android:tag="/" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating7"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="7" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating8"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="8" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating9"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="9" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingMultiply"
+            style="@style/SpecialButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="@string/mulop"
+            android:tag="*" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating4"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="4" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating5"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="5" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating6"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="6" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingMinus"
+            style="@style/SpecialButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="@string/minusop"
+            android:tag="-" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating1"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating2"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="2" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating3"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="3" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingPlus"
+            style="@style/SpecialButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="@string/plusop"
+            android:tag="+" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floating0"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="0" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingPoint"
+            style="@style/NumberButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingDelete"
+            style="@style/SpecialButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:contentDescription="@string/floating_delete"
+            app:icon="@drawable/backspace_outline"
+            app:iconGravity="textStart"
+            app:iconSize="22dp"
+            app:iconTint="?attr/calcTextDefaultColor" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingEquals"
+            style="@style/EqualButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textSize="24sp"
+            android:text="@string/equalop" />
+    </yetzio.yetcalc.widget.KeypadLayout>
+</LinearLayout>

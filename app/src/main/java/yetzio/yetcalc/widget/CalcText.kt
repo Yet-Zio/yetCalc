@@ -5,19 +5,26 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.text.Layout
+import android.text.TextPaint
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.ActionMode
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnPreDraw
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
+import kotlin.math.abs
 
 interface CalcTextListener {
     fun onUpdate()
@@ -56,6 +63,46 @@ class CalcText : TextInputEditText {
             }
 
             override fun onDestroyActionMode(mode: ActionMode) {}
+        }
+    }
+
+    // Some keyboards show up by themselves for text editors, even with showSoftInputOnFocus turned off
+    override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
+        return if(showSoftInputOnFocus) super.onCreateInputConnection(outAttrs) else null
+    }
+
+    /** If set, long text gets smaller to fit, down to about half of this size. Longer text scrolls. */
+    var maxTextSize = 0f
+        set(value) {
+            field = value
+            fitText()
+        }
+
+    private fun fitText() {
+        if(maxTextSize <= 0f) return
+
+        val available = width - compoundPaddingLeft - compoundPaddingRight
+        val paint = TextPaint(paint).apply { textSize = maxTextSize }
+        val needed = Layout.getDesiredWidth(text ?: "", paint)
+
+        val scale = if(available <= 0 || needed <= available) 1f else (available / needed * 0.98f).coerceAtLeast(0.55f)
+        val size = maxTextSize * scale
+        if(abs(textSize - size) > 0.5f) setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
+    }
+
+    override fun onTextChanged(text: CharSequence?, start: Int, lengthBefore: Int, lengthAfter: Int) {
+        super.onTextChanged(text, start, lengthBefore, lengthAfter)
+        fitText()
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if(w != oldw) post { fitText() }
+    }
+
+    fun scrollToStart() {
+        doOnPreDraw {
+            post { layout?.let { scrollTo(it.getLineLeft(0).toInt().coerceAtLeast(0), 0) } }
         }
     }
 
@@ -131,6 +178,14 @@ class CalcText : TextInputEditText {
             android.R.id.copy -> onTextCopy()
         }
         return consumed
+    }
+
+    // Keys of a hardware keyboard
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        val before = text.toString()
+        val handled = super.onKeyDown(keyCode, event)
+        if(text.toString() != before) onTextPaste()
+        return handled
     }
 
     fun onTextCut() {

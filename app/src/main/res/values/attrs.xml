@@ -50,4 +50,34 @@
     <!-- Unit Conversion -->
     <attr name="tabNotSelectedColor" format="color" />
     <attr name="tabSelectedColor" format="color" />
+
+    <!-- The colors that ColorTheme uses for all of the above -->
+    <attr name="themeBackground" format="color" />
+    <attr name="themeKeypad" format="color" />
+    <attr name="themeBox" format="color" />
+    <attr name="themePressed" format="color" />
+    <attr name="themeText" format="color" />
+    <attr name="themeSecondary" format="color" />
+    <attr name="themeAccent" format="color" />
+    <attr name="themeClear" format="color" />
+    <attr name="themeEquals" format="color" />
+    <attr name="themeEqualsText" format="color" />
+    <attr name="themeEqualsPressed" format="color" />
+    <attr name="themeDisabled" format="color" />
+    <attr name="themeBorder" format="color" />
+
+    <declare-styleable name="KeypadLayout">
+        <attr name="keypadColumns" format="integer" />
+        <attr name="keypadPill" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="KeypadLayout_Layout">
+        <attr name="layout_keypadSpan" format="integer" />
+        <!-- Set by the styles of the keys. Decides how the key is filled -->
+        <attr name="layout_keyRole" format="enum">
+            <enum name="plain" value="0" />
+            <enum name="number" value="1" />
+            <enum name="operator" value="2" />
+            <enum name="equals" value="3" />
+        </attr>
+    </declare-styleable>
 </resources>

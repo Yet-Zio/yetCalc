@@ -20,6 +20,7 @@ import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.YetCalc
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.utils.getThemeColor
 
@@ -143,6 +144,14 @@ class ThemePreference(context: Context, attrs: AttributeSet) : Preference(contex
             }
         }
 
+        if(selectedTheme == SharedPrefs.FESTIVE_THEME || selectedTheme == SharedPrefs.CUSTOM_THEME){
+            for(id in listOf(R.id.systemDefaultBt, R.id.lightThBt, R.id.darkThBt)){
+                themeToggleGroup.findViewById<MaterialButton>(id).backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, android.R.color.transparent))
+            }
+            abyssSwitch.isChecked = false
+            matYouSwitch.isChecked = false
+        }
+
         if(!matYouSwitch.isChecked){
             if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S){
                 youColorsContainer.visibility = View.GONE
@@ -245,25 +254,21 @@ class ThemePreference(context: Context, attrs: AttributeSet) : Preference(contex
         applyTheme(theme)
     }
 
-    fun applyThemeAndRecreateActivities(context: Context) {
-        (context as? Activity)?.runOnUiThread {
-            val tracker = (context.applicationContext as YetCalc).activityTracker
-            tracker.recreateAllActivities()
-        }
+    private fun applyTheme(theme: String) = applyTheme(context, theme)
+}
+
+/** Shows the saved [theme] in every open screen. */
+fun applyTheme(context: Context, theme: String) {
+    when (theme) {
+        context.getString(R.string.system_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        context.getString(R.string.light_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        context.getString(R.string.dark_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        context.getString(R.string.abyss_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        context.getString(R.string.materialyou_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        else -> context.extraTheme()?.let { AppCompatDelegate.setDefaultNightMode(it.nightMode) }
     }
 
-    private fun applyTheme(theme: String) {
-        // Implement the logic to apply the theme based on the selected value
-        when (theme) {
-            context.getString(R.string.system_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-            context.getString(R.string.light_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-            context.getString(R.string.dark_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            context.getString(R.string.abyss_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            context.getString(R.string.materialyou_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-        }
-
-        applyThemeAndRecreateActivities(context)
+    (context as? Activity)?.runOnUiThread {
+        (context.applicationContext as YetCalc).activityTracker.recreateAllActivities()
     }
-
-
 }

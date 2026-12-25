@@ -1,8 +1,8 @@
 <resources>
     <string name="author_name" translatable="false">Yet Zio</string>
     <string name="app_name" translatable="false">yetCalc</string>
-    <string name="VERSION_NUM" translatable="false">2.0.8</string>
-    <string name="VERSION_NAMEANDNUM">Fine Tuned (2.0.8)</string>
+    <string name="VERSION_NUM" translatable="false">2.1.0</string>
+    <string name="VERSION_NAMEANDNUM">Northern Lights (2.1.0)</string>
     <string name="eastereggtoast">Congratulations, Now you are a Gigachad!</string>
     <string name="app_descrp">Yet another calculator by Yet Zio</string>
     <string name="ghbtext">View on GitHub</string>
@@ -36,7 +36,7 @@
     <string name="numbertwo" translatable="false">2</string>
     <string name="numberthree" translatable="false">3</string>
     <string name="plusop" translatable="false">+</string>
-    <string name="numberzero" translatable="false">𝟬</string>
+    <string name="numberzero" translatable="false">0</string>
     <string name="point_text" translatable="false">.</string>
     <string name="equalop" translatable="false">=</string>
     <string name="radiantext" translatable="false">RAD</string>
@@ -925,11 +925,13 @@
         <item>Stones(st)</item>
         <item>Tons(US)</item>
         <item>Tons(UK)</item>
-        <item>Catties(斤)</item>
+        <item>Catties(Taiwan 台斤)</item>
         <item>Grains(gr)</item>
         <item>Gigagrams(Gg)</item>
         <item>Teragrams(Tg)</item>
         <item>Petagrams(Pg)</item>
+        <item>Catties(China 市斤)</item>
+        <item>Catties(Hong Kong 司馬斤)</item>
     </string-array>
 
     <string-array name="temperaturelist">
@@ -1010,6 +1012,9 @@
         <item>Baryes(Ba)</item>
         <item>Sthenes(sn)</item>
         <item>Millimetres of mercury(mmHg)</item>
+        <item>Inches of mercury(inHg)</item>
+        <item>Inches of water(inH₂O)</item>
+        <item>Millibars(mbar)</item>
     </string-array>
 
     <string-array name="timelist">
@@ -1117,7 +1122,7 @@
     <string name="secondprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000001</string>
     <string name="thirdprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
     <string name="fourthprectext" translatable="false">1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
-    <string name="back_nin_naction">Fine\nTuned</string>
+    <string name="back_nin_naction">Northern\nLights</string>
 
     <!-- prefs -->
     <string name="viewsourcetitle">View Source Code</string>
@@ -1146,6 +1151,124 @@
 
     <string name="canonicalrtitle">Canonical Rounding</string>
     <string name="canonicalrsubtext">Solves precision problems like 0.1 + 0.2. Enabling this might cause losing precision in really small numbers</string>
+
+    <string name="disablescinotrtitle">Disable Scientific Notation</string>
+    <string name="disablescinotrsubtext">If toggled, calculation results are never converted into scientific notation</string>
+
+    <string name="appendresulttitle">Continue Typing After Result</string>
+    <string name="appendresultsubtext">Numbers typed after = are added to the result instead of starting a new calculation</string>
+
+    <string name="textsizetitle">Text Size</string>
+    <string-array name="text_sizes">
+        <item>Small</item>
+        <item>Normal</item>
+        <item>Large</item>
+    </string-array>
+    <string-array name="text_size_values" translatable="false">
+        <item>small</item>
+        <item>normal</item>
+        <item>large</item>
+    </string-array>
+    <string name="showfractiontitle">Show Fractions</string>
+    <string name="showfractionsubtext">Shows the fraction above a decimal result, like 3/4 for 0.75</string>
+    <string name="strictpercenttitle">Strict Percentages</string>
+    <string name="strictpercentsubtext">Percentages are always parts of 1, so 200 - 10% gives 199.9 instead of 180</string>
+
+    <string name="error_divide_by_zero">Can\'t divide by zero</string>
+    <string name="error_too_large">Result is too large</string>
+    <string name="error_undefined">Undefined result</string>
+    <string name="error_invalid_expression">Invalid expression</string>
+
+    <string name="date_mode">Date &amp; time</string>
+    <string name="date_difference">Difference</string>
+    <string name="date_age">Age</string>
+    <string name="date_add_subtract">Add or subtract</string>
+    <string name="date_from">From</string>
+    <string name="date_to">To</string>
+    <string name="date_birth">Date of birth</string>
+    <string name="date_age_on">Age on</string>
+    <string name="date_start">Start date</string>
+    <string name="date_select">Select a date</string>
+    <string name="date_not_born">The date of birth is after the second date</string>
+    <string name="date_next_birthday">Next birthday: %1$s (in %2$s)</string>
+    <string name="date_add">Add</string>
+    <string name="date_subtract">Subtract</string>
+    <string name="date_playback">Playback</string>
+    <string name="playback_speed">Speed</string>
+    <string name="playback_invalid_speed">The speed has to be above 0</string>
+    <string name="playback_saved">%s shorter</string>
+    <string name="playback_longer">%s longer</string>
+    <string name="date_result">Result</string>
+    <string name="date_select_birth">Select your date of birth</string>
+    <string name="playback_speed_times">%s×</string>
+    <string name="swap_units">Swap</string>
+    <string name="date_share">Share</string>
+    <string name="time_zones">Time zones</string>
+    <string name="time_zones_places">Places</string>
+    <string name="time_zones_add">Add place</string>
+    <string name="time_zones_map_hint">Swipe the map to change the time</string>
+    <string name="time_zones_map">World map. The time is %s</string>
+    <string name="time_zones_now">Now</string>
+    <string name="time_zones_later">One hour later</string>
+    <string name="time_zones_earlier">One hour earlier</string>
+    <string name="time_zones_my_place">My place</string>
+    <string name="time_zones_same_time">Same time</string>
+    <string name="time_zones_offset">%s h</string>
+    <string name="time_zones_set_time">Set the time here</string>
+    <string name="time_zones_set_date">Set the date</string>
+    <string name="time_zones_make_home">Use as my place</string>
+    <string name="time_zones_remove">Remove</string>
+    <string name="time_zones_options">Options for %s</string>
+    <string name="time_zones_search_empty">No places found. Try a larger city nearby</string>
+    <string name="playback_hours_hint">Hours</string>
+    <string name="playback_minutes_hint">Minutes</string>
+    <string name="playback_seconds_hint">Seconds</string>
+    <plurals name="time_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="time_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="time_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <string name="date_years_hint">Years</string>
+    <string name="date_months_hint">Months</string>
+    <string name="date_days_hint">Days</string>
+    <plurals name="date_years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <plurals name="date_months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="date_weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <plurals name="date_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <string name="more_currencies">More currencies</string>
+    <string name="add_currency">Add</string>
+    <string name="more_currencies_hint">Add currencies to see an amount in all of them at once</string>
+    <string name="currency_equals">%1$s %2$s equals</string>
+    <string name="remove_currency">Remove %s</string>
+    <string name="undo">Undo</string>
+    <plurals name="history_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="history_deleted">
+        <item quantity="one">%d entry deleted</item>
+        <item quantity="other">%d entries deleted</item>
+    </plurals>
 
     <string name="datehisttitle">Date History Format</string>
     <string name="datehistrsubtext">Select your desired date format for history</string>
@@ -1176,6 +1299,109 @@
 
     <string name="appctgtitle">App</string>
 
+    <string name="festive_themes">Festive themes</string>
+    <string name="christmas_theme">Christmas</string>
+    <string name="custom_themes">Your themes</string>
+    <string name="theme_my">My theme</string>
+    <string name="theme_in_use">In use</string>
+    <string name="theme_import">Import a theme</string>
+    <string name="theme_import_summary">Add a theme from a file</string>
+    <string name="theme_export">Save a template</string>
+    <string name="theme_export_summary">A file with the current colors and explanations, to make your own theme</string>
+    <string name="theme_needs_android_11">Your own themes need Android 11 or newer</string>
+    <string name="theme_exported">Template saved. Change its colors with a text editor, then import it.</string>
+    <string name="theme_export_failed">The template could not be saved</string>
+    <string name="theme_imported">%s was added</string>
+    <plurals name="theme_imported_adjusted">
+        <item quantity="one">%1$s was added. %2$d color was changed to keep everything readable.</item>
+        <item quantity="other">%1$s was added. %2$d colors were changed to keep everything readable.</item>
+    </plurals>
+    <string name="theme_import_failed">Theme not added</string>
+    <string name="theme_not_a_theme">This file is not a yetCalc theme. Save a template to see how a theme looks.</string>
+    <string name="theme_broken">The file is damaged. Look for a missing comma or quotation mark near %s.</string>
+    <string name="theme_wrong_color">The color \"%s\" is not valid. Colors look like #FF8800.</string>
+    <string name="theme_delete">Delete</string>
+    <string name="theme_delete_confirm">Delete %s?</string>
+
+    <string name="floating_title">Floating calculator</string>
+    <string name="floating_summary">Open a small calculator above other apps</string>
+    <string name="floating_permission">To stay above other apps, the floating calculator needs the permission to be displayed over them. Allow it for yetCalc on the next screen, then go back.</string>
+    <string name="floating_open_settings">Open settings</string>
+    <string name="floating_notification">Tap to close</string>
+    <string name="floating_copy">Copy the result</string>
+    <string name="floating_close">Close</string>
+    <string name="floating_delete">Delete</string>
+
+    <string name="ingredient">Ingredient</string>
+    <string name="density">Density</string>
+    <string name="density_reset">Reset</string>
+    <string name="density_hint">An average. Change it if yours is packed looser or tighter.</string>
+    <string-array name="ingredients">
+        <item>Water</item>
+        <item>Milk</item>
+        <item>Cream</item>
+        <item>Yogurt</item>
+        <item>Sour cream</item>
+        <item>Vegetable oil</item>
+        <item>Olive oil</item>
+        <item>Butter</item>
+        <item>Honey</item>
+        <item>Maple syrup</item>
+        <item>Flour</item>
+        <item>Whole wheat flour</item>
+        <item>Semolina</item>
+        <item>Corn starch</item>
+        <item>Ground almonds</item>
+        <item>Sugar</item>
+        <item>Brown sugar (packed)</item>
+        <item>Powdered sugar</item>
+        <item>Cocoa powder</item>
+        <item>Chocolate chips</item>
+        <item>Salt</item>
+        <item>Baking powder</item>
+        <item>Baking soda</item>
+        <item>Dry yeast</item>
+        <item>Rice (uncooked)</item>
+        <item>Rolled oats</item>
+        <item>Breadcrumbs</item>
+        <item>Grated cheese</item>
+        <item>Peanut butter</item>
+    </string-array>
+
+    <string name="custom_unit_add">Add your own unit</string>
+    <string name="custom_unit_edit">Edit unit</string>
+    <string name="custom_unit_name">Name</string>
+    <string name="custom_unit_unnamed">new unit</string>
+    <string name="custom_unit_size">%1$s %2$s equals</string>
+    <string name="custom_unit_equals">%1$s %2$s = %3$s %4$s</string>
+    <string name="custom_unit_save">Save</string>
+    <string name="custom_unit_delete">Delete</string>
+    <string name="custom_unit_no_name">Enter a name</string>
+    <string name="custom_unit_name_taken">There is already a unit with this name</string>
+    <string name="custom_unit_no_size">Enter a number above 0</string>
+    <string name="no_units_found">Nothing found</string>
+    <string name="pin_unit">Pin</string>
+
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_summary">Save your settings to a file or load them</string>
+    <string name="backup_include_history">Include history</string>
+    <string name="backup_include_history_summary">Also save your calculations in the file</string>
+    <string name="backup_save">Save to a file</string>
+    <string name="backup_save_summary">Choose where to save your settings, pinned units and currencies</string>
+    <string name="backup_load">Load from a file</string>
+    <string name="backup_load_summary">Replace your settings with those from a backup</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="backup_save_failed">The backup could not be saved</string>
+    <string name="backup_load_failed">This file is not a yetCalc backup, or it is damaged. Nothing was changed.</string>
+    <string name="backup_confirm">Replace your current settings with the ones from this file?</string>
+    <plurals name="backup_confirm_history">
+        <item quantity="one">It also has %d calculation. It is added to your history, and nothing is removed.</item>
+        <item quantity="other">It also has %d calculations. They are added to your history, and nothing is removed.</item>
+    </plurals>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_settings_only">Settings only</string>
+
     <string name="donatetitle">Donate</string>
     <string name="donatesubtext">Make a difference with your contribution.</string>
 
@@ -1193,4 +1419,7 @@
 
     <string name="dtmFormattitle">Date Format (Currency)</string>
     <string name="dtmFormatsubtext">Select the desired date format that you understand</string>
+    <string name="help_summary">Questions and answers about the app</string>
+    <string name="help_open">Open</string>
+    <string name="help_closed">Closed</string>
 </resources>

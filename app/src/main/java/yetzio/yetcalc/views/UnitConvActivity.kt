@@ -17,6 +17,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.enabledUnitGroups
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
 import yetzio.yetcalc.models.UnitConvRecentTab
@@ -28,6 +29,7 @@ import yetzio.yetcalc.views.fragments.AreaFragment
 import yetzio.yetcalc.views.fragments.CurrencyFragment
 import yetzio.yetcalc.views.fragments.DataFragment
 import yetzio.yetcalc.views.fragments.EnergyFragment
+import yetzio.yetcalc.views.fragments.IngredientsFragment
 import yetzio.yetcalc.views.fragments.LengthFragment
 import yetzio.yetcalc.views.fragments.PowerFragment
 import yetzio.yetcalc.views.fragments.PressureFragment
@@ -50,8 +52,6 @@ class UnitConvActivity : CalcBaseActivity() {
     private var orderChanged: Boolean = false
 
     private val enabledGroups = mutableListOf<UnitGroup>()
-
-    private val deflist = "Currency,Length,Volume,Area,Weight/Mass,Temperature,Speed,Power,Energy,Pressure,Time,Angle,Data"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         currentView = CalcView.CONVERTER
@@ -98,17 +98,8 @@ class UnitConvActivity : CalcBaseActivity() {
     }
 
     private fun loadUnitGroups() {
-        val enabledGroupNames = preferences.getString(SharedPrefs.KEY_ENABLED_GROUPS, deflist)
-        val enabledGroupList = enabledGroupNames?.split(",") ?: listOf()
-
-        if (enabledGroupList.isNotEmpty()) {
-            enabledGroups.clear()
-            enabledGroupList.forEach { enabledGroupName ->
-                if(enabledGroupName.isNotEmpty()){
-                    enabledGroups.add(UnitGroup(enabledGroupName, true))
-                }
-            }
-        }
+        enabledGroups.clear()
+        preferences.enabledUnitGroups().mapTo(enabledGroups) { UnitGroup(it, true) }
     }
 
     fun refreshCurrentFragment() {
@@ -146,6 +137,7 @@ class UnitConvActivity : CalcBaseActivity() {
             R.id.volChip -> loadFragment(VolumeFragment())
             R.id.areaChip -> loadFragment(AreaFragment())
             R.id.wmChip -> loadFragment(WeightFragment())
+            R.id.ingredientsChip -> loadFragment(IngredientsFragment())
             R.id.tempChip -> loadFragment(TemperatureFragment())
             R.id.speedChip -> loadFragment(SpeedFragment())
             R.id.powerChip -> loadFragment(PowerFragment())
@@ -212,7 +204,7 @@ class UnitConvActivity : CalcBaseActivity() {
 
                     horizontalScrollView.post {
                         val chipLeftPosition = selectedChip.left
-                        horizontalScrollView.smoothScrollTo(chipLeftPosition, 0)
+                        horizontalScrollView.smoothScrollTo(chipLeftPosition - unitChipsContainer.paddingLeft, 0)
                     }
                 }
 
@@ -228,6 +220,7 @@ class UnitConvActivity : CalcBaseActivity() {
             "Volume" -> R.id.volChip
             "Area" -> R.id.areaChip
             "Weight/Mass" -> R.id.wmChip
+            "Ingredients" -> R.id.ingredientsChip
             "Temperature" -> R.id.tempChip
             "Speed" -> R.id.speedChip
             "Power" -> R.id.powerChip
@@ -247,6 +240,7 @@ class UnitConvActivity : CalcBaseActivity() {
             "Volume" -> R.drawable.ic_local_drink_24
             "Area" -> R.drawable.ic_area_chart_24
             "Weight/Mass" -> R.drawable.ic_monitor_weight_24
+            "Ingredients" -> R.drawable.ic_ingredients_24
             "Temperature" -> R.drawable.ic_thermostat_24
             "Speed" -> R.drawable.ic_speed_24
             "Power" -> R.drawable.ic_bolt_24

@@ -12,6 +12,7 @@ import android.widget.LinearLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.edit
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
@@ -20,11 +21,11 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
+import yetzio.yetcalc.component.CalcResult
+import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
@@ -44,6 +45,10 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
     private var button_list = ArrayList<MaterialButton>()
 
     private val mCoroutineScope = CoroutineScope(Dispatchers.Main)
+    private val resultLoader = ResultLoader(mCoroutineScope){
+        PGCalc.evaluate(it, mviewModel.numberSys.value ?: NumberSystem.DEC)
+    }
+    private var shownNumberSys: NumberSystem? = null
 
     private lateinit var acbutton: MaterialButton
     private lateinit var leftshbutton: MaterialButton
@@ -150,6 +155,7 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                 val customFont = ResourcesCompat.getFont(this, R.font.nunitosans)
                 textexpression.typeface = customFont
             }
+            setupDisplay(textexpression, textres)
             mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
         }
         settingsBt = findViewById(R.id.settingsButton)
@@ -179,9 +185,13 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
             override fun onSolve(selectedText: String): String {
                 return runBlocking {
                     val result = withContext(Dispatchers.Default) {
-                        mviewModel.numberSys.value?.let { PGCalc.calculate(selectedText, it) }
+                        mviewModel.numberSys.value?.let { PGCalc.evaluate(selectedText, it) }
                     }
-                    result.toString()
+                    when(result){
+                        is CalcResult.Value -> result.text
+                        is CalcResult.Error -> getString(result.message)
+                        null -> ""
+                    }
                 }
             }
         })
@@ -192,6 +202,7 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
         }
 
         textres = findViewById(R.id.textres)
+        setupDisplay(textexpression, textres)
 
         if(getScreenOrientation(applicationContext) == Configuration.ORIENTATION_PORTRAIT){
             dropContainer = findViewById(R.id.dropContainer)
@@ -301,6 +312,9 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
 
         setOnClickListeners()
         setOnLongClickListeners()
+        if(savedInstanceState == null){
+            restoreExpression()
+        }
         setupNumberSystemContainers()
 
         restoreModesAndConfiguration(savedInstanceState)
@@ -313,6 +327,28 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                 startActivity(setIntent)
             }
         })
+    }
+
+    override fun onPause() {
+        super.onPause()
+
+        preferences.edit {
+            putString(SharedPrefs.PGEXPR, textexpression.text.toString())
+            putString(SharedPrefs.PGNUMSYS, mviewModel.numberSys.value?.name)
+        }
+    }
+
+    // Every mode switch creates a new activity, so the expression has to be brought back
+    private fun restoreExpression(){
+        val expression = preferences.getString(SharedPrefs.PGEXPR, "").toString()
+        if(expression.isEmpty()) return
+
+        val savedNumSys = preferences.getString(SharedPrefs.PGNUMSYS, null)
+        mviewModel.numberSys.value = NumberSystem.entries.find { it.name == savedNumSys } ?: NumberSystem.DEC
+
+        textexpression.setText(expression)
+        textexpression.setSelection(expression.length)
+        evaluate_expr()
     }
 
     private fun launchSettings(){
@@ -394,12 +430,17 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
         }
 
         mviewModel.numberSys.observe(this, Observer { _ ->
-            println("Number sys changed")
-            setCurrentNumberSystem()
+            // Also called on start, when there is nothing to convert
+            if(mviewModel.numberSys.value != shownNumberSys){
+                setCurrentNumberSystem()
+                setResultonNumSys()
+            }
         })
     }
 
     private fun setCurrentNumberSystem(){
+        shownNumberSys = mviewModel.numberSys.value
+
         when(mviewModel.numberSys.value){
             NumberSystem.DEC -> {
                 decHead.setTextColor(getThemeColor(R.attr.calcTextDefaultColor))
@@ -414,7 +455,6 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                 binHead.setTextColor(getThemeColor(R.attr.disabledTextColor))
                 binRes.setTextColor(getThemeColor(R.attr.disabledTextColor))
 
-                setResultonNumSys()
                 setDecimalButtons()
             }
             NumberSystem.HEX -> {
@@ -430,7 +470,6 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                 binHead.setTextColor(getThemeColor(R.attr.disabledTextColor))
                 binRes.setTextColor(getThemeColor(R.attr.disabledTextColor))
 
-                setResultonNumSys()
                 setHexaDecimalButtons()
             }
             NumberSystem.OCT -> {
@@ -446,7 +485,6 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                 binHead.setTextColor(getThemeColor(R.attr.disabledTextColor))
                 binRes.setTextColor(getThemeColor(R.attr.disabledTextColor))
 
-                setResultonNumSys()
                 setOctalButtons()
             }
             NumberSystem.BIN -> {
@@ -462,7 +500,6 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                 octHead.setTextColor(getThemeColor(R.attr.disabledTextColor))
                 octRes.setTextColor(getThemeColor(R.attr.disabledTextColor))
 
-                setResultonNumSys()
                 setBinaryButtons()
             }
 
@@ -479,7 +516,6 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                 binHead.setTextColor(getThemeColor(R.attr.disabledTextColor))
                 binRes.setTextColor(getThemeColor(R.attr.disabledTextColor))
 
-                setResultonNumSys()
                 setDecimalButtons()
             }
         }
@@ -674,28 +710,41 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
     }
 
     private fun setResult(){
-        if (textexpression.text!!.isNotEmpty() && textres.text.isNotEmpty()) {
-            val resultText = textres.text.toString()
+        val expression = textexpression.text.toString()
+        val numSys = mviewModel.numberSys.value
+        if(expression.isEmpty() || numSys == null) return
 
-            textexpression.setText(resultText)
-            textres.text = ""
-            textexpression.setSelection(textexpression.text!!.length)
-
-            val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTPGRES, true)
-
-            if (leftjustres) {
-                val maxScrollX = textexpression.layout.getLineLeft(0).toInt().coerceAtLeast(0)
-                textexpression.post {
-                    textexpression.scrollTo(maxScrollX, 0)
+        resultLoader.loadNow(expression){ res ->
+            when(res){
+                is CalcResult.Value -> {
+                    showBaseResults(res.text, numSys)
+                    showFinalResult(res.text)
+                }
+                is CalcResult.Error -> {
+                    textres.setText(res.message)
+                    mviewModel.result = ""
                 }
             }
-
-            mviewModel.result = resultText
         }
+    }
+
+    private fun showFinalResult(resultText: String){
+        textexpression.setText(resultText)
+        textres.text = ""
+        textexpression.setSelection(textexpression.text!!.length)
+
+        val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTPGRES, true)
+
+        if (leftjustres) {
+            textexpression.scrollToStart()
+        }
+
+        mviewModel.result = resultText
     }
 
     private fun setResultonNumSys(){
         if (textexpression.text!!.isNotEmpty()) {
+            resultLoader.cancel()
             val resultText = when(mviewModel.numberSys.value){
                 NumberSystem.DEC -> decRes.text.toString()
                 NumberSystem.HEX -> hexRes.text.toString()
@@ -711,10 +760,7 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
             val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTPGRES, true)
 
             if (leftjustres) {
-                val maxScrollX = textexpression.layout.getLineLeft(0).toInt().coerceAtLeast(0)
-                textexpression.post {
-                    textexpression.scrollTo(maxScrollX, 0)
-                }
+                textexpression.scrollToStart()
             }
 
             mviewModel.result = resultText
@@ -722,6 +768,7 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
     }
 
     private fun clearFields() {
+        resultLoader.cancel()
         textexpression.setText("")
         textres.setText("")
         mviewModel.result = textres.text.toString()
@@ -755,34 +802,30 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
     }
 
     private fun evaluate_expr(){
-        // Because calculations are CPU-intensive, the default dispatcher is recommended.
-        mCoroutineScope.launch {
-            val resDeferred = mCoroutineScope.async(Dispatchers.Default){
-                mviewModel.numberSys.value?.let {
-                    PGCalc.calculate(textexpression.text.toString(),
-                        it
-                    )
-                }
-            }
+        val numSys = mviewModel.numberSys.value ?: return
 
-            val res = resDeferred.await()
-            textres.text = res
-            mviewModel.result = textres.text.toString()
+        resultLoader.load(textexpression.text.toString()){ res ->
+            // Unfinished input is usually invalid, errors are only shown on =
+            val resultText = (res as? CalcResult.Value)?.text ?: ""
 
-            res?.let {
-                decRes.text = convertToBase(it, mviewModel.numberSys.value?.radix!!, 10)?.uppercase() ?: "NaN"
-                mviewModel.decResult = decRes.text.toString()
-
-                hexRes.text = convertToBase(it, mviewModel.numberSys.value?.radix!!, 16)?.uppercase() ?: "NaN"
-                mviewModel.hexResult = hexRes.text.toString()
-
-                octRes.text = convertToBase(it, mviewModel.numberSys.value?.radix!!, 8)?.uppercase() ?: "NaN"
-                mviewModel.octResult = octRes.text.toString()
-
-                binRes.text = convertToBase(it, mviewModel.numberSys.value?.radix!!, 2)?.uppercase() ?: "NaN"
-                mviewModel.binResult = binRes.text.toString()
-            }
+            textres.text = resultText
+            mviewModel.result = resultText
+            showBaseResults(resultText, numSys)
         }
+    }
+
+    private fun showBaseResults(res: String, numSys: NumberSystem){
+        decRes.text = convertToBase(res, numSys.radix, 10)?.uppercase() ?: ""
+        mviewModel.decResult = decRes.text.toString()
+
+        hexRes.text = convertToBase(res, numSys.radix, 16)?.uppercase() ?: ""
+        mviewModel.hexResult = hexRes.text.toString()
+
+        octRes.text = convertToBase(res, numSys.radix, 8)?.uppercase() ?: ""
+        mviewModel.octResult = octRes.text.toString()
+
+        binRes.text = convertToBase(res, numSys.radix, 2)?.uppercase() ?: ""
+        mviewModel.binResult = binRes.text.toString()
     }
 
     fun convertToBase(numberString: String, fromBase: Int, toBase: Int): String? {

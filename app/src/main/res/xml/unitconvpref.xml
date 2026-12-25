@@ -19,7 +19,7 @@
 
     <androidx.preference.SwitchPreferenceCompat
         android:key="saverecentunitkey"
-        app:icon="@drawable/round_settings_backup_restore_24"
+        app:icon="@drawable/ic_straighten_24"
         android:title="@string/recentlyusedunittitle"
         android:defaultValue="true"
         android:summary="@string/recentusedunitsubtext"

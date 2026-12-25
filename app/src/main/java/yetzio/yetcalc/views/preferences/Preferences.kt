@@ -1,5 +1,6 @@
 package yetzio.yetcalc.views.preferences
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +14,7 @@ import com.mikepenz.aboutlibraries.LibsBuilder
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.dialogs.showEasterEggDialog
+import yetzio.yetcalc.floating.FloatingCalcActivity
 import yetzio.yetcalc.models.EasterEggViewModel
 import yetzio.yetcalc.utils.startYetLibIntent
 import yetzio.yetcalc.views.SettingsActivity
@@ -68,6 +70,15 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
 
+        findPreference<Preference>("backup")?.setOnPreferenceClickListener {
+            parentFragmentManager
+                .beginTransaction()
+                .replace(R.id.settingslyt, BackupPreferenceFragment())
+                .addToBackStack(BackupPreferenceFragment::class.java.name)
+                .commit()
+            true
+        }
+
         findPreference<Preference>("aboutkey")?.setOnPreferenceClickListener {
             parentFragmentManager
                 .beginTransaction()
@@ -101,19 +112,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
 }
 
-class AppearanceSettingsFragment : PreferenceFragmentCompat() {
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-        preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME
-        setPreferencesFromResource(R.xml.appearance_preferences, rootKey)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        val title = requireContext().getString(R.string.appearancetitle)
-        (activity as? SettingsActivity)?.setTitle(title)
-    }
-}
-
 class GeneralSettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME
@@ -124,6 +122,11 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
         super.onViewCreated(view, savedInstanceState)
         val title = requireContext().getString(R.string.generaltitle)
         (activity as? SettingsActivity)?.setTitle(title)
+
+        findPreference<Preference>("floating")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), FloatingCalcActivity::class.java))
+            true
+        }
 
         findPreference<Preference>("prefmode")?.setOnPreferenceClickListener {
             parentFragmentManager
@@ -365,6 +368,15 @@ class AboutPreferenceFragment : PreferenceFragmentCompat() {
                     .withAboutAppName("yetCalc")
                     .startYetLibIntent(it1)
             }
+            true
+        }
+
+        findPreference<Preference>("helppref")?.setOnPreferenceClickListener {
+            parentFragmentManager
+                .beginTransaction()
+                .replace(R.id.settingslyt, HelpFragment())
+                .addToBackStack(HelpFragment::class.java.name)
+                .commit()
             true
         }
 

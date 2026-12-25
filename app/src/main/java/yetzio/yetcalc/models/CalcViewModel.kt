@@ -11,4 +11,7 @@ class CalcViewModel: ViewModel(){
     var calcModePos: Int? = null
     var varModePos: Int? = null
     var hapticPref: Boolean = true
+
+    // Set while the expression is the untouched result of the last calculation
+    var lastResult: String? = null
 }

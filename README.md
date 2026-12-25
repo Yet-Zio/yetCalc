@@ -27,9 +27,22 @@ We’d love your help translating **yetCalc** into more languages!
 
 [![Translation status](https://toolate.othing.xyz/widget/yetcalc/multi-auto.svg)](https://toolate.othing.xyz/engage/yetcalc/)
 
+## What's new in 2.1.0
+
+- New look: colored keys that react to touch, and cards in the converter, history and settings
+- Date & time mode: days between dates, time zones on a world clock, age, adding time and playback length
+- Floating calculator that stays above other apps, and tiles for Quick Settings
+- Festive themes, starting with Christmas, and your own themes from a file
+- Help inside the app, also without internet
+- Backup and restore for settings, themes and history
+- Converter: several currencies at once, your own units, cooking ingredients and exact unit sizes
+- Calculator: exact results, fractions, relative percentages (200-10% is 180) and input like 2pi or 4(5)
+- French and Turkish translations
+- Support for Android 17
+
 ## Major Version Upgrade
 
-yetCalc v2.0.0 comes with the following features:
+yetCalc v2.0.0 came with the following features:
 
 - Redesigned Calculator with scientific mode in both Portrait and Landscape mode
 - Customizable Unit Converter with selectable unit groups, unit pins, search and much more...
@@ -53,6 +66,7 @@ Theme Changes
 - (🧑‍🔬)Scientific Calculator
 - (📏)Unit Converter
 - (👨‍💻)Programmer
+- (📅)Date & time
 
 ## Features
 
@@ -62,6 +76,8 @@ Theme Changes
     - Light mode🏙️
     - Abyss mode (AMOLED Dark)
     - Material You (Dynamic Colors)
+    - Festive themes 🎄
+    - Your own themes: save a template, change its colors and import it (Android 11 or newer)
 
 
 - Calculator
@@ -78,8 +94,12 @@ Theme Changes
 
     <br>
 
+- Settings, themes, pinned units and optionally the history can be saved to a file and loaded again. No storage permission is needed.
+
+- Floating calculator that stays above other apps, opened from Quick Settings or the settings of the app.
+
 - Unit Converter
-    - **Currency**: Conversions are handled through [fawazahmed0/currency-api](https://github.com/fawazahmed0/currency-api) and requires an Internet connection.
+    - **Currency**: Conversions are handled through [fawazahmed0/currency-api](https://github.com/fawazahmed0/currency-api) and requires an Internet connection. An amount can be shown in several currencies at once.
     - **Length**: Conversions to and from Femtometres, Picometres, Nanometres, Micrometres, Millimetres, Centimetres, Decimetres, Metres, Decametres, Hectometres, Kilometres, Inches, Feet, Yards, Miles, Nautical Miles, Megametres, Gigametres, Terametres, Petametres, Furlongs
     - **Volume**: Conversions to and from Microlitres, Drops, Millilitres, Cubic centimetres, Decilitres, Litres, Cubic metres, Cups(US), Cups(UK), Pints(US), Pints(UK), Quarts(US), Quarts(UK), Gallons(US), Gallons(UK), Dry, Liquid, Federal and Oil Barrels(US), Barrels(UK), Cubic inches, Cubic feet, Cubic yards, Teaspoons(US), Teaspoons(UK), Tablespoons(US), Tablespoons(UK), Fluid Ounces(US), Fluid Ounces(UK)
     - **Area**: Conversions to and from Square millimetres, Square centimetres, Square decimetres, Square metres, Square decametres, Square hectometres, Square kilometres, Hectares, Square miles, Acres, Square inches, Square feet, Square yards, Square nautical miles, Dunams, Tsubos, Pyeong, Cuerdas, Square megametres, Square gigametres, Square terametres, Square petametres
@@ -92,6 +112,8 @@ Theme Changes
     - **Time**: Conversions to and from Nanoseconds, Microseconds, Milliseconds, Jiffies, Seconds, Minutes, Hours, Days, Weeks, Fortnights, Months, Years, Decades, Centuries, Milleniums, Galactic years
     - **Angle**: Degrees, Radians, Gradians, Turns, Milliradians, Minutes of arc, Seconds of arc
     - **Data**: Bits, Nibbles, Crumbs, Bytes, Kilobits, Kibibits, Megabits, Mebibits, Gigabits, Gibibits, Terabits, Tebibits, Petabits, Pebibits, Exabits, Exbibits, Zetabits, Zebibits, Yottabits, Yobibits, Kilobytes, Kibibytes, Megabytes, Mebibytes, Gigabytes, Gibibytes, Terabytes, Tebibytes, Petabytes, Pebibytes, Exabytes, Exbibytes, Zetabytes, Zebibytes, Yottabytes, Yobibytes
+    - **Ingredients**: Conversions between the volume and weight of common cooking ingredients
+    - **Your own units**: Can be added to every group except currency
 
 - Programmer (Implemented using EvalEx)
     - Provides all basic operators like +, -, ×, ÷
@@ -99,6 +121,13 @@ Theme Changes
     - Provides operations like left shift(<<) and right shift(>>)
     - Support for commonly used number systems: Binary, Octal, Decimal and Hexadecimal
     
+
+- Date & time
+    - Difference between two dates
+    - Time zones: a clock with a hand for every place, a map to swipe through the day, and hours to compare
+    - Age calculator with the days until the next birthday
+    - Add or subtract years, months and days
+    - Length of a video or audio at another playback speed
 
 ## Install
 
@@ -112,6 +141,22 @@ Or download the app from the [releases page](https://github.com/Yet-Zio/yetCalc/
 Note: Requires Android 9.0 and above.
 
 Also, only download the app from sources provided by the developer.
+
+### Verify your download
+
+Releases on GitHub and F-Droid are signed with the same key. You can check a downloaded APK with `apksigner` from the Android SDK
+build tools, or with an app like [AppVerifier](https://github.com/soupslurpr/AppVerifier):
+
+```
+apksigner verify --print-certs yetCalc-v2.1.0.apk
+```
+
+- Package name: `yetzio.yetcalc`
+- SHA-256 hash of the signing certificate:
+
+```
+D1:87:0C:69:5F:5C:BB:6E:2D:12:93:54:4B:25:60:EF:22:67:CB:F3:22:63:2D:50:F5:34:82:64:9A:6A:A4:21
+```
 
 ## Donations
 

@@ -23,12 +23,23 @@ import yetzio.yetcalc.adapters.ModeSelectAdapter
 import yetzio.yetcalc.component.Calculator
 import yetzio.yetcalc.component.ProgrammerCalculator
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.getThemeColor
+import yetzio.yetcalc.views.DateCalcActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import kotlin.properties.Delegates
+import android.util.TypedValue
+import android.widget.TextView
+import androidx.core.view.updateLayoutParams
+import androidx.core.widget.TextViewCompat
+import yetzio.yetcalc.widget.CalcText
+import kotlin.math.min
+
+// The line height of the font, with room for accents and brackets
+private const val LINE_HEIGHT = 1.4f
 
 open class CalcBaseActivity : AppCompatActivity() {
     lateinit var theme: String
@@ -131,6 +142,14 @@ open class CalcBaseActivity : AppCompatActivity() {
                     setTheme(R.style.Theme_YetCalc_Night)
                 }
             }
+            SharedPrefs.FESTIVE_THEME, SharedPrefs.CUSTOM_THEME -> {
+                // A theme that is missing, for example after loading a backup, falls back to dark
+                val extra = extraTheme()
+                AppCompatDelegate.setDefaultNightMode(extra?.nightMode ?: AppCompatDelegate.MODE_NIGHT_YES)
+                dark = extra?.isDark ?: true
+                light = !dark
+                if (extra != null) extra.applyTo(this) else setTheme(R.style.Theme_YetCalc_Night)
+            }
             else -> {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
                 dark = true
@@ -152,98 +171,62 @@ open class CalcBaseActivity : AppCompatActivity() {
         }
     }
 
-    fun setupModeSelector(){
-
-        val items = when (currentView) {
-            CalcView.CALCULATOR -> {
-                listOf(
-                    Pair(getString(R.string.converter), R.drawable.ic_baseline_cyclone_24),
-                    Pair(getString(R.string.programmer), R.drawable.ic_baseline_code_24)
-                )
-            }
-            CalcView.CONVERTER -> {
-                listOf(
-                    Pair(getString(R.string.calculator), R.drawable.ic_baseline_calculate_24),
-                    Pair(getString(R.string.programmer), R.drawable.ic_baseline_code_24)
-                )
-            }
-            else -> {
-                listOf(
-                    Pair(getString(R.string.calculator), R.drawable.ic_baseline_calculate_24),
-                    Pair(getString(R.string.converter), R.drawable.ic_baseline_cyclone_24)
-                )
-            }
+    // The heights follow from the text size, so large system fonts are not cut off
+    protected fun setupDisplay(expression: CalcText, result: TextView){
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val factor = when(getDefSharedPrefs().getString(SharedPrefs.TEXTSIZEKEY, "normal")){
+            "small" -> 0.75f
+            "large" -> 1.3f
+            else -> 1f
         }
+        val metrics = resources.displayMetrics
+        fun sizeOf(sp: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp * factor, metrics)
 
-        val adapter = ModeSelectAdapter(this, items)
+        // Landscape tablets have more height than phones
+        val space = if(isLandscape) (resources.configuration.screenHeightDp / 400f).coerceIn(1f, 1.6f) else 1f
+        val expressionSize = min(sizeOf(if(isLandscape) 28f * space else 52f), metrics.heightPixels * 0.085f)
+        val resultSize = min(sizeOf(if(isLandscape) 16f * space else 18f), metrics.heightPixels * 0.045f)
+
+        expression.setPadding(expression.paddingLeft, 0, expression.paddingRight, 0)
+        expression.updateLayoutParams { height = (expressionSize * LINE_HEIGHT).toInt() }
+        expression.maxTextSize = expressionSize
+
+        result.maxLines = 1
+        result.updateLayoutParams { height = (resultSize * LINE_HEIGHT).toInt() }
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+            result, (resultSize * 0.5f).toInt(), resultSize.toInt(), 1, TypedValue.COMPLEX_UNIT_PX
+        )
+    }
+
+    private class Mode(val view: CalcView, val name: Int, val icon: Int, val activity: Class<out CalcBaseActivity>)
+
+    private val modes = listOf(
+        Mode(CalcView.CALCULATOR, R.string.calculator, R.drawable.ic_baseline_calculate_24, CalculatorActivity::class.java),
+        Mode(CalcView.CONVERTER, R.string.converter, R.drawable.ic_baseline_cyclone_24, UnitConvActivity::class.java),
+        Mode(CalcView.PROGRAMMER, R.string.programmer, R.drawable.ic_baseline_code_24, ProgramCalcActivity::class.java),
+        Mode(CalcView.DATE, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java)
+    )
+
+    fun setupModeSelector(){
+        val current = modes.first { it.view == currentView }
+        val others = modes.filter { it.view != currentView }
+
+        val adapter = ModeSelectAdapter(this, others.map { Pair(getString(it.name), it.icon) })
         val modeTV = (modeSelector.editText as? AutoCompleteTextView)
 
         modeTV?.setAdapter(adapter)
-
-        when(currentView){
-            CalcView.CALCULATOR -> {
-                modeTV?.setText(getString(R.string.calculator), false)
-                modeSelector.setStartIconDrawable(R.drawable.ic_baseline_calculate_24)
-            }
-            CalcView.CONVERTER -> {
-                modeTV?.setText(getString(R.string.converter), false)
-                modeSelector.setStartIconDrawable(R.drawable.ic_baseline_cyclone_24)
-            }
-            else -> {
-                modeTV?.setText(getString(R.string.programmer), false)
-                modeSelector.setStartIconDrawable(R.drawable.ic_baseline_code_24)
-            }
-        }
+        modeTV?.setText(getString(current.name), false)
+        modeSelector.setStartIconDrawable(current.icon)
 
         val colorStateList = ColorStateList.valueOf(getThemeColor(R.attr.calcTextDefaultColor))
         modeSelector.setStartIconTintList(colorStateList)
 
-        modeTV?.setOnItemClickListener { parent, view, position, id ->
-            val selectedItem = adapter.getItem(position)
+        modeTV?.setOnItemClickListener { _, _, position, _ ->
+            val selected = others[position]
 
-            modeTV.setText(selectedItem?.first, false)
-            selectedItem?.second?.let { modeSelector.setStartIconDrawable(it) }
-            when(currentView){
-                CalcView.CALCULATOR -> {
-                    when(position){
-                        0 -> {
-                            startActivity(Intent(applicationContext, UnitConvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        1 -> {
-                            startActivity(Intent(applicationContext, ProgramCalcActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        else -> {
-                            // do nothing
-                        }
-                    }
-                }
-                CalcView.CONVERTER -> {
-                    when(position){
-                        0 -> {
-                            startActivity(Intent(applicationContext, CalculatorActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        1 -> {
-                            startActivity(Intent(applicationContext, ProgramCalcActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        else -> {
-                            // do nothing
-                        }
-                    }
-                }
-                else -> {
-                    when(position){
-                        0 -> {
-                            startActivity(Intent(applicationContext, CalculatorActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        1 -> {
-                            startActivity(Intent(applicationContext, UnitConvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        else -> {
-                            // do nothing
-                        }
-                    }
-                }
-            }
+            modeTV.setText(getString(selected.name), false)
+            modeSelector.setStartIconDrawable(selected.icon)
+            startActivity(Intent(applicationContext, selected.activity).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         }
     }
 }

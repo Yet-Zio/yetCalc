@@ -13,8 +13,31 @@ import yetzio.yetcalc.utils.setVibOnClick
 
 class HistoryAdapter(
     private val context: Activity,
-    private val histList: ArrayList<HistoryItem>
+    private val onSelectionChanged: (Int) -> Unit
 ) : RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder>() {
+
+    private var histList: List<HistoryItem> = emptyList()
+    private val selected = sortedSetOf<Int>()
+
+    val selectedPositions: Set<Int> get() = selected.toSet()
+
+    fun setItems(items: List<HistoryItem>) {
+        histList = items
+        clearSelection()
+    }
+
+    fun clearSelection() {
+        selected.clear()
+        notifyDataSetChanged()
+        onSelectionChanged(0)
+    }
+
+    private fun toggleSelection(position: Int) {
+        if (position == RecyclerView.NO_POSITION) return
+        if (!selected.remove(position)) selected.add(position)
+        notifyItemChanged(position)
+        onSelectionChanged(selected.size)
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HistoryViewHolder {
         val inflater: LayoutInflater = LayoutInflater.from(context)
@@ -23,39 +46,51 @@ class HistoryAdapter(
     }
 
     override fun onBindViewHolder(holder: HistoryViewHolder, position: Int) {
-        val historyItem = histList[position]
-        holder.bind(historyItem)
+        holder.bind(histList[position], position in selected)
     }
 
     override fun getItemCount(): Int = histList.size
 
     inner class HistoryViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val card: View = itemView.findViewById(R.id.histLayout)
         private val timestampView: MaterialTextView = itemView.findViewById(R.id.timestamptext)
         private val expView: MaterialTextView = itemView.findViewById(R.id.histexp)
         private val resView: MaterialTextView = itemView.findViewById(R.id.histres)
 
-        fun bind(historyItem: HistoryItem) {
+        init {
+            itemView.setOnClickListener { if (selected.isNotEmpty()) select() }
+            expView.setOnClickListener { selectOrUse("expression", expView) }
+            resView.setOnClickListener { selectOrUse("result", resView) }
+
+            for (view in listOf(itemView, expView, resView)) {
+                view.setOnLongClickListener {
+                    select()
+                    true
+                }
+            }
+        }
+
+        fun bind(historyItem: HistoryItem, isSelected: Boolean) {
             timestampView.text = historyItem.timestamp
             expView.text = historyItem.expression
             resView.text = historyItem.result
+            itemView.isSelected = isSelected
+            card.setBackgroundResource(if (isSelected) R.drawable.history_selected_bg else R.drawable.date_card_bg)
+        }
 
-            expView.setOnClickListener {
-                setVibOnClick(context.applicationContext)
-                val intent = Intent().apply {
-                    putExtra("expression", expView.text.toString())
-                }
-                context.setResult(Activity.RESULT_OK, intent)
-                context.finish()
-            }
+        private fun select() {
+            setVibOnClick(context.applicationContext)
+            toggleSelection(bindingAdapterPosition)
+        }
 
-            resView.setOnClickListener {
-                setVibOnClick(context.applicationContext)
-                val intent = Intent().apply {
-                    putExtra("result", resView.text.toString())
-                }
-                context.setResult(Activity.RESULT_OK, intent)
-                context.finish()
+        private fun selectOrUse(key: String, view: MaterialTextView) {
+            if (selected.isNotEmpty()) {
+                select()
+                return
             }
+            setVibOnClick(context.applicationContext)
+            context.setResult(Activity.RESULT_OK, Intent().putExtra(key, view.text.toString()))
+            context.finish()
         }
     }
 }

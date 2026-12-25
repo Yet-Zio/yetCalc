@@ -28,8 +28,7 @@
             android:orientation="horizontal"
             app:singleSelection="true"
             app:singleLine="true"
-            android:layout_marginStart="5dp"
-            android:layout_marginEnd="5dp">
+            android:paddingHorizontal="16dp">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/currencyChip"
@@ -133,8 +132,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/data"
                 style="@style/UnitConvContainerChip"
-                app:chipIcon="@drawable/ic_text_snippet_24"
-                android:layout_marginEnd="10dp"/>
+                app:chipIcon="@drawable/ic_text_snippet_24"/>
 
         </com.google.android.material.chip.ChipGroup>
 

@@ -16,7 +16,7 @@ It will be a great help :)
 
 Scan the QR code below with an app that supports UPI like Google Pay:
 
-![UPIQR](./img/oth/UPIQRcode.png)
+<img src="./img/oth/UPIQRcode.png" alt="UPI QR code" width="280">
 
 Alternatively, you can even donate by entering the UPI ID below:
 
