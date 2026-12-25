@@ -65,11 +65,12 @@ class SettingsCards(private val list: RecyclerView) : RecyclerView.ItemDecoratio
             })
         }
 
-        // Titles start at the edge of the card, not where the text of a setting with an icon starts
+        // Titles of groups start at the edge of the card, not where the text of a setting with an icon starts. Long titles are not cut off
         private fun alignTitles(group: PreferenceGroup) {
             for (index in 0 until group.preferenceCount) {
                 val preference = group.getPreference(index)
                 if (preference is PreferenceCategory) preference.isIconSpaceReserved = false
+                preference.isSingleLineTitle = false
                 if (preference is PreferenceGroup) alignTitles(preference)
             }
         }

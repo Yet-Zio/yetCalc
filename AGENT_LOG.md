@@ -2,6 +2,20 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Icons for the calculator settings
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Settings that shared an icon have their own now: text size, canonical rounding, scientific notation, typing after a result, fractions,
+  percentages and the recently used unit. Long titles of settings wrap instead of being cut off.
+- The description of Show Fractions said below instead of above.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator.
+
 ## 2026-12-25: Help inside the app
 
 **Model:** Claude Opus 5.6

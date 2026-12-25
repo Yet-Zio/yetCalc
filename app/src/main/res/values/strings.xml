@@ -1170,7 +1170,7 @@
         <item>large</item>
     </string-array>
     <string name="showfractiontitle">Show Fractions</string>
-    <string name="showfractionsubtext">Shows the fraction below a decimal result, like 3/4 for 0.75</string>
+    <string name="showfractionsubtext">Shows the fraction above a decimal result, like 3/4 for 0.75</string>
     <string name="strictpercenttitle">Strict Percentages</string>
     <string name="strictpercentsubtext">Percentages are always parts of 1, so 200 - 10% gives 199.9 instead of 180</string>
 
