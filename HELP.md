@@ -55,6 +55,15 @@
 
     This only changes how the result is displayed, the precision of the calculation stays the same.
 
+8. Why does typing a number after = start a new calculation?
+
+    Like on most calculators, = finishes the calculation. Type an operator like + to continue with the result, or a number to start over.
+    If you want numbers to be added to the end of the result instead, go to Settings > Calculator > turn on Continue Typing After Result.
+
+9. Is my calculation lost when I switch to another mode?
+
+    No, unfinished calculations in Calculator and Programmer mode are still there when you come back, even after closing the app.
+
 ## Converter
 
 1. Does the converter require an Internet connections?

@@ -1150,6 +1150,14 @@
     <string name="disablescinotrtitle">Disable Scientific Notation</string>
     <string name="disablescinotrsubtext">If toggled, calculation results are never converted into scientific notation</string>
 
+    <string name="appendresulttitle">Continue Typing After Result</string>
+    <string name="appendresultsubtext">Numbers typed after = are added to the result instead of starting a new calculation</string>
+
+    <string name="error_divide_by_zero">Can\'t divide by zero</string>
+    <string name="error_too_large">Result is too large</string>
+    <string name="error_undefined">Undefined result</string>
+    <string name="error_invalid_expression">Invalid expression</string>
+
     <string name="datehisttitle">Date History Format</string>
     <string name="datehistrsubtext">Select your desired date format for history</string>
 

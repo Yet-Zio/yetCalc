@@ -1,13 +1,15 @@
-Updates:
+New:
+- Option to disable scientific notation
+- Fallback sources for currency rates
+- French and Turkish
+- Clear error messages instead of NaN
+- Unfinished calculations are kept when switching modes
 
-- Option to disable scientific notation in results
-- Currency rates now fall back to other sources when the main one is down
-- French and Turkish translations, updated Czech and Russian
-- Updated libraries and build tools
+Changed:
+- A number typed after = starts a new calculation (see settings)
 
-Fixes:
-
-- Crash in the currency converter with some app languages
-- Currency conversion no longer stops working after a failed request
+Fixed:
+- Currency converter crash and conversions that stopped working
+- RAD calculated as DEG after rotating
 - Wrong results for very large negative numbers
-- Theme and start mode are kept when the app language changes
+- Theme lost after a language change

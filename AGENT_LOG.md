@@ -2,6 +2,27 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issues #234, #235 and #236
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- #236: errors such as division by zero show a message, and = no longer puts `NaN` into the input. Calculations run through
+  the new `ResultLoader`, so late results cannot overwrite newer input.
+- #235: a number typed after = starts a new calculation. A setting brings back the old behaviour.
+- #234: unfinished expressions in Calculator and Programmer mode are kept across mode switches and restarts. Back still
+  leaves the app.
+- Fixed RAD being calculated as DEG after rotation, and Programmer mode replacing the expression on rotation.
+
+**Checked**
+
+- Unit tests, and each point on an Android 15 emulator, including very fast key presses.
+
+**Notes for developers**
+
+- The permanent `NaN` from #236 could not be reproduced. The fix covers the causes found in the code.
+
 ## 2026-12-25: v2.0.9 upgrade
 
 **Model:** Claude Opus 5.6

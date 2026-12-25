@@ -36,7 +36,7 @@ class Calculator{
     val ncr = Function("nCr(n, r) = nCk(n, r)")
     val npr = Function("nPr(n, r) = nPk(n, r)")
 
-    fun calculate(expr: String): String {
+    fun evaluate(expr: String): CalcResult {
         mXparser.setUlpRounding(false)
 
         when (precision) {
@@ -68,8 +68,15 @@ class Calculator{
             Function("grad(x) = x * (200/pi)")
 
         val e = Expression(expr, grad, npr, ncr)
+        val value = e.calculate()
 
-        return formatResult(e.calculate(), disableScientificNotation)
+        return when {
+            value.isInfinite() -> CalcResult.Error.TOO_LARGE
+            !value.isNaN() -> CalcResult.Value(formatResult(value, disableScientificNotation))
+            !e.checkSyntax() -> CalcResult.Error.INVALID
+            dividesByZero(expr) { Expression(it, grad, npr, ncr).calculate() } -> CalcResult.Error.DIVIDE_BY_ZERO
+            else -> CalcResult.Error.UNDEFINED
+        }
     }
 
     fun addToHistory(ex: String, res: String) {

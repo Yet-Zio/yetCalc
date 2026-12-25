@@ -1,5 +1,6 @@
 package yetzio.yetcalc.component
 
+import com.ezylang.evalex.EvaluationException
 import com.ezylang.evalex.Expression
 import com.ezylang.evalex.config.ExpressionConfiguration
 import com.ezylang.evalex.operators.OperatorIfc
@@ -37,7 +38,7 @@ class ProgrammerCalculator {
             Map.entry<String, OperatorIfc>("RoR", InfixRotateRightOperator()),
         )
 
-    fun calculate(expr: String, numSys: NumberSystem): String{
+    fun evaluate(expr: String, numSys: NumberSystem): CalcResult{
         try{
             var currentexpr = expr
             if (numSys == NumberSystem.HEX) {
@@ -57,12 +58,21 @@ class ProgrammerCalculator {
             val expression = Expression(currentexpr, configuration)
             val res = expression.evaluate().stringValue.toDouble().roundToLong()
 
-            return res.toString(numSys.radix).uppercase()
+            return CalcResult.Value(res.toString(numSys.radix).uppercase())
+        }
+        catch(e: NumberFormatException){
+            return CalcResult.Error.TOO_LARGE
+        }
+        catch(e: EvaluationException){
+            return if(e.message?.contains("zero", ignoreCase = true) == true){
+                CalcResult.Error.DIVIDE_BY_ZERO
+            }
+            else{
+                CalcResult.Error.INVALID
+            }
         }
         catch(e: Exception){
-            println("PGCalc exception")
-            e.printStackTrace()
-            return "NaN"
+            return CalcResult.Error.INVALID
         }
     }
 }

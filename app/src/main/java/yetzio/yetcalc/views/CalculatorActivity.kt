@@ -15,6 +15,7 @@ import android.widget.LinearLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.edit
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -23,12 +24,14 @@ import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
+import yetzio.yetcalc.component.CalcResult
+import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.startsNewCalculation
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.enums.AngleMode
 import yetzio.yetcalc.enums.CalcMode
@@ -54,6 +57,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var textexpression: CalcText
     private lateinit var textres: MaterialTextView
     private var result: String = ""
+    private val resultLoader = ResultLoader(mCoroutineScope){ Calc.evaluate(it) }
 
     // Buttons list
     private var button_list = ArrayList<MaterialButton>()
@@ -159,9 +163,12 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             override fun onSolve(selectedText: String): String {
                 return runBlocking {
                     val result = withContext(Dispatchers.Default) {
-                        Calc.calculate(selectedText)
+                        Calc.evaluate(selectedText)
                     }
-                    result
+                    when(result){
+                        is CalcResult.Value -> result.text
+                        is CalcResult.Error -> getString(result.message)
+                    }
                 }
             }
         })
@@ -332,6 +339,34 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         })
     }
 
+    override fun onPause() {
+        super.onPause()
+        val expression = textexpression.text.toString()
+
+        preferences.edit {
+            putString(SharedPrefs.CALCEXPR, expression)
+            putBoolean(SharedPrefs.CALCEXPRISRESULT, expression == mviewModel.lastResult)
+            putString(SharedPrefs.CALCANGLEMODE, mviewModel.angleMode.name)
+        }
+    }
+
+    // Every mode switch creates a new activity, so the expression has to be brought back
+    private fun restoreExpression(){
+        val expression = preferences.getString(SharedPrefs.CALCEXPR, "").toString()
+        if(expression.isEmpty()) return
+
+        if(preferences.getString(SharedPrefs.CALCANGLEMODE, null) == AngleMode.RADIAN.name){
+            mviewModel.angleMode = AngleMode.RADIAN
+        }
+
+        textexpression.setText(expression)
+        textexpression.setSelection(expression.length)
+
+        if(preferences.getBoolean(SharedPrefs.CALCEXPRISRESULT, false)){
+            mviewModel.lastResult = expression
+        }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString(getString(R.string.text_res), result)
 
@@ -343,6 +378,10 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             textres.text = savedInstanceState.getString(getString(R.string.text_res))
             result = textres.text.toString()
         }
+        else{
+            restoreExpression()
+        }
+        Calc.angleMode = mviewModel.angleMode
 
         if(mviewModel.angleMode == AngleMode.DEGREE){
             angleViewbt.setText(R.string.degreetext)
@@ -501,20 +540,17 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun clearFields() {
+        resultLoader.cancel()
+        mviewModel.lastResult = null
         textexpression.setText("")
         textres.setText("")
         result = textres.text.toString()
     }
 
     private fun evaluate_expr(){
-        // Because calculations are CPU-intensive, the default dispatcher is recommended.
-        mCoroutineScope.launch {
-            val resDeferred = mCoroutineScope.async(Dispatchers.Default){
-                Calc.calculate(textexpression.text.toString())
-            }
-
-            val res = resDeferred.await()
-            textres.text = res
+        resultLoader.load(textexpression.text.toString()){ res ->
+            // Unfinished input is usually invalid, errors are only shown on =
+            textres.text = (res as? CalcResult.Value)?.text ?: ""
             result = textres.text.toString()
         }
     }
@@ -659,35 +695,60 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun addExpression(ex: String){
+        if(shouldStartNewCalculation(ex)){
+            textexpression.setText("")
+        }
+        mviewModel.lastResult = null
+
         val start = Math.max(textexpression.selectionStart, 0)
         val end = Math.max(textexpression.selectionEnd, 0)
         textexpression.text?.replace(Math.min(start, end), Math.max(start, end), ex, 0, ex.length)
     }
 
+    private fun shouldStartNewCalculation(ex: String): Boolean {
+        val expression = textexpression.text.toString()
+
+        return expression == mviewModel.lastResult
+                && textexpression.selectionStart == expression.length
+                && startsNewCalculation(ex)
+                && !preferences.getBoolean(SharedPrefs.APPENDTORESULTKEY, false)
+    }
+
     private fun setResult(){
-        if (textexpression.text!!.isNotEmpty() && textres.text.isNotEmpty()) {
-            val expression = textexpression.text.toString()
-            val resultText = textres.text.toString()
+        val expression = textexpression.text.toString()
+        if(expression.isEmpty() || expression == mviewModel.lastResult) return
 
-            IOCoroutineScope.launch {
-                Calc.addToHistory(expression, resultText)
-            }
-
-            textexpression.setText(resultText)
-            textres.text = ""
-            textexpression.setSelection(textexpression.text!!.length)
-
-            val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTRES, true)
-
-            if (leftjustres) {
-                val maxScrollX = textexpression.layout.getLineLeft(0).toInt().coerceAtLeast(0)
-                textexpression.post {
-                    textexpression.scrollTo(maxScrollX, 0)
+        resultLoader.loadNow(expression){ res ->
+            when(res){
+                is CalcResult.Value -> commitResult(expression, res.text)
+                is CalcResult.Error -> {
+                    textres.setText(res.message)
+                    result = ""
                 }
             }
-
-            result = resultText
         }
+    }
+
+    private fun commitResult(expression: String, resultText: String){
+        IOCoroutineScope.launch {
+            Calc.addToHistory(expression, resultText)
+        }
+
+        textexpression.setText(resultText)
+        textres.text = ""
+        textexpression.setSelection(textexpression.text!!.length)
+
+        val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTRES, true)
+
+        if (leftjustres) {
+            val maxScrollX = textexpression.layout.getLineLeft(0).toInt().coerceAtLeast(0)
+            textexpression.post {
+                textexpression.scrollTo(maxScrollX, 0)
+            }
+        }
+
+        result = resultText
+        mviewModel.lastResult = resultText
     }
 
     private fun portraitButtonHandler(id: Int){
@@ -1165,6 +1226,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             R.id.backspacebutton -> {
                 val cursorPos = textexpression.selectionStart - 1
                 val textexprstr = textexpression.text.toString()
+                mviewModel.lastResult = null
 
                 if(textexprstr.isNotEmpty()){
                     try {

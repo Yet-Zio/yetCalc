@@ -16,6 +16,7 @@ object SharedPrefs {
     const val ALMINTKEY = "almostintkey"
     const val CANINTKEY = "canonintkey"
     const val DISABLESCINOTATIONKEY = "disablescinotationkey"
+    const val APPENDTORESULTKEY = "appendtoresultkey"
     const val PRECKEY = "precisionkey"
     const val HAPTICKEY = "hapticfdkey"
     const val LEFTJUSTRES = "leftjustifyres"
@@ -91,6 +92,13 @@ object SharedPrefs {
     const val YOUSTYLE3 = "youstyle3"
 
     const val YOUSTYLE4 = "youstyle4"
+
+    // UNFINISHED EXPRESSIONS
+    const val CALCEXPR = "calcExpression"
+    const val CALCEXPRISRESULT = "calcExpressionIsResult"
+    const val CALCANGLEMODE = "calcAngleMode"
+    const val PGEXPR = "pgExpression"
+    const val PGNUMSYS = "pgNumberSystem"
 
     // PREFERRED MODE
     const val PREFMODEKEY = "prefmodekey"
