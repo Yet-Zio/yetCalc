@@ -48,6 +48,13 @@
 
     You might have a really small screen to support this app. Minimum 5 or 5.5 inches is required since the buttons, result, progressive result tab take up space. We are extremely sorry. Nowadays, vendors provide devices with larger screen sizes so this is not a concerning issue but still this feels bad.
 
+7. How do I stop results from showing up like 1.0E10 or 1.0E-7?
+
+    This is scientific notation, it is used for very large and very small results. If you'd rather see the full number,
+    go to Settings > Calculator > turn on Disable Scientific Notation. 1.0E10 will then be shown as 10000000000 and 1.0E-7 as 0.0000001.
+
+    This only changes how the result is displayed, the precision of the calculation stays the same.
+
 ## Converter
 
 1. Does the converter require an Internet connections?
@@ -74,6 +81,25 @@
 
     Currently there isn't a solution to this.
 
+6. What happens if the currency rates service is down?
+
+    yetCalc tries more than one source, in this order:
+
+    1. [fawazahmed0/currency-api](https://github.com/fawazahmed0/exchange-api) through jsDelivr
+    2. The same rates from its Cloudflare Pages mirror (currency-api.pages.dev)
+    3. [allratestoday.com](https://allratestoday.com), which only covers around 30 major currencies
+
+    The next source is only contacted if the previous one fails. If all of them fail, no result is shown, so check your connection and try again later.
+
+7. What is sent when I convert currencies?
+
+    Only the currency you are converting from and the date (if you picked one) are part of the request. The amount you type never leaves your device, the conversion itself is done in the app.
+    Like with any website, the service can see your IP address.
+
+8. Why is there no result for the date I picked?
+
+    The rate sources don't have data for every date, especially older ones. Try a more recent date.
+
 ## Programmer
 
 (no issue encountered thus far)
@@ -85,13 +111,21 @@
     Yea it is and will always be that way, here's the repo: https://github.com/Yet-Zio/yetCalc
     Or you can just go to Settings -> About -> Tap View on Github
 
-2. How do I donate?
+2. Which Android versions are supported?
+
+    Android 9.0 and above.
+
+3. My language is missing or a translation is wrong, how can I help?
+
+    You can translate yetCalc on [Toolate](https://toolate.othing.xyz/engage/yetcalc/), no coding required.
+
+4. How do I donate?
 
     Go to https://github.com/Yet-Zio/yetCalc/blob/main/DONATE.md
     or Settings -> Tap Donate
     takes you to the same link anyways.
     
-3. Why did you create this? There's already so many good calculators.
+5. Why did you create this? There's already so many good calculators.
     
     Well, there are actually. But maybe most of them are not open source or provide a necessary feature.
     Or one might provide a feature the other doesn't.
