@@ -2,13 +2,12 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.jetbrainsKotlinAndroid)
     alias(libs.plugins.aboutLibraries)
 }
 
 android {
     namespace = "yetzio.yetcalc"
-    compileSdk = 36
+    compileSdk = 37
 
     dependenciesInfo {
         includeInApk = false
@@ -27,8 +26,8 @@ android {
         applicationId = "yetzio.yetcalc"
         minSdk = 28
         targetSdk = 36
-        versionCode = 24
-        versionName = "2.0.8"
+        versionCode = 25
+        versionName = "2.0.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
