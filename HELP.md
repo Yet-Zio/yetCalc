@@ -195,25 +195,21 @@
     or Settings -> Tap Donate
     takes you to the same link anyways.
     
-5. Why did you create this? There's already so many good calculators.
-    
-    Well, there are actually. But maybe most of them are not open source or provide a necessary feature.
-    Or one might provide a feature the other doesn't.
-    
-    Just so you know, this is going to be long...:)
-    
-    To be honest, I had Google's Calculator by default on my phone. It's pretty good but not that great either.
-    It doesn't provide progressive calculations(on scientific mode), more scientific functions, constants and features. It's like a simple enough calculator and don't tell me Google can't make a better calculator than       that, oh wait took them years to add a screen recording feature in Android, can't create their own terminal emulator, well there's Termux, so why need anyway right. Aha, back to the point.
-    Either way the UI is pretty great tho, that's what yetCalc's design is based on.
-    
-    Very well, why didn't I use some other vendor's calculator, like Samsung or Xiaomi. Yea Samsung's Calculator is pretty good and Xiaomi's one is even better. Samsung's one provides progressive calculations, simple        and scientific features, history, a good converter etc. But it suffers from the same things Google's does, more effort has not been put into adding more scientific features like more functions, constants. As a     
-    company they could have added a graphing, programmer modes as well. Well, its not my calculator right?
-    
-    Talking about Xiaomi's, this one's a pretty good one too, provides even more converters. But on the other side, the same mistake to not add more scientific features. Just look at this [calculator](https://play.google.com/store/apps/details?id=cz.hipercalc) and see how many features it contains, even has a pro version or look at this [one](https://play.google.com/store/apps/details?id=org.mathparser.scalar.lite&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1). Now that's what I call a good calculator, it might not have everything but         atleast some effort is put into it. You can argue it doesn't have a user/beginner-friendly UI for someone coming from a different calculator, and that's a valid point too.
-    
-    Now if you want to look at a good calculator which is user-friendly and provides a ton of features, look at Microsoft's new [Windows Calculator](https://apps.microsoft.com/store/detail/windows-calculator/9WZDNCRFHVN5). It even has date calculation and graphing, some which I didn't even add to yetCalc(at the time of writing). It's even open source on [github](https://github.com/Microsoft/calculator)
-    
-    In the end, I created this because I needed a calculator with a simple UI like Google's one with features that are usually and should be provided, more features that are typically not on Android or others. It didn't     become so simple or advanced but it was worth it. It's free, it's open source and it's yet another calculator.
+5. Why did you create this? There are already so many good calculators.
+
+    There are, but many of them are not open source, and each one seems to be missing something that another one has.
+
+    I used Google's calculator for a long time. I like its simple design, and yetCalc's design is based on it. But I missed results that
+    update while you type in scientific mode, and more functions and constants. The calculators from Samsung and Xiaomi add a history and
+    good converters, but their scientific features are limited too.
+
+    Other apps go much further, like [HiPER Scientific Calculator](https://play.google.com/store/apps/details?id=cz.hipercalc) and
+    [Scalar](https://play.google.com/store/apps/details?id=org.mathparser.scalar.lite). They are powerful, but can be hard to get used to if
+    you come from a simpler calculator. The open source [Windows Calculator](https://github.com/Microsoft/calculator) shows that an app can
+    have many features and still be easy to use.
+
+    I wanted something like that on Android: as simple as Google's calculator, but with scientific functions, a converter and a programmer
+    mode. That became yetCalc. It is free, it is open source, and it is yet another calculator.
 
 6. How do I open the app from Quick Settings?
 
