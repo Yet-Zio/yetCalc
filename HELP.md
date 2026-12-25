@@ -130,9 +130,10 @@
 
     The rate sources don't have data for every date, especially older ones. Try a more recent date.
 
-9. How long are a month and a year?
+9. Why is 1 month 30.42 days in the Time group?
 
-    A year has 365 days and a month is a twelfth of a year, about 30.42 days.
+    Months have different lengths, so the converter uses an average: a year of 365 days divided by 12. For the exact time between two dates,
+    use Date & time mode.
 
 10. Can I see an amount in several currencies at once?
 
