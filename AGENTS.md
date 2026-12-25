@@ -76,7 +76,7 @@ For everything else:
 - **Translations come from [Toolate](https://toolate.othing.xyz/engage/yetcalc/) (Weblate).** Add new strings to
   `values/strings.xml` only, and do not hand-edit other languages unless a build or a crash requires it.
 - **The licence notes and `dependenciesInfo`/`vcsInfo` settings exist for F-Droid.** Leave them in place.
-- **Themes made of a few colors** use the style `ColorTheme`. A new festive theme needs its colors, a style and an entry in `FestiveTheme`; the unit
+- **Themes made of a few colors** use the style `ColorTheme`. A new festive theme needs its colors, a style, an icon and an entry in `FestiveTheme`; the unit
   test checks that it is readable. Do not use fixed colors in layouts, they ignore the theme.
 - **Imported themes replace the `custom_*` colors at runtime** with `ColorResourcesOverride`, a restricted class of the Material library. Check that they
   still work after every update of that library. The keys in theme files (`ColorRole.key`) must not change.

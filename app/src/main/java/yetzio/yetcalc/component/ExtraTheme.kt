@@ -3,7 +3,7 @@ package yetzio.yetcalc.component
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Build
-import androidx.annotation.ColorRes
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.annotation.StyleRes
 import androidx.appcompat.app.AppCompatDelegate
@@ -12,11 +12,8 @@ import yetzio.yetcalc.R
 import yetzio.yetcalc.utils.getThemeColor
 
 /** Festive themes are part of the app. A new one needs a style with parent ColorTheme and an entry here. */
-enum class FestiveTheme(val id: String, @StringRes val title: Int, @StyleRes val style: Int, val isDark: Boolean, @ColorRes val preview: List<Int>) {
-    CHRISTMAS(
-        "christmas", R.string.christmas_theme, R.style.ChristmasTheme, true,
-        listOf(R.color.christmas_background, R.color.christmas_accent, R.color.christmas_equals)
-    )
+enum class FestiveTheme(val id: String, @StringRes val title: Int, @StyleRes val style: Int, val isDark: Boolean, @DrawableRes val icon: Int) {
+    CHRISTMAS("christmas", R.string.christmas_theme, R.style.ChristmasTheme, true, R.drawable.christmas_tree)
 }
 
 /** A theme that is not one of the original themes. The [colors] replace color resources, and are null for festive themes. */

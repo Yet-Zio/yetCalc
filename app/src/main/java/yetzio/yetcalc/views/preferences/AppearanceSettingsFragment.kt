@@ -94,8 +94,8 @@ class AppearanceSettingsFragment : PreferenceFragmentCompat() {
         val selected = selectedIn(SharedPrefs.FESTIVE_THEME, SharedPrefs.FESTIVE_CHOICE)
 
         for (theme in FestiveTheme.entries) {
-            val (background, accent, equals) = theme.preview.map { ContextCompat.getColor(requireContext(), it) }
-            category.addPreference(ThemeRow(requireContext(), getString(theme.title), preview(background, accent, equals), theme.id == selected).apply {
+            val icon = ContextCompat.getDrawable(requireContext(), theme.icon)!!
+            category.addPreference(ThemeRow(requireContext(), getString(theme.title), icon, theme.id == selected).apply {
                 setOnPreferenceClickListener {
                     choose(SharedPrefs.FESTIVE_THEME, SharedPrefs.FESTIVE_CHOICE, theme.id)
                     true
