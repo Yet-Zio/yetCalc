@@ -1,0 +1,13 @@
+Updates:
+
+- Option to disable scientific notation in results
+- Currency rates now fall back to other sources when the main one is down
+- French and Turkish translations, updated Czech and Russian
+- Updated libraries and build tools
+
+Fixes:
+
+- Crash in the currency converter with some app languages
+- Currency conversion no longer stops working after a failed request
+- Wrong results for very large negative numbers
+- Theme and start mode are kept when the app language changes

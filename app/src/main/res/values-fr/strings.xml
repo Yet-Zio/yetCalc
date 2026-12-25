@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="VERSION_NAMEANDNUM">Précis (2.0.8)</string>
+    <string name="VERSION_NAMEANDNUM">Précis (2.0.9)</string>
     <string name="eastereggtoast">Bravo, vous êtes maintenant un Gigachad !</string>
     <string name="app_descrp">Encore une nouvelle calculatrice par Yet Zio</string>
     <string name="ghbtext">Voir sur GitHub</string>
