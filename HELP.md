@@ -159,6 +159,21 @@
     Get the time between two dates, calculate an age and the days until the next birthday, or add and subtract years, months and days from a date.
     Playback shows how long a video or audio takes at another speed.
 
+2. How do I compare or convert times in different time zones?
+
+    Open Time zones. Every place has a hand on the clock: the upper half is day, the lower half is night.
+    Swipe the map or the hours of a place to change the time, or tap a place to enter a time there. Now goes back to the current time.
+    Add place finds cities by name, country or time zone. The menu of a place has Remove and Use as my place.
+
+3. My town is not in the list of places
+
+    The list has about 2200 larger cities, so that it works without internet. Pick a larger city in the same time zone.
+
+4. Are the time zones up to date?
+
+    The rules, for example for daylight saving time, come from your device and are updated with it. Names and coordinates are from
+    [Natural Earth](https://www.naturalearthdata.com/), and which zone a city is in from the [tz database](https://www.iana.org/time-zones).
+
 ## Other
 
 1. Is this app free? like really? and open source too?

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/DateCard"
+    android:layout_marginTop="8dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:id="@+id/placeRow"
+        style="@style/DateRow"
+        android:paddingEnd="6dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/placeName"
+                style="@style/DateValue"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="18sp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/placeZone"
+                style="@style/DateLabel"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/placeTime"
+                style="@style/DateValue"
+                android:layout_width="wrap_content"
+                android:maxLines="1"
+                android:textColor="?attr/calcTextDefaultColor"
+                android:textSize="24sp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/placeDate"
+                style="@style/DateLabel"
+                android:layout_width="wrap_content"
+                android:maxLines="1"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/placeOptions"
+            style="@style/DateIconButton"
+            android:layout_width="44dp"
+            android:layout_height="48dp"
+            app:icon="@drawable/round_more_vert_24"
+            app:iconTint="?attr/altIconColor" />
+    </LinearLayout>
+
+    <yetzio.yetcalc.widget.HourStripView
+        android:id="@+id/placeHours"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:importantForAccessibility="no" />
+</LinearLayout>

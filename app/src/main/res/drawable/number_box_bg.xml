@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The box takes the state of its field -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="?attr/boxBackgroundColor" />
+            <stroke android:width="2dp" android:color="?attr/calcTextDefaultColor" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="?attr/boxBackgroundColor" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</selector>

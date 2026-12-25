@@ -2,6 +2,29 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Time zones and a new look for Date & time
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Date & time uses cards, large numbers and rounded fields, and results can be shared.
+- Time zones (`TimeZonesFragment`, `component/TimeZones.kt`): a clock for 24 hours, a map that is swiped to change the time, and the hours of
+  each place. The places are part of backups.
+- The fields in Date & time had a black outline. `boxStrokeColor` needs a color state list: a single color is only used while the field has
+  the focus, and Material draws black otherwise.
+- More space below Material You in the theme settings, and selected chips have a border, because they looked like the others in Abyss.
+
+**Checked**
+
+- Unit tests, release build, and all themes, rotation, a small screen and a large font on an Android 15 emulator.
+
+**Good to know**
+
+- `res/raw/cities.txt` has names and coordinates from Natural Earth. Its zones are not reliable, so they were taken from the tz database for
+  each country. Use older zone names there, like `Europe/Kiev`, because Android 9 does not know the new ones.
+- Cities whose zone is unknown to the device are left out.
+
 ## 2026-12-25: v2.1.0, themes and Android 17
 
 **Model:** Claude Opus 5.6

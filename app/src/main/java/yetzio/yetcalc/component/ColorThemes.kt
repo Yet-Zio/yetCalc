@@ -63,6 +63,10 @@ class ColorTheme(val name: String, val colors: Map<ColorRole, Int>) {
 private fun shift(color: Int, target: Int, wanted: Double = READABLE, contrast: (Int) -> Double) =
     (0..20).map { blend(color, target, it / 20.0) }.firstOrNull { contrast(it) >= wanted } ?: target
 
+/** The [color], changed as little as needed to be seen on [background]. */
+fun readableOn(color: Int, background: Int) =
+    shift(color, if (isDark(background)) WHITE else BLACK) { contrast(it, background) }
+
 fun isDark(color: Int) = contrast(color, WHITE) >= contrast(color, BLACK)
 
 fun blend(from: Int, to: Int, amount: Double): Int {

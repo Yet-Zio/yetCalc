@@ -90,4 +90,14 @@ class BackupTest {
         val damaged = format.write(Backup(settings + (SharedPrefs.CUSTOM_THEMES to "[{\"text\":\"red\"}]"), emptyMap(), null))
         assertEquals("[]", format.read(damaged)!!.settings[SharedPrefs.CUSTOM_THEMES])
     }
+
+    @Test
+    fun keepsPlaces() {
+        val format = BackupFormat(listOf("USD"), emptyMap())
+        val settings = mapOf(SharedPrefs.TIME_HOME to "Asia/Tokyo|Tokyo", SharedPrefs.TIME_PLACES to "Europe/London|London\nAsia/Kolkata|Kochi")
+        assertEquals(settings, format.read(format.write(Backup(settings, emptyMap(), null)))!!.settings)
+
+        val damaged = format.write(Backup(mapOf(SharedPrefs.TIME_PLACES to "Moon/Base|Base\nAsia/Kolkata|Kochi"), emptyMap(), null))
+        assertEquals("Asia/Kolkata|Kochi", format.read(damaged)!!.settings[SharedPrefs.TIME_PLACES])
+    }
 }

@@ -121,6 +121,10 @@ object SharedPrefs {
     const val PGEXPR = "pgExpression"
     const val PGNUMSYS = "pgNumberSystem"
 
+    // TIME ZONES
+    const val TIME_PLACES = "timePlaces"
+    const val TIME_HOME = "timeHome"
+
     // PREFERRED MODE
     const val PREFMODEKEY = "prefmodekey"
 

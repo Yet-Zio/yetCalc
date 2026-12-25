@@ -2,6 +2,7 @@ package yetzio.yetcalc.dialogs
 
 import android.content.Context
 import android.content.DialogInterface
+import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ArrayAdapter
@@ -20,11 +21,13 @@ import yetzio.yetcalc.R
 import yetzio.yetcalc.adapters.PickerItem
 import yetzio.yetcalc.adapters.UnitPickerAdapter
 import yetzio.yetcalc.adapters.UnitPinAdapter
+import yetzio.yetcalc.component.City
 import yetzio.yetcalc.component.CustomUnit
 import yetzio.yetcalc.component.INGREDIENTS
 import yetzio.yetcalc.component.LinearUnit
 import yetzio.yetcalc.component.UNITS
 import yetzio.yetcalc.component.convertUnit
+import yetzio.yetcalc.component.countryFlag
 import yetzio.yetcalc.component.currencyFlag
 import yetzio.yetcalc.component.currencyName
 import yetzio.yetcalc.component.deleteCustomUnit
@@ -33,10 +36,14 @@ import yetzio.yetcalc.component.newCustomUnitId
 import yetzio.yetcalc.component.saveCustomUnit
 import yetzio.yetcalc.component.savePins
 import yetzio.yetcalc.component.unitsOf
+import yetzio.yetcalc.component.withKey
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.utils.getUnitsList
 import yetzio.yetcalc.widget.CalcText
+import java.time.Instant
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 private fun pickerItems(context: Context, type: UnitType): List<PickerItem> {
     if (type == UnitType.CURRENCY) {
@@ -172,6 +179,48 @@ fun showIngredientPicker(context: Context, densities: Map<Int, String>, onPicked
     }
     setupSearchIcon(searchField, view.findViewById(R.id.unitSearchFieldContainer))
     dialog.show()
+}
+
+/** Shows the [cities] to pick one, with the time at [time]. Names are also found by country or time zone. */
+fun showCityPicker(context: Context, cities: List<City>, time: Instant, onPicked: (City) -> Unit) {
+    val view = LayoutInflater.from(context).inflate(R.layout.uc_dropsearchdialog, null)
+    val searchField: CalcText = view.findViewById(R.id.unitSearchField)
+    val list: RecyclerView = view.findViewById(R.id.unitsContainer)
+    val emptyText: MaterialTextView = view.findViewById(R.id.noUnitsFound)
+    view.findViewById<View>(R.id.unitPinsContainer).isVisible = false
+    view.findViewById<View>(R.id.addUnitButton).isVisible = false
+    emptyText.setText(R.string.time_zones_search_empty)
+
+    val timeFormat = timeFormatter(context)
+    val dialog = createPicker(context, view)
+    var found = cities
+    val adapter = UnitPickerAdapter({ item ->
+        dialog.dismiss()
+        cities.withKey(item.key)?.let(onPicked)
+    })
+    fun show() = adapter.show(found.map { city ->
+        PickerItem(city.key, city.name, "${city.countryName()} · ${timeFormat.format(time.atZone(city.zone))}", countryFlag(city.country))
+    })
+    list.layoutManager = LinearLayoutManager(context)
+    list.adapter = adapter
+    show()
+
+    searchField.doAfterTextChanged { text ->
+        val query = text.toString().trim()
+        // Names that start with the text are what was most likely meant
+        found = cities.filter { it.matches(query) }.sortedBy { !it.name.startsWith(query, true) }
+        show()
+        list.scrollToPosition(0)
+        emptyText.isVisible = found.isEmpty()
+    }
+    setupSearchIcon(searchField, view.findViewById(R.id.unitSearchFieldContainer))
+    dialog.show()
+}
+
+/** The time of day, with 12 or 24 hours as set on the device. */
+fun timeFormatter(context: Context): DateTimeFormatter {
+    val skeleton = if (DateFormat.is24HourFormat(context)) "Hmm" else "hmma"
+    return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton))
 }
 
 /** Adds a unit, or edits [unit]. [onChanged] gets the saved unit, or null if it was deleted. */

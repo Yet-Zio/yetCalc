@@ -29,7 +29,7 @@ We’d love your help translating **yetCalc** into more languages!
 
 ## What's new in 2.1.0
 
-- Date & time mode: days between dates, age, adding time and playback length
+- Date & time mode: days between dates, time zones on a world clock, age, adding time and playback length
 - Floating calculator that stays above other apps, and tiles for Quick Settings
 - Festive themes, starting with Christmas, and your own themes from a file
 - Backup and restore for settings, themes and history
@@ -122,6 +122,7 @@ Theme Changes
 
 - Date & time
     - Difference between two dates
+    - Time zones: a clock with a hand for every place, a map to swipe through the day, and hours to compare
     - Age calculator with the days until the next birthday
     - Add or subtract years, months and days
     - Length of a video or audio at another playback speed

@@ -21,6 +21,12 @@ internal fun currencyFlag(code: String): String? {
     val country = code.uppercase(Locale.ROOT).take(2)
     if(currencyName(code) == null || country.length < 2 || country[0] == 'X') return null
 
+    return countryFlag(country)
+}
+
+/** The flag for a code of two letters. */
+internal fun countryFlag(country: String): String? {
+    if(country.length != 2 || country.any { it !in 'A'..'Z' }) return null
     return country.map { String(Character.toChars(0x1F1E6 + (it - 'A'))) }.joinToString("")
 }
 

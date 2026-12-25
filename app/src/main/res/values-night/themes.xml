@@ -683,7 +683,7 @@
     <style name="UnitConvContainerChip" parent="@style/Widget.MaterialComponents.Chip.Action">
         <item name="chipBackgroundColor">@color/unitchipbg</item>
         <item name="android:textColor">?attr/textExpressionColor</item>
-        <item name="chipStrokeColor">?attr/calcButtonClickedColor</item>
+        <item name="chipStrokeColor">@color/chip_border</item>
         <item name="chipStrokeWidth">1dp</item>
         <item name="chipIconTint">?attr/textExpressionColor</item>
         <item name="chipIconSize">20dp</item>
