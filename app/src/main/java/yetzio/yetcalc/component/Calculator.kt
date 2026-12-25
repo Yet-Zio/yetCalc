@@ -1,5 +1,6 @@
 package yetzio.yetcalc.component
 
+import android.content.SharedPreferences
 import org.mariuszgromada.math.mxparser.Expression
 import org.mariuszgromada.math.mxparser.Function
 import org.mariuszgromada.math.mxparser.mXparser
@@ -82,4 +83,12 @@ class Calculator{
     fun addToHistory(ex: String, res: String) {
         m_history.addToDb(ex, res)
     }
+}
+
+fun Calculator.loadSettings(preferences: SharedPreferences) {
+    almostInt = preferences.getBoolean(SharedPrefs.ALMINTKEY, true)
+    canonInt = preferences.getBoolean(SharedPrefs.CANINTKEY, false)
+    disableScientificNotation = preferences.getBoolean(SharedPrefs.DISABLESCINOTATIONKEY, false)
+    strictPercentages = preferences.getBoolean(SharedPrefs.STRICTPERCENTKEY, false)
+    precision = preferences.getString(SharedPrefs.PRECKEY, null) ?: "Default precision"
 }

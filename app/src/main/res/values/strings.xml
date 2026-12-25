@@ -1277,6 +1277,15 @@
 
     <string name="appctgtitle">App</string>
 
+    <string name="floating_title">Floating calculator</string>
+    <string name="floating_summary">Open a small calculator above other apps</string>
+    <string name="floating_permission">To stay above other apps, the floating calculator needs the permission to be displayed over them. Allow it for yetCalc on the next screen, then go back.</string>
+    <string name="floating_open_settings">Open settings</string>
+    <string name="floating_notification">Tap to close</string>
+    <string name="floating_copy">Copy the result</string>
+    <string name="floating_close">Close</string>
+    <string name="floating_delete">Delete</string>
+
     <string name="ingredient">Ingredient</string>
     <string name="density">Density</string>
     <string name="density_reset">Reset</string>

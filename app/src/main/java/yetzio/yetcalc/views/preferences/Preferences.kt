@@ -1,5 +1,6 @@
 package yetzio.yetcalc.views.preferences
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +14,7 @@ import com.mikepenz.aboutlibraries.LibsBuilder
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.dialogs.showEasterEggDialog
+import yetzio.yetcalc.floating.FloatingCalcActivity
 import yetzio.yetcalc.models.EasterEggViewModel
 import yetzio.yetcalc.utils.startYetLibIntent
 import yetzio.yetcalc.views.SettingsActivity
@@ -133,6 +135,11 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
         super.onViewCreated(view, savedInstanceState)
         val title = requireContext().getString(R.string.generaltitle)
         (activity as? SettingsActivity)?.setTitle(title)
+
+        findPreference<Preference>("floating")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), FloatingCalcActivity::class.java))
+            true
+        }
 
         findPreference<Preference>("prefmode")?.setOnPreferenceClickListener {
             parentFragmentManager

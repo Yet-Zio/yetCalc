@@ -30,6 +30,7 @@ import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CalcResult
 import yetzio.yetcalc.component.ResultLoader
+import yetzio.yetcalc.component.loadSettings
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.startsNewCalculation
 import yetzio.yetcalc.config.CalcBaseActivity
@@ -397,19 +398,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun initCalculationPrefs(){
-        val almInt = preferences.getBoolean(SharedPrefs.ALMINTKEY, true)
-        val canInt = preferences.getBoolean(SharedPrefs.CANINTKEY, false)
-        val disableScientificNotation = preferences.getBoolean(SharedPrefs.DISABLESCINOTATIONKEY, false)
-        val precisionChoice = preferences.getString(SharedPrefs.PRECKEY, "Default precision")
-
-        Calc.almostInt = almInt
-        Calc.canonInt = canInt
-        Calc.disableScientificNotation = disableScientificNotation
-        Calc.strictPercentages = preferences.getBoolean(SharedPrefs.STRICTPERCENTKEY, false)
-        if (precisionChoice != null) {
-            Calc.precision = precisionChoice
-        }
-        println("Current precision: ${Calc.precision}")
+        Calc.loadSettings(preferences)
     }
 
     private fun setupVarModeSelector(){

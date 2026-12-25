@@ -204,4 +204,12 @@
 
     Edit your Quick Settings and add the yetCalc tile. It opens the app in your preferred mode.
 
+7. How do I use the calculator above another app?
+
+    Add the "Floating calculator" tile to your Quick Settings, or open it from Settings > General. Drag the window by its top bar, and close it with the X, the tile or its notification.
+
+    Android only allows this with the permission "Display over other apps". yetCalc asks for it when you open the floating calculator for the first time, and uses it for nothing else.
+
+    Some apps, like the settings of Android, hide all floating windows. The calculator is back when you leave them.
+
 (you can notify us if an issue is not mentioned here!)

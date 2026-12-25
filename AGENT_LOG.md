@@ -2,6 +2,28 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issue #43
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Floating calculator (`floating/`): a small window above other apps, opened from a second Quick Settings tile or from the general settings.
+- New permissions, only used for that window: display over other apps, and foreground service.
+- `KeypadLayout` no longer loses a quick second tap on the same key while the app is busy. This affected all keypads.
+- `Calculator.loadSettings()` applies the calculator settings, for the app and the window.
+
+**Checked**
+
+- Unit tests, release build, and the permission, tile, moving, copying, rotation, themes, a small screen and a large font on an Android 15
+  emulator. Typing 1000000 quickly was right in 8 of 8 tries, before the change in 2 of 8.
+
+**Good to know**
+
+- The window cannot get the focus, so the app below keeps its keyboard. Do not add text fields to it.
+- The notification permission is not requested. Without it Android 13 and newer do not show the notification, but the window still works.
+- Apps with a system permission, like the Android settings, hide the window while they are open.
+
 ## 2026-12-25: Issue #124
 
 **Model:** Claude Opus 5.6

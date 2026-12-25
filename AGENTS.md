@@ -73,6 +73,7 @@ For everything else:
 - **Translations come from [Toolate](https://toolate.othing.xyz/engage/yetcalc/) (Weblate).** Add new strings to
   `values/strings.xml` only, and do not hand-edit other languages unless a build or a crash requires it.
 - **The licence notes and `dependenciesInfo`/`vcsInfo` settings exist for F-Droid.** Leave them in place.
+- **The floating calculator is optional.** Only ask for its permission when someone opens it, and do not use that permission elsewhere.
 - **Internet access is for currency rates only.** Do not add other network calls. New rate sources need a mention in
   `HELP.md`.
 - `minSdk` is 28. Newer APIs need a version check.

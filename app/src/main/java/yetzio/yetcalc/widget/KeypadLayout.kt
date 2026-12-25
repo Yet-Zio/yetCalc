@@ -1,10 +1,12 @@
 package yetzio.yetcalc.widget
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.text.Layout
 import android.text.TextPaint
 import android.util.AttributeSet
 import android.util.TypedValue
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import com.google.android.material.button.MaterialButton
@@ -41,6 +43,24 @@ class KeypadLayout @JvmOverloads constructor(context: Context, attrs: AttributeS
             span = a.getInt(R.styleable.KeypadLayout_Layout_layout_keypadSpan, 1)
             a.recycle()
         }
+    }
+
+    override fun onViewAdded(child: View) {
+        super.onViewAdded(child)
+        child.setOnTouchListener(::keepFastTap)
+    }
+
+    /**
+     * While the app is busy, the end of one tap can be handled after the next tap on the same key has started.
+     * The key is then no longer pressed when the finger is lifted, and Android ignores the second tap.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun keepFastTap(key: View, event: MotionEvent): Boolean {
+        if(event.actionMasked == MotionEvent.ACTION_UP && key.isEnabled && !key.isPressed){
+            val inside = event.x >= 0 && event.y >= 0 && event.x < key.width && event.y < key.height
+            if(inside) key.isPressed = true
+        }
+        return false
     }
 
     override fun generateLayoutParams(attrs: AttributeSet?) = LayoutParams(context, attrs)

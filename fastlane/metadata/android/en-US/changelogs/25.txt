@@ -1,10 +1,12 @@
 New:
 - Date & time mode
-- Quick tile
+- Floating calculator
+- Quick tiles
 - 4(5) and 2pi without ×
-- Fractions for decimal results
-- Delete single history entries
-- List of several currencies
+- Fractions
+- Delete history entries
+- Several currencies at once
+- Own units, ingredients
 - Backup and restore
 - More currency sources
 - French and Turkish
@@ -15,8 +17,9 @@ Changed:
 - A number typed after = starts a new calculation
 
 Fixed:
-- Wrong or rounded unit conversions
+- Wrong unit conversions
 - Currency converter crash
-- Keys and text fit all screens
+- Lost taps
+- Layout on all screens
 - Keyboard popping up
 - Theme lost on language change

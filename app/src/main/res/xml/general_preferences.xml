@@ -8,6 +8,13 @@
         android:summary="@string/prefmodesubtext"
         />
 
+    <Preference
+        android:key="floating"
+        app:icon="@drawable/round_picture_in_picture_24"
+        android:title="@string/floating_title"
+        android:summary="@string/floating_summary"
+        />
+
     <SwitchPreferenceCompat
         android:key="hapticfdkey"
         app:icon="@drawable/round_vibration_24"
