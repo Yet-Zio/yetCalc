@@ -5,6 +5,26 @@ import org.mariuszgromada.math.mxparser.Function
 import org.mariuszgromada.math.mxparser.mXparser
 import yetzio.yetcalc.enums.AngleMode
 
+private const val MAXREP = 9999999
+// Math.round clamps to the Long range, so smaller values must not be rounded
+private const val MIN_LONG_SAFE = -9.0e18
+
+internal fun formatResult(value: Double, disableScientificNotation: Boolean): String {
+    return if(value.isNaN() || value.isInfinite()){
+        // invalid expression or result too big, cannot be converted into BigDecimal
+        value.toString()
+    }
+    else if(value <= MAXREP && value > MIN_LONG_SAFE && value % 1.0 == 0.0){
+        Math.round(value).toString()
+    }
+    else if(disableScientificNotation){
+        value.toBigDecimal().stripTrailingZeros().toPlainString()
+    }
+    else{
+        value.toString()
+    }
+}
+
 class Calculator{
     var angleMode = AngleMode.DEGREE
     var almostInt = true
@@ -12,7 +32,6 @@ class Calculator{
     var disableScientificNotation =  false
     var precision = "Default precision"
     val m_history = History()
-    val MAXREP = 9999999
 
     val ncr = Function("nCr(n, r) = nCk(n, r)")
     val npr = Function("nPr(n, r) = nPk(n, r)")
@@ -50,24 +69,7 @@ class Calculator{
 
         val e = Expression(expr, grad, npr, ncr)
 
-        val calcRes = e.calculate()     //resource intensive, save first
-        return if(calcRes.isNaN() || calcRes.isInfinite()){
-            // invalid expression returns NaN, or result too big
-            // cannot be converted into BigDecimal
-            calcRes.toString()
-        }
-        else if(calcRes < MAXREP && e.calculate() % 1.0 == 0.0){
-            if (disableScientificNotation)
-                Math.round(calcRes).toBigDecimal().stripTrailingZeros().toPlainString()
-            else
-                Math.round(calcRes).toString()
-        }
-        else{
-            if (disableScientificNotation)
-                calcRes.toBigDecimal().stripTrailingZeros().toPlainString()
-            else
-                calcRes.toString()
-        }
+        return formatResult(e.calculate(), disableScientificNotation)
     }
 
     fun addToHistory(ex: String, res: String) {

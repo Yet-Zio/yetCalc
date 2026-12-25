@@ -19,8 +19,8 @@ import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
@@ -205,6 +205,13 @@ class CurrencyFragment : Fragment() {
         return view
     }
 
+    private fun readUrl(url: String): String {
+        val connection = URL(url).openConnection()
+        connection.connectTimeout = 5000
+        connection.readTimeout = 10000
+        return connection.getInputStream().bufferedReader().use { it.readText() }
+    }
+
     private fun fetchApiResults(id: Int){
         val lowerConv = pViewModel._secondcur.value?.lowercase()
         val baseCur = pViewModel._firstcur.value?.lowercase()
@@ -230,14 +237,16 @@ class CurrencyFragment : Fragment() {
 
         mCoroutineScope.launch {
             try {
-                val resDeferred = mCoroutineScope.async(Dispatchers.IO){
+                // withContext, not async: a failed async would cancel mCoroutineScope
+                // and block every later conversion
+                val rate = withContext(Dispatchers.IO){
                     var lastError: Exception? = null
                     for (url in apiUrls) {
                         try {
-                            val apiresult = URL(url).readText()
+                            val apiresult = readUrl(url)
                             val jsonObj = baseCur?.let { JSONObject(apiresult).getJSONObject(it) }
 
-                            return@async if (lowerConv != null) {
+                            return@withContext if (lowerConv != null) {
                                 jsonObj?.getDouble(lowerConv)?.toFloat()
                             }
                             else{
@@ -252,7 +261,7 @@ class CurrencyFragment : Fragment() {
                     throw lastError ?: Exception("No currency API available")
                 }
 
-                convRate = resDeferred.await() ?: 0f
+                convRate = rate ?: 0f
 
                 when(id){
                     R.id.firstConvField -> {
