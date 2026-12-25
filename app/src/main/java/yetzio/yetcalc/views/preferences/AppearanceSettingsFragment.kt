@@ -2,14 +2,11 @@ package yetzio.yetcalc.views.preferences
 
 import android.content.Context
 import android.graphics.drawable.Drawable
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.LayerDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.isVisible
@@ -41,6 +38,7 @@ import yetzio.yetcalc.dialogs.colorButtons
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.SettingsActivity
 import yetzio.yetcalc.widget.applyTheme
+import yetzio.yetcalc.widget.ThemePreview
 
 private const val MAX_BYTES = 100_000
 
@@ -110,7 +108,7 @@ class AppearanceSettingsFragment : PreferenceFragmentCompat() {
 
         for ((index, theme) in requireContext().customThemes().withIndex()) {
             val colors = theme.readable().colors
-            val preview = preview(colors.getValue(ColorRole.BACKGROUND), colors.getValue(ColorRole.ACCENT), colors.getValue(ColorRole.EQUALS))
+            val preview = ThemePreview(resources.displayMetrics.density, colors.getValue(ColorRole.BACKGROUND), colors.getValue(ColorRole.ACCENT), colors.getValue(ColorRole.EQUALS))
             category.addPreference(ThemeRow(requireContext(), theme.name, preview, theme.name == selected) { confirmDelete(theme) }.apply {
                 order = index
                 isEnabled = canUseCustomThemes
@@ -214,21 +212,6 @@ class AppearanceSettingsFragment : PreferenceFragmentCompat() {
     private fun show(message: String) {
         val context = context?.applicationContext ?: return
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
-    }
-
-    /** A circle in the color of the background, with the accent color around and the color of = inside. */
-    private fun preview(@ColorInt background: Int, @ColorInt accent: Int, @ColorInt equals: Int): Drawable {
-        val density = resources.displayMetrics.density
-        fun circle(color: Int, size: Float) = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(color)
-            setSize((size * density).toInt(), (size * density).toInt())
-        }
-
-        val inset = (7 * density).toInt()
-        return LayerDrawable(arrayOf(circle(background, 28f).apply { setStroke((2 * density).toInt(), accent) }, circle(equals, 14f))).apply {
-            setLayerInset(1, inset, inset, inset, inset)
-        }
     }
 }
 

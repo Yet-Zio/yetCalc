@@ -13,6 +13,9 @@ Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENT
 - Converter: one card for each side with a swap button between them. History entries and groups of settings are cards (`SettingsCards`).
 - The mode selector is filled. The = key in the Abyss theme is lighter, and the precision slider shows the filled part in the accent color.
 - Festive themes have their own icon in the list (`FestiveTheme.icon`) instead of three colored circles.
+- Imported themes are shown as a circle split into their colors (`ThemePreview`).
+- The code name of 2.1.0 is Northern Lights. The hidden version screen shows moving northern lights (`NorthernLightsView`). Its picture was
+  generated with a script and replaces a 2.4 MB image.
 - No key, setting or function was moved or removed.
 
 **Checks**

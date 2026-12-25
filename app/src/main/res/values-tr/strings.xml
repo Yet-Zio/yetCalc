@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="VERSION_NAMEANDNUM">İnce Ayarlı (2.1.0)</string>
+    <string name="VERSION_NAMEANDNUM">Kuzey Işıkları (2.1.0)</string>
     <string name="eastereggtoast">Tebrikler, artık bir Gigachad\'siniz!</string>
     <string name="app_descrp">Yet Zio tarafından bir başka hesap makinesi uygulaması</string>
     <string name="ghbtext">GitHub üzerinde görüntüle</string>
@@ -55,7 +55,7 @@
     <string name="data">Veri</string>
     <string name="calculator">Hesap Makinesi</string>
     <string name="programmer">Programlayıcı</string>
-    <string name="back_nin_naction">İnce\nAyarlı</string>
+    <string name="back_nin_naction">Kuzey\nIşıkları</string>
     <string name="viewsourcetitle">Kaynak Kodunu Görüntüle</string>
     <string name="interestedinsource">Katkı yapmayı mı düşünüyorsunuz?</string>
     <string name="osslicenses">Açık kaynak lisansları</string>

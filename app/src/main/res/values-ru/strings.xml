@@ -45,7 +45,7 @@
     <string name="dark_theme">Тёмная</string>
     <string name="system_theme">Как в системе</string>
     <string name="light_theme">Светлая</string>
-    <string name="VERSION_NAMEANDNUM">Тонкая настройка (2.1.0)</string>
+    <string name="VERSION_NAMEANDNUM">Северное сияние (2.1.0)</string>
     <string name="secondmodetext">2й</string>
     <string name="hello_blank_fragment">Пустой фрагмент</string>
     <string name="material_youthemetitle">Material You</string>
@@ -63,7 +63,7 @@
     <string name="abouttitle">О приложении</string>
     <string name="power">Питание</string>
     <string name="data">Данные</string>
-    <string name="back_nin_naction">Тонкая\nнастройка</string>
+    <string name="back_nin_naction">Северное\nсияние</string>
     <string name="interestedinsource">Заинтересованы в участии?</string>
     <string name="osslicenses">Лицензии с открытым исходным кодом</string>
     <string name="choose_a_theme_for_the_app">Выберите тему для приложения</string>

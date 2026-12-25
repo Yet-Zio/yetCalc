@@ -93,6 +93,8 @@ For everything else:
 - For a release, raise `versionCode` and `versionName` in `app/build.gradle.kts`, update the version shown on the About
   screen (`VERSION_NUM` and `VERSION_NAMEANDNUM` in every `values*/strings.xml`) and add
   `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (500 characters at most).
+- A larger release can get a new code name: change `VERSION_NAMEANDNUM` and `back_nin_naction` in every `values*/strings.xml`, and the picture of the
+  hidden version screen (`NorthernLightsView`).
 - Update `HELP.md` when users will notice the change.
 - Do not push, tag, publish or change signing unless the maintainer asks.
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="VERSION_NAMEANDNUM">Précis (2.1.0)</string>
+    <string name="VERSION_NAMEANDNUM">Aurores boréales (2.1.0)</string>
     <string name="eastereggtoast">Bravo, vous êtes maintenant un Gigachad !</string>
     <string name="app_descrp">Encore une nouvelle calculatrice par Yet Zio</string>
     <string name="ghbtext">Voir sur GitHub</string>
@@ -52,7 +52,7 @@
     <string name="calculator">Calculatrice</string>
     <string name="programmer">Programmeur</string>
     <string name="viewsourcetitle">Voir le code source</string>
-    <string name="back_nin_naction">Précis</string>
+    <string name="back_nin_naction">Aurores\nboréales</string>
     <string name="interestedinsource">Vous souhaitez contribuer ?</string>
     <string name="osslicenses">Licences open source</string>
     <string name="appversiontitle">Version de l\'application</string>
