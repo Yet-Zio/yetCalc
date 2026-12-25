@@ -87,7 +87,7 @@
 
 ## Converter
 
-1. Does the converter require an Internet connections?
+1. Does the converter require an Internet connection?
 
     An internet connection is only required for currency conversions and nothing else. All other conversions should work fine without it.
     You can even remove the currency feature if you don't need it from Settings.
