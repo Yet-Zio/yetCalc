@@ -110,10 +110,45 @@
     </LinearLayout>
 
     <LinearLayout
+        app:layout_constraintTop_toBottomOf="@id/pgRadioLyt"
+        android:id="@+id/dateRadioLyt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp">
+
+        <com.google.android.material.radiobutton.MaterialRadioButton
+            android:id="@+id/dateRadio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/date_mode"
+            android:textColor="?attr/textExpressionColor"
+            android:textSize="18sp"
+            android:fontFamily="@font/nunitosans"
+            app:buttonTint="@color/radiobuttontint"
+            android:paddingStart="10dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/addDateHome"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            style="@style/PinButton"
+            app:icon="@drawable/round_add_to_home_screen_24"
+            app:iconSize="24dp"
+            app:iconGravity="textStart"
+            app:iconTint="?attr/textExpressionColor"
+            app:rippleColor="?attr/altRippleColor"
+            android:clickable="true"
+            android:focusable="true"
+            />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/refreshShortcutsContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/pgRadioLyt"
+        app:layout_constraintTop_toBottomOf="@id/dateRadioLyt"
         app:layout_constraintLeft_toLeftOf="parent"
         android:layout_marginTop="20dp"
         android:layout_marginStart="10dp"

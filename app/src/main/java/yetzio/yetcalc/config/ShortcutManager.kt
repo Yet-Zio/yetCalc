@@ -7,6 +7,7 @@ import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
 import yetzio.yetcalc.R
 import yetzio.yetcalc.views.CalculatorActivity
+import yetzio.yetcalc.views.DateCalcActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import android.app.PendingIntent
@@ -105,9 +106,17 @@ class ShortcutManager(private val ctx: Context) {
         }
     }
 
+    val dateIcon = when(currentThemeConfig){
+        ctx.getString(R.string.light_theme) -> R.drawable.round_date_24light
+        ctx.getString(R.string.abyss_theme) -> R.drawable.round_date_24abyss
+        ctx.getString(R.string.materialyou_theme) -> R.mipmap.ic_dateshortcut_round
+        else -> R.drawable.ic_date_24
+    }
+
     val calcShortId = "calculator_shortcut"
     val convShortId = "converter_shortcut"
     val pgShortId = "programmer_shortcut"
+    val dateShortId = "date_shortcut"
 
     fun removeAllShortcuts(){
         shortcutManager.removeAllDynamicShortcuts()
@@ -118,18 +127,21 @@ class ShortcutManager(private val ctx: Context) {
             CalcView.CALCULATOR -> calcShortId
             CalcView.CONVERTER -> convShortId
             CalcView.PROGRAMMER -> pgShortId
+            CalcView.DATE -> dateShortId
         }
 
         val imgRes = when(calcView){
             CalcView.CALCULATOR -> calculatorIcon
             CalcView.CONVERTER -> unitConvIcon
             CalcView.PROGRAMMER -> pgIcon
+            CalcView.DATE -> dateIcon
         }
 
         val shortText = when(calcView){
             CalcView.CALCULATOR -> ctx.getString(R.string.calculator)
             CalcView.CONVERTER -> ctx.getString(R.string.converter)
             CalcView.PROGRAMMER -> ctx.getString(R.string.programmer)
+            CalcView.DATE -> ctx.getString(R.string.date_mode)
         }
 
         if (shortcutManager.isRequestPinShortcutSupported) {
@@ -158,6 +170,11 @@ class ShortcutManager(private val ctx: Context) {
                         }
                         CalcView.PROGRAMMER -> {
                             Intent(ctx, ProgramCalcActivity::class.java).apply {
+                                action = Intent.ACTION_VIEW
+                            }
+                        }
+                        CalcView.DATE -> {
+                            Intent(ctx, DateCalcActivity::class.java).apply {
                                 action = Intent.ACTION_VIEW
                             }
                         }
@@ -215,8 +232,14 @@ class ShortcutManager(private val ctx: Context) {
             .setIntent(Intent(ctx, ProgramCalcActivity::class.java).setAction(Intent.ACTION_VIEW))
             .build()
 
+        val dateShortcut = ShortcutInfo.Builder(ctx, dateShortId)
+            .setShortLabel(ctx.getString(R.string.date_mode))
+            .setIcon(Icon.createWithResource(ctx, dateIcon))
+            .setIntent(Intent(ctx, DateCalcActivity::class.java).setAction(Intent.ACTION_VIEW))
+            .build()
+
         val shortcuts = listOf(
-            calcShortcut, unitShortcut, pgShortcut
+            calcShortcut, unitShortcut, pgShortcut, dateShortcut
         )
 
         shortcutManager.addDynamicShortcuts(shortcuts)

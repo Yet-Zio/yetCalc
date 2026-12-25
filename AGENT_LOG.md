@@ -2,6 +2,24 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: Issues #225 to #228 and #3
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- #228: percentages after + or - are relative to the value before them (`component/Percentage.kt`). A setting keeps the strict
+  behaviour.
+- #227, #3: new Date mode with date difference, age, and adding or subtracting time. It is also available as start mode and
+  shortcut.
+- #226: history entries can be deleted by swiping or selecting them, with undo.
+- #225: the signing certificate hash is in `README.md`.
+- The mode menu is now built from one list in `CalcBaseActivity`.
+
+**Checked**
+
+- Unit tests, and each feature on an Android 15 emulator.
+
 ## 2026-12-25: Issues #234, #235 and #236
 
 **Model:** Claude Opus 5.6

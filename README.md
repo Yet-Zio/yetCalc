@@ -53,6 +53,7 @@ Theme Changes
 - (🧑‍🔬)Scientific Calculator
 - (📏)Unit Converter
 - (👨‍💻)Programmer
+- (📅)Date
 
 ## Features
 
@@ -100,6 +101,11 @@ Theme Changes
     - Support for commonly used number systems: Binary, Octal, Decimal and Hexadecimal
     
 
+- Date
+    - Difference between two dates
+    - Age calculator with the days until the next birthday
+    - Add or subtract years, months and days
+
 ## Install
 
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
@@ -112,6 +118,22 @@ Or download the app from the [releases page](https://github.com/Yet-Zio/yetCalc/
 Note: Requires Android 9.0 and above.
 
 Also, only download the app from sources provided by the developer.
+
+### Verify your download
+
+Releases on GitHub and F-Droid are signed with the same key. You can check a downloaded APK with `apksigner` from the Android SDK
+build tools, or with an app like [AppVerifier](https://github.com/soupslurpr/AppVerifier):
+
+```
+apksigner verify --print-certs yetCalc-v2.0.8.apk
+```
+
+- Package name: `yetzio.yetcalc`
+- SHA-256 hash of the signing certificate:
+
+```
+D1:87:0C:69:5F:5C:BB:6E:2D:12:93:54:4B:25:60:EF:22:67:CB:F3:22:63:2D:50:F5:34:82:64:9A:6A:A4:21
+```
 
 ## Donations
 

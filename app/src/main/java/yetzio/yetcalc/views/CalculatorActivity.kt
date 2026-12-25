@@ -311,19 +311,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 textexpression.typeface = customFont
             }
 
-            val almInt = preferences.getBoolean(SharedPrefs.ALMINTKEY, true)
-            val canInt = preferences.getBoolean(SharedPrefs.CANINTKEY, false)
-            val disableScientificNotation = preferences.getBoolean(SharedPrefs.DISABLESCINOTATIONKEY, false)
-            val precisionChoice = preferences.getString(SharedPrefs.PRECKEY, "Default precision")
             mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
-
-            Calc.almostInt = almInt
-            Calc.canonInt = canInt
-            Calc.disableScientificNotation = disableScientificNotation
-            if (precisionChoice != null) {
-                Calc.precision = precisionChoice
-            }
-            println("Current precision: ${Calc.precision}")
+            initCalculationPrefs()
 
             if(textexpression.text!!.isNotEmpty())
                 evaluate_expr()
@@ -414,6 +403,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         Calc.almostInt = almInt
         Calc.canonInt = canInt
         Calc.disableScientificNotation = disableScientificNotation
+        Calc.strictPercentages = preferences.getBoolean(SharedPrefs.STRICTPERCENTKEY, false)
         if (precisionChoice != null) {
             Calc.precision = precisionChoice
         }

@@ -17,6 +17,7 @@ object SharedPrefs {
     const val CANINTKEY = "canonintkey"
     const val DISABLESCINOTATIONKEY = "disablescinotationkey"
     const val APPENDTORESULTKEY = "appendtoresultkey"
+    const val STRICTPERCENTKEY = "strictpercentkey"
     const val PRECKEY = "precisionkey"
     const val HAPTICKEY = "hapticfdkey"
     const val LEFTJUSTRES = "leftjustifyres"

@@ -36,13 +36,13 @@
     
         It solves a huge part of the problem, but comes at a cost in computing performance.
 
-5. Percentages do not work properly?
+5. How do percentages work?
 
-   Percentages in calculator work in a more traditional and mathematical way. By default, percentage is calculated in 1. Some users have this
-   doubt because they come from using different calculators. To fix this for an example like 1000-90%, convert to this: 1000-90%*1000. As you can see,
-   you need to multiply it with the required number to get the right percentage result.
-   
-   **NOTE: This is required only for additions/subtractions. While multiplying or dividing, the usual way will provide the correct result. For example: 150/3% or 5*150%**
+   Like on most calculators, a percentage after + or - is taken of everything before it: 200-10% is 180 and 100+10%+5 is 115.
+   In all other cases it is a part of 1: 200*10% is 20 and 150/3% is 5000.
+
+   In versions before 2.0.9 percentages were always a part of 1, so 200-10% was 199.9. If you prefer that, go to
+   Settings > Calculator > turn on Strict Percentages.
 
 6. The screen gets cuts off and the buttons look weird?
 
@@ -63,6 +63,10 @@
 9. Is my calculation lost when I switch to another mode?
 
     No, unfinished calculations in Calculator and Programmer mode are still there when you come back, even after closing the app.
+
+10. How do I delete single entries from the history?
+
+    Swipe an entry to the side, or long press it to select one or more entries and then tap the delete button. You can undo this for a few seconds.
 
 ## Converter
 
@@ -112,6 +116,12 @@
 ## Programmer
 
 (no issue encountered thus far)
+
+## Date
+
+1. What can I do in Date mode?
+
+    Get the time between two dates, calculate an age and the days until the next birthday, or add and subtract years, months and days from a date.
 
 ## Other
 

@@ -26,6 +26,7 @@ class History {
         "yyyy, MMMM dd HH:mm:ss" to DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
     )
 
+    @Synchronized
     fun addToDb(ex: String, res: String) {
         println("DEBUG: Starting write operation for $ex = $res")
         try {
@@ -76,6 +77,7 @@ class History {
         }
     }
 
+    @Synchronized
     fun getHistoryItems(): ArrayList<HistoryItem> {
         println("DEBUG: Starting read operation")
         val retList = arrayListOf<HistoryItem>()
@@ -126,6 +128,35 @@ class History {
 
     }
 
+    /** Deletes the entries at [positions] of the list from [getHistoryItems] and returns them for [restoreItems]. */
+    @Synchronized
+    fun removeItems(positions: Set<Int>): Map<Int, HistoryItem> {
+        val items = readItems()
+        // The file has the oldest entry first, the list the newest
+        val removed = positions.map { items.size - 1 - it }.filter { it in items.indices }.sorted().associateWith { items[it] }
+
+        writeItems(items.filterIndexed { index, _ -> index !in removed })
+        return removed
+    }
+
+    @Synchronized
+    fun restoreItems(removed: Map<Int, HistoryItem>) {
+        val items = readItems()
+        for ((index, item) in removed) items.add(index.coerceAtMost(items.size), item)
+        writeItems(items)
+    }
+
+    private fun readItems(): ArrayList<HistoryItem> {
+        val content = ctx?.openFileInput(mdbName)?.bufferedReader()?.use { it.readText() }
+        return gson.fromJson<ArrayList<HistoryItem>>(content, type) ?: arrayListOf()
+    }
+
+    private fun writeItems(items: List<HistoryItem>) {
+        ctx?.openFileOutput(mdbName, Context.MODE_PRIVATE)?.use { it.write(gson.toJson(items).toByteArray()) }
+        histViewModel?.listCount?.postValue(items.size)
+    }
+
+    @Synchronized
     fun emptyDB() {
         println("DEBUG: Emptying database")
         val dbfile = File(ctx?.filesDir, mdbName)

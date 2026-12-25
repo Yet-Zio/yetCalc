@@ -26,6 +26,7 @@ import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.getThemeColor
+import yetzio.yetcalc.views.DateCalcActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import kotlin.properties.Delegates
@@ -152,98 +153,35 @@ open class CalcBaseActivity : AppCompatActivity() {
         }
     }
 
+    private class Mode(val view: CalcView, val name: Int, val icon: Int, val activity: Class<out CalcBaseActivity>)
+
+    private val modes = listOf(
+        Mode(CalcView.CALCULATOR, R.string.calculator, R.drawable.ic_baseline_calculate_24, CalculatorActivity::class.java),
+        Mode(CalcView.CONVERTER, R.string.converter, R.drawable.ic_baseline_cyclone_24, UnitConvActivity::class.java),
+        Mode(CalcView.PROGRAMMER, R.string.programmer, R.drawable.ic_baseline_code_24, ProgramCalcActivity::class.java),
+        Mode(CalcView.DATE, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java)
+    )
+
     fun setupModeSelector(){
+        val current = modes.first { it.view == currentView }
+        val others = modes.filter { it.view != currentView }
 
-        val items = when (currentView) {
-            CalcView.CALCULATOR -> {
-                listOf(
-                    Pair(getString(R.string.converter), R.drawable.ic_baseline_cyclone_24),
-                    Pair(getString(R.string.programmer), R.drawable.ic_baseline_code_24)
-                )
-            }
-            CalcView.CONVERTER -> {
-                listOf(
-                    Pair(getString(R.string.calculator), R.drawable.ic_baseline_calculate_24),
-                    Pair(getString(R.string.programmer), R.drawable.ic_baseline_code_24)
-                )
-            }
-            else -> {
-                listOf(
-                    Pair(getString(R.string.calculator), R.drawable.ic_baseline_calculate_24),
-                    Pair(getString(R.string.converter), R.drawable.ic_baseline_cyclone_24)
-                )
-            }
-        }
-
-        val adapter = ModeSelectAdapter(this, items)
+        val adapter = ModeSelectAdapter(this, others.map { Pair(getString(it.name), it.icon) })
         val modeTV = (modeSelector.editText as? AutoCompleteTextView)
 
         modeTV?.setAdapter(adapter)
-
-        when(currentView){
-            CalcView.CALCULATOR -> {
-                modeTV?.setText(getString(R.string.calculator), false)
-                modeSelector.setStartIconDrawable(R.drawable.ic_baseline_calculate_24)
-            }
-            CalcView.CONVERTER -> {
-                modeTV?.setText(getString(R.string.converter), false)
-                modeSelector.setStartIconDrawable(R.drawable.ic_baseline_cyclone_24)
-            }
-            else -> {
-                modeTV?.setText(getString(R.string.programmer), false)
-                modeSelector.setStartIconDrawable(R.drawable.ic_baseline_code_24)
-            }
-        }
+        modeTV?.setText(getString(current.name), false)
+        modeSelector.setStartIconDrawable(current.icon)
 
         val colorStateList = ColorStateList.valueOf(getThemeColor(R.attr.calcTextDefaultColor))
         modeSelector.setStartIconTintList(colorStateList)
 
-        modeTV?.setOnItemClickListener { parent, view, position, id ->
-            val selectedItem = adapter.getItem(position)
+        modeTV?.setOnItemClickListener { _, _, position, _ ->
+            val selected = others[position]
 
-            modeTV.setText(selectedItem?.first, false)
-            selectedItem?.second?.let { modeSelector.setStartIconDrawable(it) }
-            when(currentView){
-                CalcView.CALCULATOR -> {
-                    when(position){
-                        0 -> {
-                            startActivity(Intent(applicationContext, UnitConvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        1 -> {
-                            startActivity(Intent(applicationContext, ProgramCalcActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        else -> {
-                            // do nothing
-                        }
-                    }
-                }
-                CalcView.CONVERTER -> {
-                    when(position){
-                        0 -> {
-                            startActivity(Intent(applicationContext, CalculatorActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        1 -> {
-                            startActivity(Intent(applicationContext, ProgramCalcActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        else -> {
-                            // do nothing
-                        }
-                    }
-                }
-                else -> {
-                    when(position){
-                        0 -> {
-                            startActivity(Intent(applicationContext, CalculatorActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        1 -> {
-                            startActivity(Intent(applicationContext, UnitConvActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
-                        }
-                        else -> {
-                            // do nothing
-                        }
-                    }
-                }
-            }
+            modeTV.setText(getString(selected.name), false)
+            modeSelector.setStartIconDrawable(selected.icon)
+            startActivity(Intent(applicationContext, selected.activity).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         }
     }
 }

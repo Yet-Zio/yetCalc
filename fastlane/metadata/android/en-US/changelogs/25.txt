@@ -1,15 +1,17 @@
 New:
+- Date mode: difference, age, add or subtract
+- Delete single history entries
 - Option to disable scientific notation
 - Fallback sources for currency rates
 - French and Turkish
-- Clear error messages instead of NaN
-- Unfinished calculations are kept when switching modes
 
 Changed:
-- A number typed after = starts a new calculation (see settings)
+- 200-10% is now 180
+- A number typed after = starts a new calculation
+- Clear messages instead of NaN
+- Unfinished calculations are kept
 
 Fixed:
-- Currency converter crash and conversions that stopped working
+- Currency converter crash and stuck conversions
 - RAD calculated as DEG after rotating
-- Wrong results for very large negative numbers
 - Theme lost after a language change

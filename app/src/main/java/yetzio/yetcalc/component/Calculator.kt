@@ -30,6 +30,7 @@ class Calculator{
     var almostInt = true
     var canonInt =  false
     var disableScientificNotation =  false
+    var strictPercentages = false
     var precision = "Default precision"
     val m_history = History()
 
@@ -67,14 +68,15 @@ class Calculator{
         else
             Function("grad(x) = x * (200/pi)")
 
-        val e = Expression(expr, grad, npr, ncr)
+        val prepared = if(strictPercentages) expr else applyRelativePercentages(expr)
+        val e = Expression(prepared, grad, npr, ncr)
         val value = e.calculate()
 
         return when {
             value.isInfinite() -> CalcResult.Error.TOO_LARGE
             !value.isNaN() -> CalcResult.Value(formatResult(value, disableScientificNotation))
             !e.checkSyntax() -> CalcResult.Error.INVALID
-            dividesByZero(expr) { Expression(it, grad, npr, ncr).calculate() } -> CalcResult.Error.DIVIDE_BY_ZERO
+            dividesByZero(prepared) { Expression(it, grad, npr, ncr).calculate() } -> CalcResult.Error.DIVIDE_BY_ZERO
             else -> CalcResult.Error.UNDEFINED
         }
     }

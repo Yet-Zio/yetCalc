@@ -41,6 +41,11 @@
             android:exported="false"
             android:label="@string/programmer" />
         <activity
+            android:name=".views.DateCalcActivity"
+            android:exported="false"
+            android:label="@string/date_mode"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".views.UnitConvActivity"
             android:exported="false"
             android:label="@string/converter" />

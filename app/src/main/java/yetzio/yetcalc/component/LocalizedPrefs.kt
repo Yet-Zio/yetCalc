@@ -14,7 +14,7 @@ private val THEME_NAMES = listOf(
     R.string.abyss_theme, R.string.materialyou_theme
 )
 
-private val MODE_NAMES = listOf(R.string.calculator, R.string.converter, R.string.programmer)
+private val MODE_NAMES = listOf(R.string.calculator, R.string.converter, R.string.programmer, R.string.date_mode)
 
 /**
  * The theme and start mode are saved as translated text, so a saved value stops matching when the

@@ -19,6 +19,7 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
     private lateinit var calcRadioBt: MaterialRadioButton
     private lateinit var unitRadioBt: MaterialRadioButton
     private lateinit var pgRadioBt: MaterialRadioButton
+    private lateinit var dateRadioBt: MaterialRadioButton
     private val sharedPrefs = context.getDefSharedPrefs()
     private val shortcutManager = ShortcutManager(context)
 
@@ -28,6 +29,7 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
     private lateinit var addCalcHome: MaterialButton
     private lateinit var addUnitHome: MaterialButton
     private lateinit var addPGHome: MaterialButton
+    private lateinit var addDateHome: MaterialButton
 
     private lateinit var refreshShortcutSwitch: MaterialSwitch
 
@@ -37,10 +39,12 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
         calcRadioBt = holder.findViewById(R.id.calculatorRadio) as MaterialRadioButton
         unitRadioBt = holder.findViewById(R.id.converterRadio) as MaterialRadioButton
         pgRadioBt = holder.findViewById(R.id.programmerRadio) as MaterialRadioButton
+        dateRadioBt = holder.findViewById(R.id.dateRadio) as MaterialRadioButton
 
         addCalcHome = holder.findViewById(R.id.addCalcHome) as MaterialButton
         addUnitHome = holder.findViewById(R.id.addUnitHome) as MaterialButton
         addPGHome = holder.findViewById(R.id.addPGHome) as MaterialButton
+        addDateHome = holder.findViewById(R.id.addDateHome) as MaterialButton
 
         refreshShortcutSwitch = holder.findViewById(R.id.refreshShortcutSwitch) as MaterialSwitch
 
@@ -53,54 +57,27 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
     }
 
     private fun setupPrefRadios(){
-        when(prefMode){
-            context.getString(R.string.calculator) -> {
-                calcRadioBt.isChecked = true
-                unitRadioBt.isChecked = false
-                pgRadioBt.isChecked = false
-            }
-            context.getString(R.string.converter) -> {
-                calcRadioBt.isChecked = false
-                unitRadioBt.isChecked = true
-                pgRadioBt.isChecked = false
-            }
-            context.getString(R.string.programmer) -> {
-                calcRadioBt.isChecked = false
-                unitRadioBt.isChecked = false
-                pgRadioBt.isChecked = true
-            }
+        val radios = mapOf(
+            R.string.calculator to calcRadioBt,
+            R.string.converter to unitRadioBt,
+            R.string.programmer to pgRadioBt,
+            R.string.date_mode to dateRadioBt
+        )
+
+        for((name, radio) in radios){
+            radio.setOnCheckedChangeListener(null)
+            radio.isChecked = prefMode == context.getString(name)
         }
 
-        calcRadioBt.setOnCheckedChangeListener { buttonView, isChecked ->
-            if(isChecked){
-                calcRadioBt.isChecked = true
-                unitRadioBt.isChecked = false
-                pgRadioBt.isChecked = false
+        for((name, radio) in radios){
+            radio.setOnCheckedChangeListener { _, isChecked ->
+                if(isChecked){
+                    radios.values.filter { it != radio }.forEach { it.isChecked = false }
 
-                editor.putString(SharedPrefs.PREFMODEKEY, context.getString(R.string.calculator))
-                editor.apply()
-            }
-        }
-
-        unitRadioBt.setOnCheckedChangeListener { buttonView, isChecked ->
-            if(isChecked){
-                calcRadioBt.isChecked = false
-                unitRadioBt.isChecked = true
-                pgRadioBt.isChecked = false
-
-                editor.putString(SharedPrefs.PREFMODEKEY, context.getString(R.string.converter))
-                editor.apply()
-            }
-        }
-
-        pgRadioBt.setOnCheckedChangeListener { buttonView, isChecked ->
-            if(isChecked){
-                calcRadioBt.isChecked = false
-                unitRadioBt.isChecked = false
-                pgRadioBt.isChecked = true
-
-                editor.putString(SharedPrefs.PREFMODEKEY, context.getString(R.string.programmer))
-                editor.apply()
+                    prefMode = context.getString(name)
+                    editor.putString(SharedPrefs.PREFMODEKEY, prefMode)
+                    editor.apply()
+                }
             }
         }
     }
@@ -116,6 +93,10 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
 
         addPGHome.setOnClickListener {
             shortcutManager.createShortcut(CalcView.PROGRAMMER)
+        }
+
+        addDateHome.setOnClickListener {
+            shortcutManager.createShortcut(CalcView.DATE)
         }
     }
 

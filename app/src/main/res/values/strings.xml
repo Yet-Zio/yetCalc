@@ -1153,10 +1153,57 @@
     <string name="appendresulttitle">Continue Typing After Result</string>
     <string name="appendresultsubtext">Numbers typed after = are added to the result instead of starting a new calculation</string>
 
+    <string name="strictpercenttitle">Strict Percentages</string>
+    <string name="strictpercentsubtext">Percentages are always parts of 1, so 200 - 10% gives 199.9 instead of 180</string>
+
     <string name="error_divide_by_zero">Can\'t divide by zero</string>
     <string name="error_too_large">Result is too large</string>
     <string name="error_undefined">Undefined result</string>
     <string name="error_invalid_expression">Invalid expression</string>
+
+    <string name="date_mode">Date</string>
+    <string name="date_difference">Difference</string>
+    <string name="date_age">Age</string>
+    <string name="date_add_subtract">Add or subtract</string>
+    <string name="date_from">From</string>
+    <string name="date_to">To</string>
+    <string name="date_birth">Date of birth</string>
+    <string name="date_age_on">Age on</string>
+    <string name="date_start">Start date</string>
+    <string name="date_select">Select a date</string>
+    <string name="date_not_born">The date of birth is after the second date</string>
+    <string name="date_next_birthday">Next birthday: %1$s (in %2$s)</string>
+    <string name="date_add">Add</string>
+    <string name="date_subtract">Subtract</string>
+    <string name="date_years_hint">Years</string>
+    <string name="date_months_hint">Months</string>
+    <string name="date_days_hint">Days</string>
+    <plurals name="date_years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <plurals name="date_months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="date_weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <plurals name="date_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <string name="undo">Undo</string>
+    <plurals name="history_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="history_deleted">
+        <item quantity="one">%d entry deleted</item>
+        <item quantity="other">%d entries deleted</item>
+    </plurals>
 
     <string name="datehisttitle">Date History Format</string>
     <string name="datehistrsubtext">Select your desired date format for history</string>
