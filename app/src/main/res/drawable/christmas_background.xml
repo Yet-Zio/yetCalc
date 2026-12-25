@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/christmas_background" />
+    <item
+        android:width="44dp"
+        android:height="44dp"
+        android:top="100dp"
+        android:left="24dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="top|left" />
+    <item
+        android:width="26dp"
+        android:height="26dp"
+        android:top="170dp"
+        android:left="120dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="top|left" />
+    <item
+        android:width="34dp"
+        android:height="34dp"
+        android:top="130dp"
+        android:right="36dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="top|right" />
+    <item
+        android:width="20dp"
+        android:height="20dp"
+        android:top="96dp"
+        android:right="110dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="top|right" />
+    <item
+        android:width="22dp"
+        android:height="22dp"
+        android:top="250dp"
+        android:left="44dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="top|left" />
+    <item
+        android:width="40dp"
+        android:height="40dp"
+        android:top="280dp"
+        android:right="60dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="top|right" />
+    <item
+        android:width="36dp"
+        android:height="36dp"
+        android:bottom="120dp"
+        android:left="30dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="bottom|left" />
+    <item
+        android:width="48dp"
+        android:height="48dp"
+        android:bottom="60dp"
+        android:right="40dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="bottom|right" />
+    <item
+        android:width="24dp"
+        android:height="24dp"
+        android:bottom="220dp"
+        android:left="150dp"
+        android:drawable="@drawable/snowflake"
+        android:gravity="bottom|left" />
+</layer-list>

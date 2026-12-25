@@ -73,6 +73,10 @@ For everything else:
 - **Translations come from [Toolate](https://toolate.othing.xyz/engage/yetcalc/) (Weblate).** Add new strings to
   `values/strings.xml` only, and do not hand-edit other languages unless a build or a crash requires it.
 - **The licence notes and `dependenciesInfo`/`vcsInfo` settings exist for F-Droid.** Leave them in place.
+- **Themes made of a few colors** use the style `ColorTheme`. A new festive theme needs its colors, a style and an entry in `FestiveTheme`; the unit
+  test checks that it is readable. Do not use fixed colors in layouts, they ignore the theme.
+- **Imported themes replace the `custom_*` colors at runtime** with `ColorResourcesOverride`, a restricted class of the Material library. Check that they
+  still work after every update of that library. The keys in theme files (`ColorRole.key`) must not change.
 - **The floating calculator is optional.** Only ask for its permission when someone opens it, and do not use that permission elsewhere.
 - **Internet access is for currency rates only.** Do not add other network calls. New rate sources need a mention in
   `HELP.md`.
@@ -80,7 +84,7 @@ For everything else:
 
 ## Workflow
 
-- Work on a version branch such as `v2.0.9`, created from `main`. Do not commit directly to `main`.
+- Work on a version branch such as `v2.1.0`, created from `main`. Do not commit directly to `main`.
 - Merge contributor pull requests with a merge commit, so that authorship is kept.
 - Keep changes focused. Match the style of the file you are editing.
 - For a release, raise `versionCode` and `versionName` in `app/build.gradle.kts`, update the version shown on the About

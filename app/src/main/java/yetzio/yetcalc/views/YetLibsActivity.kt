@@ -18,6 +18,7 @@ import com.mikepenz.aboutlibraries.ui.LibsActivity
 import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.utils.getThemeColor
 import java.io.InputStreamReader
@@ -97,6 +98,12 @@ class YetLibsActivity : LibsActivity() {
                 } else {
                     setTheme(R.style.Theme_YetCalc_Night)
                 }
+            }
+            SharedPrefs.FESTIVE_THEME, SharedPrefs.CUSTOM_THEME -> {
+                // A theme that is missing, for example after loading a backup, falls back to dark
+                val extra = extraTheme()
+                AppCompatDelegate.setDefaultNightMode(extra?.nightMode ?: AppCompatDelegate.MODE_NIGHT_YES)
+                if (extra != null) extra.applyTo(this) else setTheme(R.style.Theme_YetCalc_Night)
             }
             else -> {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)

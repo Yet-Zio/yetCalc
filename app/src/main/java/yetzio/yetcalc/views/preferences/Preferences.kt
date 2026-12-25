@@ -112,19 +112,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
 }
 
-class AppearanceSettingsFragment : PreferenceFragmentCompat() {
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-        preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME
-        setPreferencesFromResource(R.xml.appearance_preferences, rootKey)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        val title = requireContext().getString(R.string.appearancetitle)
-        (activity as? SettingsActivity)?.setTitle(title)
-    }
-}
-
 class GeneralSettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME

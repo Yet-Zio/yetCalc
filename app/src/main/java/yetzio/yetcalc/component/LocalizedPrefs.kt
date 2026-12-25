@@ -15,6 +15,8 @@ private val THEME_NAMES = mapOf(
     "abyss" to R.string.abyss_theme, "materialyou" to R.string.materialyou_theme
 )
 
+private val UNTRANSLATED_THEMES = listOf(SharedPrefs.FESTIVE_THEME, SharedPrefs.CUSTOM_THEME)
+
 private val MODE_NAMES = mapOf(
     "calculator" to R.string.calculator, "converter" to R.string.converter,
     "programmer" to R.string.programmer, "date" to R.string.date_mode
@@ -22,7 +24,7 @@ private val MODE_NAMES = mapOf(
 
 /** The settings that are saved as translated text: the fixed name and the current text of each value. */
 fun Context.localizedPrefNames(): Map<String, Map<String, String>> = mapOf(
-    SharedPrefs.THEMEKEY to THEME_NAMES.mapValues { getString(it.value) },
+    SharedPrefs.THEMEKEY to THEME_NAMES.mapValues { getString(it.value) } + UNTRANSLATED_THEMES.associateWith { it },
     SharedPrefs.PREFMODEKEY to MODE_NAMES.mapValues { getString(it.value) }
 )
 
@@ -38,6 +40,7 @@ fun Context.migrateLocalizedPrefs() {
 private fun Context.migrateLocalizedPref(key: String, names: Collection<Int>) {
     val prefs = getDefSharedPrefs()
     val saved = prefs.getString(key, null) ?: return
+    if (saved in UNTRANSLATED_THEMES) return
     if (names.any { getString(it) == saved }) return
 
     for (language in APP_LANGUAGES) {

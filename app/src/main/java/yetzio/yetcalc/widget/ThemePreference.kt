@@ -20,6 +20,7 @@ import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.YetCalc
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.utils.getThemeColor
 
@@ -143,6 +144,14 @@ class ThemePreference(context: Context, attrs: AttributeSet) : Preference(contex
             }
         }
 
+        if(selectedTheme == SharedPrefs.FESTIVE_THEME || selectedTheme == SharedPrefs.CUSTOM_THEME){
+            for(id in listOf(R.id.systemDefaultBt, R.id.lightThBt, R.id.darkThBt)){
+                themeToggleGroup.findViewById<MaterialButton>(id).backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, android.R.color.transparent))
+            }
+            abyssSwitch.isChecked = false
+            matYouSwitch.isChecked = false
+        }
+
         if(!matYouSwitch.isChecked){
             if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S){
                 youColorsContainer.visibility = View.GONE
@@ -256,6 +265,7 @@ fun applyTheme(context: Context, theme: String) {
         context.getString(R.string.dark_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         context.getString(R.string.abyss_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         context.getString(R.string.materialyou_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+        else -> context.extraTheme()?.let { AppCompatDelegate.setDefaultNightMode(it.nightMode) }
     }
 
     (context as? Activity)?.runOnUiThread {

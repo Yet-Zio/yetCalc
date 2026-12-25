@@ -252,7 +252,7 @@ class CurrencyFragment : Fragment() {
 
         // Tried in order until one returns the requested rate: jsDelivr, then the
         // pages.dev mirror recommended by the exchange-api README, then
-        // allratestoday.com, which serves the same JSON (latest and dated) for
+        // as the last resort allratestoday.com, which serves the same JSON (latest and dated) for
         // ~30 ECB currencies and returns 404 for the rest.
         // thanks to https://github.com/fawazahmed0/exchange-api
         val apiUrls = listOf(

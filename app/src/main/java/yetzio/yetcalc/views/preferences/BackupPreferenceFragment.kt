@@ -131,7 +131,7 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
     }
 }
 
-private fun InputStream.readAtMost(limit: Int): ByteArray? {
+internal fun InputStream.readAtMost(limit: Int): ByteArray? {
     val output = ByteArrayOutputStream()
     val buffer = ByteArray(8192)
     while (true) {

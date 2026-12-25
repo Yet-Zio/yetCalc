@@ -13,6 +13,7 @@ import yetzio.yetcalc.views.UnitConvActivity
 import android.app.PendingIntent
 import android.content.res.Configuration
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 
 class ShortcutManager(private val ctx: Context) {
@@ -48,7 +49,7 @@ class ShortcutManager(private val ctx: Context) {
             ctx.getString(R.string.materialyou_theme)
         }
         else -> {
-            ctx.getString(R.string.dark_theme)
+            ctx.getString(if(ctx.extraTheme()?.isDark == false) R.string.light_theme else R.string.dark_theme)
         }
     }
 

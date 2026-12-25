@@ -12,6 +12,8 @@ v2 of yetCalc comes with the following features:
 - New Abyss mode (AMOLED Dark) for those wanting to preserve battery life.
 - Material You Support or Dynamic Colors, with 4 unique styles to serve your needs.
 
+New in v2.1.0: date & time mode, floating calculator, festive and custom themes, backups, several currencies at once and your own units.
+
 <b>Features:</b>
 
 - Progressive Calculations

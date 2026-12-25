@@ -3,6 +3,9 @@ package yetzio.yetcalc
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import yetzio.yetcalc.component.ColorRole
+import yetzio.yetcalc.component.ColorTheme
+import yetzio.yetcalc.component.writeThemes
 import yetzio.yetcalc.component.Backup
 import yetzio.yetcalc.component.BackupFormat
 import yetzio.yetcalc.component.CustomUnit
@@ -75,5 +78,16 @@ class BackupTest {
             "{\"app\":\"yetCalc\",\"format\":1,\"settings\":{},\"history\":[{\"time\":\"x\"}]}")) {
             assertNull(text, english.read(text))
         }
+    }
+
+    @Test
+    fun keepsImportedThemes() {
+        val themes = writeThemes(listOf(ColorTheme("Sea", ColorRole.entries.associateWith { it.light })))
+        val format = BackupFormat(listOf("USD"), mapOf(SharedPrefs.THEMEKEY to mapOf("dark" to "Tmavy", "custom" to "custom")))
+        val settings = mapOf(SharedPrefs.THEMEKEY to "custom", SharedPrefs.CUSTOM_CHOICE to "Sea", SharedPrefs.CUSTOM_THEMES to themes)
+        assertEquals(settings, format.read(format.write(Backup(settings, emptyMap(), null)))!!.settings)
+
+        val damaged = format.write(Backup(settings + (SharedPrefs.CUSTOM_THEMES to "[{\"text\":\"red\"}]"), emptyMap(), null))
+        assertEquals("[]", format.read(damaged)!!.settings[SharedPrefs.CUSTOM_THEMES])
     }
 }

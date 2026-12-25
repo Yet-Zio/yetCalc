@@ -200,6 +200,86 @@
         <item name="preferenceTheme">@style/PrefTheme</item>
     </style>
 
+    <!-- A theme made of a few colors. The themes below only set those -->
+    <style name="ColorTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="calcBackgroundDefault">?attr/themeBackground</item>
+        <item name="calendarBackgroundColor">?attr/themeBox</item>
+        <item name="altButtonBgColor">?attr/themeBackground</item>
+        <item name="altButtonTextColor">?attr/themeSecondary</item>
+        <item name="altButtonClickedColor">?attr/themePressed</item>
+        <item name="calcTextDefaultColor">?attr/themeAccent</item>
+        <item name="modeBorderColor">?attr/themeBorder</item>
+        <item name="popupBackgroundColor">?attr/themeBox</item>
+        <item name="textResultColor">?attr/themeSecondary</item>
+        <item name="disabledTextColor">?attr/themeDisabled</item>
+        <item name="textExpressionColor">?attr/themeText</item>
+        <item name="altHeaderColor">?attr/themeText</item>
+        <item name="dangerColor">?attr/themeSecondary</item>
+        <item name="altIconColor">?attr/themeSecondary</item>
+        <item name="boxBackgroundColor">?attr/themeBox</item>
+        <item name="calcButtonColor">@android:color/transparent</item>
+        <item name="calcButtonClickedColor">?attr/themePressed</item>
+        <item name="altRippleColor">?attr/themePressed</item>
+        <item name="acButtonColor">?attr/themePressed</item>
+        <item name="acButtonDarkColor">@android:color/transparent</item>
+        <item name="acButtonLightColor">?attr/themeClear</item>
+        <item name="darkViewColor">?attr/themeKeypad</item>
+        <item name="darkCircleViewColor">?attr/themeKeypad</item>
+        <item name="darkViewArrowColor">?attr/themeAccent</item>
+        <item name="numberButtonColor">@android:color/transparent</item>
+        <item name="numberButtonClickedColor">?attr/themePressed</item>
+        <item name="equalsButtonColor">?attr/themeEquals</item>
+        <item name="equalsButtonClickedColor">?attr/themeEqualsPressed</item>
+        <item name="equalsButtonTextColor">?attr/themeEqualsText</item>
+        <item name="tabNotSelectedColor">?attr/themeSecondary</item>
+        <item name="tabSelectedColor">?attr/themeAccent</item>
+
+        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
+        <item name="colorPrimary">?attr/calcBackgroundDefault</item>
+        <item name="colorSurface">?attr/calcBackgroundDefault</item>
+        <item name="android:navigationBarColor">?attr/darkViewColor</item>
+        <item name="android:statusBarColor">?attr/calcBackgroundDefault</item>
+        <item name="android:windowBackground">?attr/calcBackgroundDefault</item>
+        <item name="android:windowLightStatusBar">@bool/light_theme</item>
+        <item name="android:windowLightNavigationBar">@bool/light_theme</item>
+        <item name="android:textColorPrimary">?attr/textExpressionColor</item>
+        <item name="android:textColorSecondary">?attr/textResultColor</item>
+        <item name="preferenceTheme">@style/PrefTheme</item>
+    </style>
+
+    <style name="ChristmasTheme" parent="ColorTheme">
+        <item name="themeBackground">@color/christmas_background</item>
+        <item name="themeKeypad">@color/christmas_keypad</item>
+        <item name="themeBox">@color/christmas_box</item>
+        <item name="themePressed">@color/christmas_pressed</item>
+        <item name="themeText">@color/christmas_text</item>
+        <item name="themeSecondary">@color/christmas_secondary</item>
+        <item name="themeAccent">@color/christmas_accent</item>
+        <item name="themeClear">@color/christmas_clear</item>
+        <item name="themeEquals">@color/christmas_equals</item>
+        <item name="themeEqualsText">@color/christmas_equals_text</item>
+        <item name="themeEqualsPressed">@color/christmas_equals_pressed</item>
+        <item name="themeDisabled">@color/christmas_disabled</item>
+        <item name="themeBorder">@color/christmas_border</item>
+        <item name="android:windowBackground">@drawable/christmas_background</item>
+    </style>
+
+    <style name="CustomTheme" parent="ColorTheme">
+        <item name="themeBackground">@color/custom_background</item>
+        <item name="themeKeypad">@color/custom_keypad</item>
+        <item name="themeBox">@color/custom_box</item>
+        <item name="themePressed">@color/custom_pressed</item>
+        <item name="themeText">@color/custom_text</item>
+        <item name="themeSecondary">@color/custom_secondary</item>
+        <item name="themeAccent">@color/custom_accent</item>
+        <item name="themeClear">@color/custom_clear</item>
+        <item name="themeEquals">@color/custom_equals</item>
+        <item name="themeEqualsText">@color/custom_equals_text</item>
+        <item name="themeEqualsPressed">@color/custom_equals_pressed</item>
+        <item name="themeDisabled">@color/custom_disabled</item>
+        <item name="themeBorder">@color/custom_border</item>
+    </style>
+
     <style name="PrefTheme" parent="PreferenceThemeOverlay">
         <item name="switchPreferenceCompatStyle">@style/PreferenceMaterialSwitch</item>
         <item name="android:fontFamily">@font/nunitosans</item>

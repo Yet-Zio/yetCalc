@@ -94,4 +94,33 @@
     <color name="amoled_tabnotselected">#808080</color>
     <color name="amoled_tabselected">#A0CAAB</color>
 
+    <!-- Festive themes, see FestiveTheme -->
+    <color name="christmas_background">#12261C</color>
+    <color name="christmas_keypad">#0B1A12</color>
+    <color name="christmas_box">#1E3A2C</color>
+    <color name="christmas_pressed">#2B4D3A</color>
+    <color name="christmas_text">#FFF8E7</color>
+    <color name="christmas_secondary">#C5D6CA</color>
+    <color name="christmas_accent">#F2C14E</color>
+    <color name="christmas_clear">#FF9B94</color>
+    <color name="christmas_equals">#B3262E</color>
+    <color name="christmas_equals_text">#FFFFFF</color>
+    <color name="christmas_equals_pressed">#D9626A</color>
+    <color name="christmas_disabled">#85988C</color>
+    <color name="christmas_border">#80F2C14E</color>
+
+    <!-- Replaced with the colors of the imported theme while it is in use -->
+    <color name="custom_background">#808080</color>
+    <color name="custom_keypad">#808080</color>
+    <color name="custom_box">#808080</color>
+    <color name="custom_pressed">#808080</color>
+    <color name="custom_text">#808080</color>
+    <color name="custom_secondary">#808080</color>
+    <color name="custom_accent">#808080</color>
+    <color name="custom_clear">#808080</color>
+    <color name="custom_equals">#808080</color>
+    <color name="custom_equals_text">#808080</color>
+    <color name="custom_equals_pressed">#808080</color>
+    <color name="custom_disabled">#808080</color>
+    <color name="custom_border">#808080</color>
 </resources>

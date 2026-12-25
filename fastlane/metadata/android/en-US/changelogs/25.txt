@@ -1,25 +1,17 @@
+Version 2.1.0 is a big update!
+
 New:
 - Date & time mode
-- Floating calculator
-- Quick tiles
-- 4(5) and 2pi without ×
-- Fractions
-- Delete history entries
-- Several currencies at once
-- Own units, ingredients
+- Floating calculator that stays above other apps
+- Christmas theme, and custom themes you can make yourself
+- Convert to several currencies at once, add your own units
 - Backup and restore
-- More currency sources
 - French and Turkish
 
-Changed:
-- Exact results: 70% is 0.7
-- 200-10% is now 180
-- A number typed after = starts a new calculation
+Better:
+- More accurate calculations and conversions
+- Percentages work as expected: 200-10% = 180
+- Improved layout on all screens
+- Support for Android 17
 
-Fixed:
-- Wrong unit conversions
-- Currency converter crash
-- Lost taps
-- Layout on all screens
-- Keyboard popping up
-- Theme lost on language change
+Many bugs were fixed too. Thanks to everyone who reported them!

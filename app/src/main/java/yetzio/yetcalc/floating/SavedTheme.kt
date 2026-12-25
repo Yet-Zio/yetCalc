@@ -6,12 +6,14 @@ import android.view.ContextThemeWrapper
 import com.google.android.material.color.DynamicColors
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 
 /** A context with the theme chosen in the settings, for windows that do not belong to a CalcBaseActivity. */
 fun Context.withSavedTheme(): Context {
     val preferences = getDefSharedPrefs()
     val systemNight = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+    val extra = extraTheme()
     val yes = Configuration.UI_MODE_NIGHT_YES
 
     val (style, night) = when (preferences.getString(SharedPrefs.THEMEKEY, getString(R.string.system_theme))) {
@@ -27,7 +29,7 @@ fun Context.withSavedTheme(): Context {
                 SharedPrefs.YOUSTYLE4 -> R.style.YouStyle4
                 else -> R.style.MaterialYouTheme
             } to systemNight
-        else -> R.style.Theme_YetCalc_Night to yes
+        else -> (extra?.style ?: R.style.Theme_YetCalc_Night) to (if (extra?.isDark == false) Configuration.UI_MODE_NIGHT_NO else yes)
     }
 
     return ContextThemeWrapper(this, style).apply {
@@ -36,5 +38,6 @@ fun Context.withSavedTheme(): Context {
             fontScale = 0f
             uiMode = night
         })
+        extra?.applyTo(this)
     }
 }

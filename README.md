@@ -27,9 +27,20 @@ We’d love your help translating **yetCalc** into more languages!
 
 [![Translation status](https://toolate.othing.xyz/widget/yetcalc/multi-auto.svg)](https://toolate.othing.xyz/engage/yetcalc/)
 
+## What's new in 2.1.0
+
+- Date & time mode: days between dates, age, adding time and playback length
+- Floating calculator that stays above other apps, and tiles for Quick Settings
+- Festive themes, starting with Christmas, and your own themes from a file
+- Backup and restore for settings, themes and history
+- Converter: several currencies at once, your own units, cooking ingredients and exact unit sizes
+- Calculator: exact results, fractions, relative percentages (200-10% is 180) and input like 2pi or 4(5)
+- French and Turkish translations
+- Support for Android 17
+
 ## Major Version Upgrade
 
-yetCalc v2.0.0 comes with the following features:
+yetCalc v2.0.0 came with the following features:
 
 - Redesigned Calculator with scientific mode in both Portrait and Landscape mode
 - Customizable Unit Converter with selectable unit groups, unit pins, search and much more...
@@ -63,6 +74,8 @@ Theme Changes
     - Light mode🏙️
     - Abyss mode (AMOLED Dark)
     - Material You (Dynamic Colors)
+    - Festive themes 🎄
+    - Your own themes: save a template, change its colors and import it (Android 11 or newer)
 
 
 - Calculator
@@ -79,7 +92,9 @@ Theme Changes
 
     <br>
 
-- Settings, pinned units and optionally the history can be saved to a file and loaded again.
+- Settings, themes, pinned units and optionally the history can be saved to a file and loaded again. No storage permission is needed.
+
+- Floating calculator that stays above other apps, opened from Quick Settings or the settings of the app.
 
 - Unit Converter
     - **Currency**: Conversions are handled through [fawazahmed0/currency-api](https://github.com/fawazahmed0/currency-api) and requires an Internet connection. An amount can be shown in several currencies at once.
@@ -130,7 +145,7 @@ Releases on GitHub and F-Droid are signed with the same key. You can check a dow
 build tools, or with an app like [AppVerifier](https://github.com/soupslurpr/AppVerifier):
 
 ```
-apksigner verify --print-certs yetCalc-v2.0.8.apk
+apksigner verify --print-certs yetCalc-v2.1.0.apk
 ```
 
 - Package name: `yetzio.yetcalc`

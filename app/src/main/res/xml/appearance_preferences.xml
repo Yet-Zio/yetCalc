@@ -8,4 +8,27 @@
         android:defaultValue="@string/system_theme"
         android:layout="@layout/segmented_pref_theme" />
 
+    <PreferenceCategory
+        android:key="festivethemes"
+        android:title="@string/festive_themes" />
+
+    <PreferenceCategory
+        android:key="customthemes"
+        android:title="@string/custom_themes">
+
+        <!-- The imported themes are listed before these -->
+        <Preference
+            android:key="themeimport"
+            android:order="1000"
+            android:icon="@drawable/round_upload_file_24"
+            android:title="@string/theme_import"
+            android:summary="@string/theme_import_summary" />
+
+        <Preference
+            android:key="themeexport"
+            android:order="1001"
+            android:icon="@drawable/round_download_24"
+            android:title="@string/theme_export"
+            android:summary="@string/theme_export_summary" />
+    </PreferenceCategory>
 </androidx.preference.PreferenceScreen>

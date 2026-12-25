@@ -35,7 +35,7 @@
     
 4. Are results exact? What is Canonical Rounding?
 
-    Since 2.0.9, calculations with + - * / % !, brackets and whole powers are exact: 0.1+0.2 is 0.3, 70% is 0.7 and 2^64 is
+    Since 2.1.0, calculations with + - * / % !, brackets and whole powers are exact: 0.1+0.2 is 0.3, 70% is 0.7 and 2^64 is
     18446744073709551616. Results that never end or have more than 25 digits, like 1/3, are shown with 16 digits, but the app keeps
     calculating with the exact value: 1/3 = and then *3 gives 1.
 
@@ -49,7 +49,7 @@
    Like on most calculators, a percentage after + or - is taken of everything before it: 200-10% is 180 and 100+10%+5 is 115.
    In all other cases it is a part of 1: 200*10% is 20 and 150/3% is 5000.
 
-   In versions before 2.0.9 percentages were always a part of 1, so 200-10% was 199.9. If you prefer that, go to
+   In versions before 2.1.0 percentages were always a part of 1, so 200-10% was 199.9. If you prefer that, go to
    Settings > Calculator > turn on Strict Percentages.
 
 6. Can I change the size of the text?
@@ -211,5 +211,17 @@
     Android only allows this with the permission "Display over other apps". yetCalc asks for it when you open the floating calculator for the first time, and uses it for nothing else.
 
     Some apps, like the settings of Android, hide all floating windows. The calculator is back when you leave them.
+
+8. How do I make my own theme?
+
+    1. Go to Settings > Appearance and choose "Save a template". The file has the colors of your current theme, and explains each of them.
+    2. Open the file in a text editor, and change the name and the colors. Colors look like `#FF8800`.
+    3. Choose "Import a theme" and select the file. The theme is saved in the app, and you can switch to it at any time.
+
+    Colors that would be hard to read are made lighter or darker, so everything stays visible. To change a theme, import a file with the same name again. Your themes are part of backups. This needs Android 11 or newer.
+
+9. Does yetCalc need the storage permission for backups and themes?
+
+    No. Android shows its own file picker, and yetCalc can only use the file that you choose there. This works the same on old and new versions of Android.
 
 (you can notify us if an issue is not mentioned here!)

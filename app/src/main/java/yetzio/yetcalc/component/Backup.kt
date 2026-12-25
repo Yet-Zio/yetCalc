@@ -46,7 +46,8 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
     val keys = SWITCHES + CHOICES.keys + UNIT_POSITIONS.keys + names.keys + listOf(
         SharedPrefs.CURRENCY_FIRST, SharedPrefs.CURRENCY_SECOND, SharedPrefs.CURRENCY_LIST,
         SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS, SharedPrefs.CUSTOM_UNITS,
-        SharedPrefs.INGREDIENT, SharedPrefs.INGREDIENT_DENSITIES
+        SharedPrefs.INGREDIENT, SharedPrefs.INGREDIENT_DENSITIES,
+        SharedPrefs.FESTIVE_CHOICE, SharedPrefs.CUSTOM_CHOICE, SharedPrefs.CUSTOM_THEMES
     )
 
     fun write(backup: Backup): String {
@@ -128,6 +129,7 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
             SharedPrefs.CURRENCY_FIRST, SharedPrefs.CURRENCY_SECOND -> value.takeIf { it in currencies }
             SharedPrefs.CURRENCY_LIST -> value.split(",").filter { it in currencies }.distinct().joinToString(",")
             SharedPrefs.INGREDIENT_DENSITIES -> writeDensities(parseDensities(value))
+            SharedPrefs.CUSTOM_THEMES -> writeThemes(parseThemes(value))
             SharedPrefs.CUSTOM_UNITS -> writeCustomUnits(parseCustomUnits(value))
             else -> value
         }

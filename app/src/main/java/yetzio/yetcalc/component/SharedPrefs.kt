@@ -96,6 +96,13 @@ object SharedPrefs {
     const val WEIGHT_FIRST = "weightft"
     const val WEIGHT_SECOND = "weightsd"
 
+    // The theme setting has one of these values for themes that are not one of the original ones
+    const val FESTIVE_THEME = "festive"
+    const val CUSTOM_THEME = "custom"
+    const val FESTIVE_CHOICE = "festiveTheme"
+    const val CUSTOM_CHOICE = "customTheme"
+    const val CUSTOM_THEMES = "customThemes"
+
     // Material You Styles
     const val CURRENTMATSTYLEKEY = "MATSTYLEKEY"
 

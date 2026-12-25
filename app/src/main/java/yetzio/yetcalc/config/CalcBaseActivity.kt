@@ -23,6 +23,7 @@ import yetzio.yetcalc.adapters.ModeSelectAdapter
 import yetzio.yetcalc.component.Calculator
 import yetzio.yetcalc.component.ProgrammerCalculator
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.getThemeColor
@@ -140,6 +141,14 @@ open class CalcBaseActivity : AppCompatActivity() {
                 } else {
                     setTheme(R.style.Theme_YetCalc_Night)
                 }
+            }
+            SharedPrefs.FESTIVE_THEME, SharedPrefs.CUSTOM_THEME -> {
+                // A theme that is missing, for example after loading a backup, falls back to dark
+                val extra = extraTheme()
+                AppCompatDelegate.setDefaultNightMode(extra?.nightMode ?: AppCompatDelegate.MODE_NIGHT_YES)
+                dark = extra?.isDark ?: true
+                light = !dark
+                if (extra != null) extra.applyTo(this) else setTheme(R.style.Theme_YetCalc_Night)
             }
             else -> {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)

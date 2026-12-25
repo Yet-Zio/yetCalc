@@ -25,9 +25,9 @@ android {
     defaultConfig {
         applicationId = "yetzio.yetcalc"
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 25
-        versionName = "2.0.9"
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

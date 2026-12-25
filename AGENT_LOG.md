@@ -2,6 +2,27 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-25: v2.1.0, themes and Android 17
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The version is now 2.1.0 instead of 2.0.9, which was never published. It keeps version code 25.
+- Festive themes, with a Christmas theme, and themes imported from a commented JSON template (`component/ColorThemes.kt`, `component/ExtraTheme.kt`).
+- `targetSdk` is 37 (Android 17).
+- README, HELP, the donation QR code and the changelog were updated.
+
+**Checked**
+
+- Unit tests, including 3000 random themes that all have to be readable, and the release build.
+- All screens, exporting, importing, wrong files, deleting and backups on Android 15 and 17 emulators.
+
+**Good to know**
+
+- Imported themes need Android 11, because replacing colors needs its resource loaders. Festive themes work on every version.
+- Imported colors are saved as they are in the file, and corrected when they are shown.
+
 ## 2026-12-25: Issue #43
 
 **Model:** Claude Opus 5.6

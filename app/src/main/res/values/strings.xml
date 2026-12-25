@@ -1,8 +1,8 @@
 <resources>
     <string name="author_name" translatable="false">Yet Zio</string>
     <string name="app_name" translatable="false">yetCalc</string>
-    <string name="VERSION_NUM" translatable="false">2.0.9</string>
-    <string name="VERSION_NAMEANDNUM">Fine Tuned (2.0.9)</string>
+    <string name="VERSION_NUM" translatable="false">2.1.0</string>
+    <string name="VERSION_NAMEANDNUM">Fine Tuned (2.1.0)</string>
     <string name="eastereggtoast">Congratulations, Now you are a Gigachad!</string>
     <string name="app_descrp">Yet another calculator by Yet Zio</string>
     <string name="ghbtext">View on GitHub</string>
@@ -1276,6 +1276,30 @@
     <string name="programmersubtext">Adjust how the programmer mode works</string>
 
     <string name="appctgtitle">App</string>
+
+    <string name="festive_themes">Festive themes</string>
+    <string name="christmas_theme">Christmas</string>
+    <string name="custom_themes">Your themes</string>
+    <string name="theme_my">My theme</string>
+    <string name="theme_in_use">In use</string>
+    <string name="theme_import">Import a theme</string>
+    <string name="theme_import_summary">Add a theme from a file</string>
+    <string name="theme_export">Save a template</string>
+    <string name="theme_export_summary">A file with the current colors and explanations, to make your own theme</string>
+    <string name="theme_needs_android_11">Your own themes need Android 11 or newer</string>
+    <string name="theme_exported">Template saved. Change its colors with a text editor, then import it.</string>
+    <string name="theme_export_failed">The template could not be saved</string>
+    <string name="theme_imported">%s was added</string>
+    <plurals name="theme_imported_adjusted">
+        <item quantity="one">%1$s was added. %2$d color was changed to keep everything readable.</item>
+        <item quantity="other">%1$s was added. %2$d colors were changed to keep everything readable.</item>
+    </plurals>
+    <string name="theme_import_failed">Theme not added</string>
+    <string name="theme_not_a_theme">This file is not a yetCalc theme. Save a template to see how a theme looks.</string>
+    <string name="theme_broken">The file is damaged. Look for a missing comma or quotation mark near %s.</string>
+    <string name="theme_wrong_color">The color \"%s\" is not valid. Colors look like #FF8800.</string>
+    <string name="theme_delete">Delete</string>
+    <string name="theme_delete_confirm">Delete %s?</string>
 
     <string name="floating_title">Floating calculator</string>
     <string name="floating_summary">Open a small calculator above other apps</string>
