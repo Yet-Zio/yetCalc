@@ -1,7 +1,5 @@
 package yetzio.yetcalc.utils
 
-import java.util.Locale
-import android.content.res.Configuration
 import android.animation.Animator
 import android.animation.ObjectAnimator
 import android.content.ClipData
@@ -9,8 +7,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Context.CLIPBOARD_SERVICE
 import android.content.Intent
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -74,24 +70,6 @@ fun setVibOnClick(ctx: Context){
     }
 }
 
-fun isNetworkAvailable(ctx: Context?): Boolean{
-    val connectivityManager = ctx?.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-
-    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        val networkCapabilities = connectivityManager.activeNetwork
-        val networkTransport = connectivityManager.getNetworkCapabilities(networkCapabilities)
-
-        networkTransport?.run {
-            hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
-                    hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
-                    hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
-        } ?: false
-    } else {
-        val networkInfo = connectivityManager.activeNetworkInfo
-        networkInfo != null && networkInfo.isConnected
-    }
-}
-
 // F indicating FrameLayout
 
 fun showLayoutWithAnimationF(layout: FrameLayout, dropLineContainer: LinearLayout) {
@@ -149,29 +127,16 @@ fun Context.copyToClipboard(str: String){
 }
 
 private val UNIT_NAMES = mapOf(
-    UnitType.CURRENCY to R.array.currencies_one, UnitType.ANGLE to R.array.anglelist, UnitType.AREA to R.array.arealist,
+    UnitType.ANGLE to R.array.anglelist, UnitType.AREA to R.array.arealist,
     UnitType.DATA to R.array.datalist, UnitType.ENERGY to R.array.energylist, UnitType.LENGTH to R.array.lengthlist,
     UnitType.POWER to R.array.powerlist, UnitType.PRESSURE to R.array.pressurelist, UnitType.SPEED to R.array.speedlist,
     UnitType.TEMPERATURE to R.array.temperaturelist, UnitType.TIME to R.array.timelist,
     UnitType.VOLUME to R.array.volumelist, UnitType.WEIGHT to R.array.weightormasslist
 )
 
-/** The names in the language of the app, or in [language]. */
-fun Context.getUnitsList(unitType: UnitType, language: String? = null) : ArrayList<String>{
-    val id = UNIT_NAMES.getValue(unitType)
-    fun namesIn(locale: Locale): Array<String> {
-        val config = Configuration(resources.configuration)
-        config.setLocale(locale)
-        return createConfigurationContext(config).resources.getStringArray(id)
-    }
-
-    val names = (if(language == null) resources.getStringArray(id) else namesIn(Locale.forLanguageTag(language)))
-        .toCollection(ArrayList())
-
-    // A translation can lack the newest units, which are at the end
-    names.addAll(namesIn(Locale.ENGLISH).drop(names.size))
-    return names
-}
+/** The English names used in the converter. */
+fun Context.getUnitsList(unitType: UnitType): ArrayList<String> =
+    resources.getStringArray(UNIT_NAMES.getValue(unitType)).toCollection(ArrayList())
 
 fun doesChipGroupContain(chipGroup: ChipGroup, chipId: Int): Boolean {
     return chipGroup.findViewById<Chip>(chipId) != null

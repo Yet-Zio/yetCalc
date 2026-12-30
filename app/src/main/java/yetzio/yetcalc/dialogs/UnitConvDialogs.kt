@@ -27,9 +27,6 @@ import yetzio.yetcalc.component.INGREDIENTS
 import yetzio.yetcalc.component.LinearUnit
 import yetzio.yetcalc.component.UNITS
 import yetzio.yetcalc.component.convertUnit
-import yetzio.yetcalc.component.countryFlag
-import yetzio.yetcalc.component.currencyFlag
-import yetzio.yetcalc.component.currencyName
 import yetzio.yetcalc.component.deleteCustomUnit
 import yetzio.yetcalc.component.getPins
 import yetzio.yetcalc.component.newCustomUnitId
@@ -46,12 +43,6 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 private fun pickerItems(context: Context, type: UnitType): List<PickerItem> {
-    if (type == UnitType.CURRENCY) {
-        return context.getUnitsList(type).map { code ->
-            PickerItem(code, code, currencyName(code), currencyFlag(code) ?: code.take(1))
-        }
-    }
-
     val units = context.unitsOf(type)
     // The user's own units are first, since they were added to be used
     return units.sortedBy { it.custom == null }.map { unit ->
@@ -61,7 +52,7 @@ private fun pickerItems(context: Context, type: UnitType): List<PickerItem> {
 }
 
 /**
- * Shows the units of [type] to pick one. [onPicked] gets the currency code or the id of the unit, and
+ * Shows the units of [type] to pick one. [onPicked] gets the id of the selected unit, and
  * [onUnitsChanged] is called after a unit was edited or deleted.
  */
 fun showUnitPicker(context: Context, type: UnitType, onUnitsChanged: () -> Unit = {}, onPicked: (String) -> Unit): AlertDialog {
@@ -116,7 +107,6 @@ fun showUnitPicker(context: Context, type: UnitType, onUnitsChanged: () -> Unit 
     }
     setupSearchIcon(searchField, searchContainer)
 
-    addButton.isVisible = type != UnitType.CURRENCY
     addButton.setOnClickListener {
         showCustomUnitDialog(context, type, null) { unit ->
             // It was added to be used in the field the picker was opened for
@@ -305,7 +295,7 @@ private fun showCustomUnitDialog(context: Context, type: UnitType, unit: CustomU
     }
 }
 
-/** The default color can't be read on the background of some themes. */
+/** Apply the accent color to dialog actions. */
 fun AlertDialog.colorButtons() {
     for (button in listOf(DialogInterface.BUTTON_POSITIVE, DialogInterface.BUTTON_NEGATIVE, DialogInterface.BUTTON_NEUTRAL)) {
         getButton(button)?.setTextColor(context.getThemeColor(R.attr.calcTextDefaultColor))

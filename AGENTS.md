@@ -6,7 +6,7 @@ Guide for AI coding agents working on yetCalc. Read this before changing anythin
 ## What this is
 
 yetCalc is a free and open source Android calculator written in Kotlin with XML views (no Compose). It has a
-basic/scientific calculator, a unit and currency converter and a programmer mode. It is published on
+basic/scientific calculator, an offline standard-unit converter, and date/time calculations. This variant is designed to run on Android 9 and later. It is published on
 [F-Droid](https://f-droid.org/packages/yetzio.yetcalc/) and GitHub Releases. F-Droid builds it from source, so every
 change has to keep that build working.
 
@@ -16,9 +16,9 @@ Single module, `:app`, package `yetzio.yetcalc`. Under `app/src/main/java/yetzio
 
 | Path | Contents |
 | --- | --- |
-| `component/` | `Calculator` (mXparser), `ProgrammerCalculator` (EvalEx), `UnitConv`, history, preference keys (`SharedPrefs.kt`) |
+| `component/` | `Calculator` (mXparser), `UnitConv`, history, backup and preference keys (`SharedPrefs.kt`) |
 | `views/` | Activities; `views/fragments/` has one fragment per converter group, `views/preferences/` the settings screens |
-| `config/` | `CalcBaseActivity` (theme setup), shortcuts, activity tracking |
+| `config/` | `CalcBaseActivity` (fixed black/red theme), shortcuts |
 | `widget/` | Custom views and preferences |
 | `models/`, `adapters/`, `dialogs/`, `enums/`, `utils/` | Supporting code |
 
@@ -66,25 +66,16 @@ For everything else:
 - **Settings screens are drawn as cards by `SettingsCards`.** Custom preference layouts need their own padding and no background.
 - **Do not give calculator keys fixed sizes.** `KeypadLayout` sizes them for every screen. Check a small phone, a large system font and
   a tablet after layout changes.
-- **Theme and start mode are saved as translated text.** `chosenTheme` and `prefmodekey` hold the value of a string
-  resource such as `R.string.dark_theme`. `component/LocalizedPrefs.kt` converts values saved in another language at
-  startup. When adding a language, add its tag to the list there.
+- **This build is English-only and has one fixed black/red theme.** The retained start-mode preference stores one of the English labels. `component/LocalizedPrefs.kt` clears obsolete theme, currency, and programmer-mode preferences during upgrade.
 - **Backups only contain known settings.** Add every new preference key to `component/Backup.kt`.
 - **= must finish before the next key is handled.** Fast typing breaks otherwise. Use `ResultLoader` for calculations
   instead of starting coroutines directly.
 - **Some strings are used as keys, not only as labels.** Search for usages before changing or removing a string.
-- **Translations come from [Toolate](https://toolate.othing.xyz/engage/yetcalc/) (Weblate).** Add new strings to
-  `values/strings.xml` only, and do not hand-edit other languages unless a build or a crash requires it.
 - **F-Droid compares its build with the APK on GitHub.** Both must be identical, so text files that go into the APK as they are need fixed line ends in
   `.gitattributes`.
-- **The licence notes and `dependenciesInfo`/`vcsInfo` settings exist for F-Droid.** Leave them in place.
-- **Themes made of a few colors** use the style `ColorTheme`. A new festive theme needs its colors, a style, an icon and an entry in `FestiveTheme`; the unit
-  test checks that it is readable. Do not use fixed colors in layouts, they ignore the theme.
-- **Imported themes replace the `custom_*` colors at runtime** with `ColorResourcesOverride`, a restricted class of the Material library. Check that they
-  still work after every update of that library. The keys in theme files (`ColorRole.key`) must not change.
+- **The licence notes and `dependenciesInfo`/`vcsInfo` settings exist for F-Droid.** Leave them in place. The generated `R.raw.aboutlibraries` must remain available and the mXparser licence correction must keep working. Do not use fixed colors in layouts; they ignore the theme.
 - **The floating calculator is optional.** Only ask for its permission when someone opens it, and do not use that permission elsewhere.
-- **Internet access is for currency rates only.** Do not add other network calls. New rate sources need a mention in
-  `HELP.md`.
+- **This build is intentionally offline.** Do not add network permissions or network calls.
 - `minSdk` is 28. Newer APIs need a version check.
 
 ## Workflow

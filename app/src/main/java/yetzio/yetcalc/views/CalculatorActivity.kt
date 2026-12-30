@@ -1229,7 +1229,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                             result = textres.text.toString()
                         }
                     }catch (e: Exception){
-                        println("LOG: ATBKSPACE ${e.message}")
                     }
                 }
             }

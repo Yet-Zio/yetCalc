@@ -1,0 +1,4 @@
+# These files go into the APK as they are. The same line ends on every system keep the build reproducible for F-Droid.
+app/src/main/res/raw/*.txt text eol=lf
+app/src/main/assets/licenses/*.txt -text
+HELP.md text eol=lf

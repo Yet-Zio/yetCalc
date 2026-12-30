@@ -25,14 +25,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
         preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME
         setPreferencesFromResource(R.xml.root_preferences, rootKey)
 
-        findPreference<Preference>("appearance")?.setOnPreferenceClickListener {
-            parentFragmentManager
-                .beginTransaction()
-                .replace(R.id.settingslyt, AppearanceSettingsFragment())
-                .addToBackStack(AppearanceSettingsFragment::class.java.name)
-                .commit()
-            true
-        }
 
         findPreference<Preference>("general")?.setOnPreferenceClickListener {
             parentFragmentManager
@@ -61,14 +53,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
 
-        findPreference<Preference>("programmer")?.setOnPreferenceClickListener {
-            parentFragmentManager
-                .beginTransaction()
-                .replace(R.id.settingslyt, ProgrammerPreferenceFragment())
-                .addToBackStack(ProgrammerPreferenceFragment::class.java.name)
-                .commit()
-            true
-        }
 
         findPreference<Preference>("backup")?.setOnPreferenceClickListener {
             parentFragmentManager
@@ -318,33 +302,6 @@ class DateHistoryPreferenceFragment : PreferenceFragmentCompat(){
     }
 }
 
-class ProgrammerPreferenceFragment : PreferenceFragmentCompat(){
-    override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-        preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME
-        setPreferencesFromResource(R.xml.pgpref, rootKey)
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        val title = requireContext().getString(R.string.programmertitle)
-        (activity as? SettingsActivity)?.setTitle(title)
-    }
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View {
-        val view = super.onCreateView(inflater, container, savedInstanceState)
-
-        // Apply icon tint for each preference
-        preferenceScreen?.let { screen ->
-            for (i in 0 until screen.preferenceCount) {
-                (activity as? SettingsActivity)?.applyIconTint(screen.getPreference(i), requireContext())
-            }
-        }
-
-        return view
-    }
-}
 
 class AboutPreferenceFragment : PreferenceFragmentCompat() {
     private lateinit var mViewModel: EasterEggViewModel

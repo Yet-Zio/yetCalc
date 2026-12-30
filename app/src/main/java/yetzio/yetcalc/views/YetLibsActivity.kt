@@ -1,118 +1,21 @@
 package yetzio.yetcalc.views
 
-import android.app.Application
 import android.content.Context
-import android.content.SharedPreferences
-import android.content.res.Configuration
 import android.os.Bundle
-import android.widget.Toast
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.content.ContextCompat
-import com.google.android.material.color.DynamicColors
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.ui.LibsActivity
-import com.pranavpandey.android.dynamic.toasts.DynamicToast
 import yetzio.yetcalc.R
-import yetzio.yetcalc.component.SharedPrefs
-import yetzio.yetcalc.component.extraTheme
-import yetzio.yetcalc.component.getDefSharedPrefs
-import yetzio.yetcalc.utils.getThemeColor
 import java.io.InputStreamReader
-import kotlin.properties.Delegates
 
 class YetLibsActivity : LibsActivity() {
-    lateinit var theme: String
-    lateinit var currentMatYouStyle: String
-    var abyssEncounter by Delegates.notNull<Boolean>()
-    lateinit var preferences: SharedPreferences
-    lateinit var editor: SharedPreferences.Editor
-
     override fun onCreate(savedInstanceState: Bundle?) {
-        preferences = getDefSharedPrefs()
-        editor = preferences.edit()
-
-        theme = preferences.getString(SharedPrefs.THEMEKEY, getString(R.string.system_theme)).toString()
-        abyssEncounter = preferences.getBoolean(SharedPrefs.ABYSSENCOUNTEREDKEY, false)
-        currentMatYouStyle = preferences.getString(SharedPrefs.CURRENTMATSTYLEKEY, SharedPrefs.YOUSTYLE1).toString()
-
-        when (theme) {
-            getString(R.string.system_theme) -> {
-                val nightModeFlags: Int = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                when (nightModeFlags) {
-                    Configuration.UI_MODE_NIGHT_YES -> {
-                        setTheme(R.style.Theme_YetCalc_Night)
-                    }
-                    Configuration.UI_MODE_NIGHT_NO -> {
-                        setTheme(R.style.Theme_YetCalc)
-                    }
-                    Configuration.UI_MODE_NIGHT_UNDEFINED -> {
-                        setTheme(R.style.Theme_YetCalc_Night)
-                    }
-                }
-            }
-            getString(R.string.dark_theme) -> {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                setTheme(R.style.Theme_YetCalc_Night)
-            }
-            getString(R.string.abyss_theme) -> {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                setTheme(R.style.AbyssTheme)
-
-                if(!abyssEncounter){
-                    val abyssMessage = getString(R.string.messageFromAbyss)
-                    DynamicToast.make(this, abyssMessage, ContextCompat.getDrawable(this, R.drawable.evil), getThemeColor(R.attr.calcTextDefaultColor), getThemeColor(R.attr.calcBackgroundDefault), Toast.LENGTH_LONG).show()
-                    DynamicToast.make(this, abyssMessage, ContextCompat.getDrawable(this, R.drawable.evil), getThemeColor(R.attr.calcTextDefaultColor), getThemeColor(R.attr.calcBackgroundDefault), Toast.LENGTH_LONG).show()
-
-                    with(editor) {
-                        putBoolean(SharedPrefs.ABYSSENCOUNTEREDKEY, true)
-                        apply()
-                    }
-                }
-            }
-            getString(R.string.light_theme) -> {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-                setTheme(R.style.Theme_YetCalc)
-            }
-            getString(R.string.materialyou_theme) -> {
-                val isDynamicColorEnabled = DynamicColors.isDynamicColorAvailable()
-                if (isDynamicColorEnabled) {
-                    when(currentMatYouStyle){
-                        SharedPrefs.YOUSTYLE1 -> {
-                            setTheme(R.style.MaterialYouTheme)
-                        }
-                        SharedPrefs.YOUSTYLE2 -> {
-                            setTheme(R.style.YouStyle2)
-                        }
-                        SharedPrefs.YOUSTYLE3 -> {
-                            setTheme(R.style.YouStyle3)
-                        }
-                        SharedPrefs.YOUSTYLE4 -> {
-                            setTheme(R.style.YouStyle4)
-                        }
-                    }
-                    DynamicColors.applyToActivitiesIfAvailable(applicationContext as Application)
-                } else {
-                    setTheme(R.style.Theme_YetCalc_Night)
-                }
-            }
-            SharedPrefs.FESTIVE_THEME, SharedPrefs.CUSTOM_THEME -> {
-                // A theme that is missing, for example after loading a backup, falls back to dark
-                val extra = extraTheme()
-                AppCompatDelegate.setDefaultNightMode(extra?.nightMode ?: AppCompatDelegate.MODE_NIGHT_YES)
-                if (extra != null) extra.applyTo(this) else setTheme(R.style.Theme_YetCalc_Night)
-            }
-            else -> {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                setTheme(R.style.Theme_YetCalc_Night)
-            }
-        }
+        setTheme(R.style.Theme_YetCalc)
         super.onCreate(savedInstanceState)
     }
-
 
     companion object{
 

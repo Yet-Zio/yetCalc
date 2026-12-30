@@ -20,12 +20,10 @@ import yetzio.yetcalc.component.Backup
 import yetzio.yetcalc.component.History
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.createBackup
-import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.component.readBackup
 import yetzio.yetcalc.component.restoreBackup
 import yetzio.yetcalc.dialogs.colorButtons
 import yetzio.yetcalc.views.SettingsActivity
-import yetzio.yetcalc.widget.applyTheme
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 import java.time.LocalDate
@@ -112,8 +110,6 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
             withContext(Dispatchers.IO) { activity.applicationContext.restoreBackup(backup, target) }
             Toast.makeText(activity, R.string.backup_restored, Toast.LENGTH_SHORT).show()
 
-            val systemTheme = getString(R.string.system_theme)
-            applyTheme(activity, activity.getDefSharedPrefs().getString(SharedPrefs.THEMEKEY, systemTheme) ?: systemTheme)
         }
     }
 

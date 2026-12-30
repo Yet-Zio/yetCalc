@@ -87,7 +87,6 @@ dependencies {
     implementation(libs.mathParser.org.mXparser)
     implementation(libs.gson)
 
-    implementation(libs.evalex)
     implementation(libs.aboutlibraries.core)
     implementation(libs.aboutlibraries)
 

@@ -1,55 +1,33 @@
 package yetzio.yetcalc.component
 
 import android.content.Context
-import android.content.res.Configuration
 import androidx.core.content.edit
 import yetzio.yetcalc.R
-import java.util.Locale
-
-// Every language the app ships strings for
-internal val APP_LANGUAGES = listOf("en-US", "cs", "fr", "ru", "tr", "zh-CN")
-
-// The fixed names are used in backup files
-private val THEME_NAMES = mapOf(
-    "system" to R.string.system_theme, "light" to R.string.light_theme, "dark" to R.string.dark_theme,
-    "abyss" to R.string.abyss_theme, "materialyou" to R.string.materialyou_theme
-)
-
-private val UNTRANSLATED_THEMES = listOf(SharedPrefs.FESTIVE_THEME, SharedPrefs.CUSTOM_THEME)
 
 private val MODE_NAMES = mapOf(
-    "calculator" to R.string.calculator, "converter" to R.string.converter,
-    "programmer" to R.string.programmer, "date" to R.string.date_mode
+    "calculator" to R.string.calculator,
+    "converter" to R.string.converter,
+    "date" to R.string.date_mode
 )
 
-/** The settings that are saved as translated text: the fixed name and the current text of each value. */
 fun Context.localizedPrefNames(): Map<String, Map<String, String>> = mapOf(
-    SharedPrefs.THEMEKEY to THEME_NAMES.mapValues { getString(it.value) } + UNTRANSLATED_THEMES.associateWith { it },
     SharedPrefs.PREFMODEKEY to MODE_NAMES.mapValues { getString(it.value) }
 )
 
-/**
- * The theme and start mode are saved as translated text, so a saved value stops matching when the
- * app language or a translation changes. Rewrites such values in the current language.
- */
+/** Reset old translated mode values and discard preferences for removed features. */
 fun Context.migrateLocalizedPrefs() {
-    migrateLocalizedPref(SharedPrefs.THEMEKEY, THEME_NAMES.values)
-    migrateLocalizedPref(SharedPrefs.PREFMODEKEY, MODE_NAMES.values)
-}
-
-private fun Context.migrateLocalizedPref(key: String, names: Collection<Int>) {
     val prefs = getDefSharedPrefs()
-    val saved = prefs.getString(key, null) ?: return
-    if (saved in UNTRANSLATED_THEMES) return
-    if (names.any { getString(it) == saved }) return
-
-    for (language in APP_LANGUAGES) {
-        val config = Configuration(resources.configuration)
-        config.setLocale(Locale.forLanguageTag(language))
-        val localized = createConfigurationContext(config)
-
-        val match = names.firstOrNull { localized.getString(it) == saved } ?: continue
-        prefs.edit { putString(key, getString(match)) }
-        return
+    val supportedModes = MODE_NAMES.values.map(::getString)
+    val savedMode = prefs.getString(SharedPrefs.PREFMODEKEY, null)
+    prefs.edit {
+        if (savedMode != null && savedMode !in supportedModes) {
+            putString(SharedPrefs.PREFMODEKEY, getString(R.string.calculator))
+        }
+        listOf(
+            "chosenTheme", "abyssEncounter", "festiveTheme", "customTheme", "customThemes", "MATSTYLEKEY",
+            "currencyft", "currencysd", "currencylist", "leftjustifypgres", "usesystemfontpgcalc",
+            "pgExpression", "pgNumberSystem", "REFRESHSHORTCUTKEY", "SHORTADDKEY"
+        ).forEach { key -> remove(key) }
     }
+    deleteFile("currencyPins.json")
 }

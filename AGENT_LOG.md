@@ -1,3 +1,21 @@
+## 2026-12-30: Offline English black/red build variant
+
+**Model:** GPT-6
+
+**Changes**
+
+- Removed programmer mode, currency conversion, theme selection/variants and non-English resource folders.
+- Fixed the app palette to black surfaces with red accents and English-only locale resources.
+- Removed Internet and network-state permissions, currency/programmer persistence and backup fields, and the EvalEx dependency.
+- Removed debug console output and stale feature resources; updated README, in-app help, and `MODIFICATIONS.md` for the retained offline feature set. Preserved shared unit-row visuals under generic names and kept the scientific calculator mode selector.
+
+**Checks**
+
+- All XML resources parsed successfully; the local resource scan found no missing app-owned resources. Changed Kotlin files had no syntax diagnostics in a parser-only pass.
+- Full Gradle build/tests could not run: Gradle 9.9.4 was not cached, `services.gradle.org` was unreachable, and no Android SDK was configured. No Redmi Note 10 5G runtime verification was available.
+
+---
+
 # Agent log
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.

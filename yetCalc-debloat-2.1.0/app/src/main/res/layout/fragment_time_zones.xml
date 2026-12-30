@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/DateCard"
+        android:layout_marginTop="12dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/homeTime"
+                    style="@style/DateValue"
+                    android:layout_width="wrap_content"
+                    android:background="@drawable/container_round_ripple"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:textSize="40sp"
+                    tools:text="14:35" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/homeDate"
+                    style="@style/DateLabel"
+                    android:layout_width="wrap_content"
+                    android:background="@drawable/container_round_ripple"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:minHeight="40dp"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="8dp"
+                    android:textSize="15sp"
+                    tools:text="Kolkata · Fri, 25 December" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/nowButton"
+                style="@style/DateFilledButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/time_zones_now" />
+        </LinearLayout>
+
+        <yetzio.yetcalc.widget.WorldClockView
+            android:id="@+id/worldClock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/DateCard"
+        android:layout_marginTop="12dp">
+
+        <yetzio.yetcalc.widget.WorldMapView
+            android:id="@+id/worldMap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:focusable="true" />
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/DateLabel"
+            android:gravity="center"
+            android:padding="12dp"
+            android:importantForAccessibility="no"
+            android:text="@string/time_zones_map_hint" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/DateValue"
+            android:layout_width="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/time_zones_places" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/addPlaceButton"
+            style="@style/DateFilledButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/time_zones_add"
+            app:icon="@drawable/round_add_24"
+            app:iconSize="20dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/placeList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+</LinearLayout>

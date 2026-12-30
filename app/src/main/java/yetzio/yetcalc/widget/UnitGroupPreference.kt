@@ -45,7 +45,6 @@ class UnitGroupPreference(context: Context, attrs: AttributeSet) : Preference(co
 
         enabledGroups.forEachIndexed{ index, group ->
             val name = group.name
-            println("saving: ${name}")
             enabledGroupNames += if(index > 0){
                 ",$name"
             } else{
@@ -53,8 +52,6 @@ class UnitGroupPreference(context: Context, attrs: AttributeSet) : Preference(co
             }
 
         }
-        println("enabled groups: ${enabledGroupNames}")
-
         disabledGroups.forEachIndexed{ index, group ->
             val name = group.name
             disabledGroupNames += if(index > 0){

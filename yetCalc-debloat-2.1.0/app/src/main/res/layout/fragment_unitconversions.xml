@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="640dp">
+
+            <LinearLayout
+                style="@style/DateCard"
+                android:layout_marginTop="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="10dp">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/firstConvDropDown"
+                    style="@style/UnitConvSelectorTheme"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="?attr/boxBackgroundColor"
+                    app:boxStrokeWidth="0dp"
+                    app:boxStrokeWidthFocused="0dp"
+                    app:endIconTint="?attr/calcTextDefaultColor">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/firstConvDropDownField"
+                        style="@style/AutoCompleteTVTheme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosans"
+                        android:inputType="none"
+                        android:paddingStart="20dp"
+                        android:textColor="?attr/calcTextDefaultColor"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/firstConvFieldContainer"
+                    style="@style/UnitConvInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cursorColor="?attr/calcTextDefaultColor">
+
+                    <yetzio.yetcalc.widget.CalcText
+                        android:id="@+id/firstConvField"
+                        style="@style/UnitConvTextField"
+                        android:hint="0"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:fontFamily="@font/nunitosans"
+                        android:inputType="numberDecimal|textNoSuggestions"
+                        android:minHeight="64dp" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/switchUnitsButton"
+                style="@style/CircularButton"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="-22dp"
+                android:layout_marginBottom="-22dp"
+                android:backgroundTint="?attr/equalsButtonColor"
+                android:contentDescription="@string/swap_units"
+                android:elevation="2dp"
+                android:stateListAnimator="@null"
+                app:icon="@drawable/round_swap_vert_24"
+                app:iconGravity="textStart"
+                app:iconSize="28dp"
+                app:iconTint="?attr/equalsButtonTextColor"
+                app:rippleColor="?attr/equalsButtonClickedColor"
+                app:strokeColor="?attr/calcBackgroundDefault"
+                app:strokeWidth="4dp" />
+
+            <LinearLayout
+                style="@style/DateCard"
+                android:layout_marginTop="0dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="10dp">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/secondConvDropDown"
+                    style="@style/UnitConvSelectorTheme"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundColor="?attr/boxBackgroundColor"
+                    app:boxStrokeWidth="0dp"
+                    app:boxStrokeWidthFocused="0dp"
+                    app:endIconTint="?attr/calcTextDefaultColor">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/secondConvDropDownField"
+                        style="@style/AutoCompleteTVTheme"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosans"
+                        android:inputType="none"
+                        android:paddingStart="20dp"
+                        android:textColor="?attr/calcTextDefaultColor"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/secondConvFieldContainer"
+                    style="@style/UnitConvInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cursorColor="?attr/calcTextDefaultColor">
+
+                    <yetzio.yetcalc.widget.CalcText
+                        android:id="@+id/secondConvField"
+                        style="@style/UnitConvTextField"
+                        android:hint="0"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:fontFamily="@font/nunitosans"
+                        android:inputType="numberDecimal|textNoSuggestions"
+                        android:minHeight="64dp" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

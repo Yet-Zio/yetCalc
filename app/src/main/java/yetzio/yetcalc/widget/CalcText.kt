@@ -110,7 +110,6 @@ class CalcText : TextInputEditText {
         try {
             listeners.add(listener)
         } catch (e: NullPointerException) {
-            e.printStackTrace()
         }
     }
 

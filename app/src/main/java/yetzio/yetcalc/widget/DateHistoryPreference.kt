@@ -62,7 +62,6 @@ class DateHistoryPreference(context: Context, attrs: AttributeSet) : Preference(
             dateHistExampleView.text = parsedDate.format(formatter)
         } catch (e: Exception) {
             dateHistExampleView.text = "Error formatting date"
-            e.printStackTrace() // Optional: Log the error to understand the issue
         }
     }
 

@@ -9,10 +9,7 @@ import android.provider.Settings
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import yetzio.yetcalc.R
-import yetzio.yetcalc.component.SharedPrefs
-import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.dialogs.colorButtons
-import yetzio.yetcalc.widget.applyTheme
 
 private const val REQUEST_PERMISSION = 1
 
@@ -32,9 +29,6 @@ class FloatingCalcActivity : Activity() {
     }
 
     private fun explain() {
-        // Dialogs follow the night mode of the app, which is not set yet if no other screen was open
-        getDefSharedPrefs().getString(SharedPrefs.THEMEKEY, null)?.let { applyTheme(applicationContext, it) }
-
         MaterialAlertDialogBuilder(withSavedTheme(), R.style.UnitConvDialogTheme)
             .setTitle(R.string.floating_title)
             .setMessage(R.string.floating_permission)

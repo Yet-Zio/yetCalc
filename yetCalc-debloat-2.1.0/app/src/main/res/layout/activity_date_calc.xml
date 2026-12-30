@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".views.DateCalcActivity">
+
+    <include
+        android:id="@+id/app_bar"
+        layout="@layout/app_bar_alt" />
+
+    <HorizontalScrollView
+        android:id="@+id/dateTabsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/dateTabs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/differenceChip"
+                style="@style/UnitConvContainerChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/date_difference"
+                app:chipIconVisible="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/zonesChip"
+                style="@style/UnitConvContainerChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/time_zones"
+                app:chipIconVisible="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/ageChip"
+                style="@style/UnitConvContainerChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/date_age"
+                app:chipIconVisible="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/addChip"
+                style="@style/UnitConvContainerChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/date_add_subtract"
+                app:chipIconVisible="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/playbackChip"
+                style="@style/UnitConvContainerChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/date_playback"
+                app:chipIconVisible="false" />
+
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/dateScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                android:id="@+id/dateContent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="640dp">
+
+                <LinearLayout
+                    android:id="@+id/dateCard"
+                    style="@style/DateCard"
+                    android:layout_marginTop="12dp">
+
+                    <LinearLayout
+                        android:id="@+id/firstDateRow"
+                        style="@style/DateRow">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/firstDateLabel"
+                                style="@style/DateLabel" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/firstDateValue"
+                                style="@style/DateValue" />
+                        </LinearLayout>
+
+                        <ImageView
+                            style="@style/DateRowIcon"
+                            android:src="@drawable/calendar_edit" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/dateRowDivider"
+                        style="@style/DateDivider" />
+
+                    <LinearLayout
+                        android:id="@+id/secondDateRow"
+                        style="@style/DateRow">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/secondDateLabel"
+                                style="@style/DateLabel" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/secondDateValue"
+                                style="@style/DateValue" />
+                        </LinearLayout>
+
+                        <ImageView
+                            style="@style/DateRowIcon"
+                            android:src="@drawable/calendar_edit" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/signChips"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/addTimeChip"
+                        style="@style/UnitConvContainerChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/date_add"
+                        app:chipIconVisible="false" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/subtractTimeChip"
+                        style="@style/UnitConvContainerChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/date_subtract"
+                        app:chipIconVisible="false" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <LinearLayout
+                    android:id="@+id/amountContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-4dp"
+                    android:layout_marginEnd="-4dp"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/NumberBox">
+
+                        <EditText
+                            android:id="@+id/yearsField"
+                            style="@style/NumberBoxField" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/yearsField"
+                            android:text="@string/date_years_hint" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/NumberBox">
+
+                        <EditText
+                            android:id="@+id/monthsField"
+                            style="@style/NumberBoxField" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/monthsField"
+                            android:text="@string/date_months_hint" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/NumberBox">
+
+                        <EditText
+                            android:id="@+id/daysField"
+                            style="@style/NumberBoxField" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/daysField"
+                            android:text="@string/date_days_hint" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/durationContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-4dp"
+                    android:layout_marginEnd="-4dp"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/NumberBox">
+
+                        <EditText
+                            android:id="@+id/hoursField"
+                            style="@style/NumberBoxField" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/hoursField"
+                            android:text="@string/playback_hours_hint" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/NumberBox">
+
+                        <EditText
+                            android:id="@+id/minutesField"
+                            style="@style/NumberBoxField" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/minutesField"
+                            android:text="@string/playback_minutes_hint" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/NumberBox">
+
+                        <EditText
+                            android:id="@+id/secondsField"
+                            style="@style/NumberBoxField" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/secondsField"
+                            android:text="@string/playback_seconds_hint" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/speedContainer"
+                    style="@style/DateCard"
+                    android:layout_marginTop="12dp"
+                    android:addStatesFromChildren="true"
+                    android:background="@drawable/number_box_bg"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:addStatesFromChildren="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/DateLabel"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:labelFor="@id/speedField"
+                            android:text="@string/playback_speed"
+                            android:textSize="16sp" />
+
+                        <EditText
+                            android:id="@+id/speedField"
+                            style="@style/NumberBoxField"
+                            android:layout_width="96dp"
+                            android:gravity="end|center_vertical"
+                            android:inputType="numberDecimal"
+                            android:paddingVertical="10dp"
+                            android:text="1.5" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/DateLabel"
+                            android:layout_width="wrap_content"
+                            android:text="×"
+                            android:textSize="22sp"
+                            tools:ignore="HardcodedText" />
+                    </LinearLayout>
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/speedChips"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/resultCard"
+                    style="@style/DateCard"
+                    android:layout_marginTop="12dp"
+                    android:paddingBottom="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="20dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="8dp">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/resultTitle"
+                            style="@style/DateLabel"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:accessibilityHeading="true"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/shareButton"
+                            style="@style/DateIconButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:contentDescription="@string/date_share"
+                            app:icon="@drawable/round_share_24"
+                            app:iconSize="22dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/resultColumns"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingTop="4dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/number1"
+                                style="@style/ResultNumber" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/unit1"
+                                style="@style/DateLabel"
+                                android:ellipsize="end"
+                                android:gravity="center"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/number2"
+                                style="@style/ResultNumber" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/unit2"
+                                style="@style/DateLabel"
+                                android:ellipsize="end"
+                                android:gravity="center"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/number3"
+                                style="@style/ResultNumber" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/unit3"
+                                style="@style/DateLabel"
+                                android:ellipsize="end"
+                                android:gravity="center"
+                                android:maxLines="1" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/dateResult"
+                        style="@style/DateValue"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="4dp"
+                        android:textColor="?attr/calcTextDefaultColor"
+                        android:textIsSelectable="true"
+                        android:textSize="26sp" />
+
+                    <LinearLayout
+                        android:id="@+id/detailContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <View
+                            style="@style/DateDivider"
+                            android:layout_marginTop="18dp" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/dateDetail"
+                            style="@style/DateLabel"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="16dp"
+                            android:lineSpacingExtra="6dp"
+                            android:textColor="?attr/textExpressionColor"
+                            android:textIsSelectable="true"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/zonesContent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="640dp" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

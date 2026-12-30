@@ -6,13 +6,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import yetzio.yetcalc.component.CalcResult
 import yetzio.yetcalc.component.Calculator
-import yetzio.yetcalc.component.ProgrammerCalculator
 import yetzio.yetcalc.component.startsNewCalculation
-import yetzio.yetcalc.enums.NumberSystem
 
 class CalcResultTest {
     private val calc = Calculator()
-    private val pgCalc = ProgrammerCalculator()
 
     private fun value(text: String) = CalcResult.Value(text)
 
@@ -37,13 +34,6 @@ class CalcResultTest {
         assertEquals(CalcResult.Value("1.5", "3/2"), calc.evaluate("1.5"))
         assertEquals(value("15"), calc.evaluate("7+8"))
         assertEquals(value("2.951266543065275E94"), calc.evaluate("9^99"))
-    }
-
-    @Test
-    fun programmerErrorsAreToldApart() {
-        assertEquals(CalcResult.Error.DIVIDE_BY_ZERO, pgCalc.evaluate("5/0", NumberSystem.DEC))
-        assertEquals(CalcResult.Error.INVALID, pgCalc.evaluate("5+", NumberSystem.DEC))
-        assertEquals(value("1E"), pgCalc.evaluate("F+F", NumberSystem.HEX))
     }
 
     @Test

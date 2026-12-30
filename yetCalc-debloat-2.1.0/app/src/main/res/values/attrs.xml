@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background Colors -->
+    <attr name="calcBackgroundDefault" format="color" />
+    <attr name="calendarBackgroundColor" format="color" />
+
+    <!-- Button Colors -->
+    <attr name="altButtonBgColor" format="color"/>
+    <attr name="altButtonTextColor" format="color" />
+    <attr name="altButtonClickedColor" format="color" />
+    <attr name="calcTextDefaultColor" format="color" />
+
+    <!-- UI Elements -->
+    <attr name="modeBorderColor" format="color" />
+    <attr name="popupBackgroundColor" format="color" />
+
+    <!-- Text Colors -->
+    <attr name="textResultColor" format="color" />
+    <attr name="disabledTextColor" format="color" />
+    <attr name="textExpressionColor" format="color" />
+    <attr name="altHeaderColor" format="color" />
+    <attr name="dangerColor" format="color" />
+    <attr name="altIconColor" format="color" />
+    <attr name="boxBackgroundColor" format="color" />
+
+    <!-- Calculator Buttons -->
+    <attr name="calcButtonColor" format="color" />
+    <attr name="calcButtonClickedColor" format="color" />
+    <attr name="altRippleColor" format="color" />
+
+    <!-- AC Button -->
+    <attr name="acButtonColor" format="color" />
+    <attr name="acButtonDarkColor" format="color" />
+    <attr name="acButtonLightColor" format="color" />
+
+    <!-- Dark Theme Elements -->
+    <attr name="darkViewColor" format="color" />
+    <attr name="darkCircleViewColor" format="color" />
+    <attr name="darkViewArrowColor" format="color" />
+
+    <!-- Number Buttons -->
+    <attr name="numberButtonColor" format="color" />
+    <attr name="numberButtonClickedColor" format="color" />
+
+    <!-- Equals Button -->
+    <attr name="equalsButtonColor" format="color" />
+    <attr name="equalsButtonClickedColor" format="color" />
+    <attr name="equalsButtonTextColor" format="color" />
+
+    <!-- Unit Conversion -->
+    <attr name="tabNotSelectedColor" format="color" />
+    <attr name="tabSelectedColor" format="color" />
+
+    <!-- The colors that ColorTheme uses for all of the above -->
+    <attr name="themeBackground" format="color" />
+    <attr name="themeKeypad" format="color" />
+    <attr name="themeBox" format="color" />
+    <attr name="themePressed" format="color" />
+    <attr name="themeText" format="color" />
+    <attr name="themeSecondary" format="color" />
+    <attr name="themeAccent" format="color" />
+    <attr name="themeClear" format="color" />
+    <attr name="themeEquals" format="color" />
+    <attr name="themeEqualsText" format="color" />
+    <attr name="themeEqualsPressed" format="color" />
+    <attr name="themeDisabled" format="color" />
+    <attr name="themeBorder" format="color" />
+
+    <declare-styleable name="KeypadLayout">
+        <attr name="keypadColumns" format="integer" />
+        <attr name="keypadPill" format="boolean" />
+    </declare-styleable>
+    <declare-styleable name="KeypadLayout_Layout">
+        <attr name="layout_keypadSpan" format="integer" />
+        <!-- Set by the styles of the keys. Decides how the key is filled -->
+        <attr name="layout_keyRole" format="enum">
+            <enum name="plain" value="0" />
+            <enum name="number" value="1" />
+            <enum name="operator" value="2" />
+            <enum name="equals" value="3" />
+        </attr>
+    </declare-styleable>
+</resources>

@@ -1,248 +1,59 @@
 package yetzio.yetcalc.config
 
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ShortcutInfo
-import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
 import yetzio.yetcalc.R
 import yetzio.yetcalc.views.CalculatorActivity
 import yetzio.yetcalc.views.DateCalcActivity
-import yetzio.yetcalc.views.ProgramCalcActivity
 import yetzio.yetcalc.views.UnitConvActivity
-import android.app.PendingIntent
-import android.content.res.Configuration
-import yetzio.yetcalc.component.SharedPrefs
-import yetzio.yetcalc.component.extraTheme
-import yetzio.yetcalc.component.getDefSharedPrefs
 
-class ShortcutManager(private val ctx: Context) {
-    val shortcutManager = ctx.getSystemService(Context.SHORTCUT_SERVICE) as ShortcutManager
-    val sharedPrefs = ctx.getDefSharedPrefs()
+class ShortcutManager(private val context: Context) {
+    private val manager = context.getSystemService(Context.SHORTCUT_SERVICE) as android.content.pm.ShortcutManager
+    private val calculatorId = "calculator_shortcut"
+    private val converterId = "converter_shortcut"
+    private val dateId = "date_shortcut"
 
-    val currentTheme = sharedPrefs.getString(SharedPrefs.THEMEKEY, ctx.getString(R.string.system_theme))
-    val currentThemeConfig = when(currentTheme){
-        ctx.getString(R.string.system_theme) -> {
-            val nightModeFlags: Int = ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-            when (nightModeFlags) {
-                Configuration.UI_MODE_NIGHT_YES -> {
-                    ctx.getString(R.string.dark_theme)
-                }
-                Configuration.UI_MODE_NIGHT_NO -> {
-                    ctx.getString(R.string.light_theme)
-                }
-                else -> {
-                    ctx.getString(R.string.dark_theme)
-                }
-            }
-        }
-        ctx.getString(R.string.dark_theme) -> {
-            ctx.getString(R.string.dark_theme)
-        }
-        ctx.getString(R.string.abyss_theme) -> {
-            ctx.getString(R.string.abyss_theme)
-        }
-        ctx.getString(R.string.light_theme) -> {
-            ctx.getString(R.string.light_theme)
-        }
-        ctx.getString(R.string.materialyou_theme) -> {
-            ctx.getString(R.string.materialyou_theme)
-        }
-        else -> {
-            ctx.getString(if(ctx.extraTheme()?.isDark == false) R.string.light_theme else R.string.dark_theme)
-        }
+    fun createShortcut(view: CalcView) {
+        if (!manager.isRequestPinShortcutSupported) return
+        val info = shortcut(view)
+        val callback = manager.createShortcutResultIntent(info)
+        val pending = PendingIntent.getBroadcast(context, 0, callback, PendingIntent.FLAG_IMMUTABLE)
+        manager.requestPinShortcut(info, pending.intentSender)
     }
 
-    val calculatorIcon = when(currentThemeConfig){
-        ctx.getString(R.string.dark_theme) -> {
-            R.drawable.ic_baseline_calculate_24
+    fun addAllShortcuts() {
+        val oldIds = (manager.dynamicShortcuts + manager.pinnedShortcuts).map { it.id }.toSet()
+        if ("programmer_shortcut" in oldIds) {
+            manager.disableShortcuts(listOf("programmer_shortcut"), "This shortcut is no longer available")
         }
-        ctx.getString(R.string.light_theme) -> {
-            R.drawable.round_calculate_24light
-        }
-        ctx.getString(R.string.abyss_theme) -> {
-            R.drawable.round_calculate_24abyss
-        }
-        ctx.getString(R.string.materialyou_theme) -> {
-            R.mipmap.ic_calcshortcut_round
-        }
-        else -> {
-            R.drawable.ic_baseline_calculate_24
-        }
+        manager.removeAllDynamicShortcuts()
+        manager.addDynamicShortcuts(listOf(
+            shortcut(CalcView.CALCULATOR), shortcut(CalcView.CONVERTER), shortcut(CalcView.DATE)
+        ))
     }
 
-    val unitConvIcon = when(currentThemeConfig){
-        ctx.getString(R.string.dark_theme) -> {
-            R.drawable.ic_baseline_cyclone_24
+    private fun shortcut(view: CalcView): ShortcutInfo {
+        val (id, label, icon, activity) = when (view) {
+            CalcView.CALCULATOR -> Quad(calculatorId, R.string.calculator, R.drawable.ic_baseline_calculate_24, CalculatorActivity::class.java)
+            CalcView.CONVERTER -> Quad(converterId, R.string.converter, R.drawable.ic_baseline_cyclone_24, UnitConvActivity::class.java)
+            CalcView.DATE -> Quad(dateId, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java)
         }
-        ctx.getString(R.string.light_theme) -> {
-            R.drawable.round_cyclone_24light
-        }
-        ctx.getString(R.string.abyss_theme) -> {
-            R.drawable.round_cyclone_24abyss
-        }
-        ctx.getString(R.string.materialyou_theme) -> {
-            R.mipmap.ic_unitshortcut_round
-        }
-        else -> {
-            R.drawable.ic_baseline_cyclone_24
-        }
-    }
-
-    val pgIcon = when(currentThemeConfig){
-        ctx.getString(R.string.dark_theme) -> {
-            R.drawable.ic_baseline_code_24
-        }
-        ctx.getString(R.string.light_theme) -> {
-            R.drawable.round_code_24light
-        }
-        ctx.getString(R.string.abyss_theme) -> {
-            R.drawable.round_code_24abyss
-        }
-        ctx.getString(R.string.materialyou_theme) -> {
-            R.mipmap.ic_pgshortcut_round
-        }
-        else -> {
-            R.drawable.ic_baseline_code_24
-        }
-    }
-
-    val dateIcon = when(currentThemeConfig){
-        ctx.getString(R.string.light_theme) -> R.drawable.round_date_24light
-        ctx.getString(R.string.abyss_theme) -> R.drawable.round_date_24abyss
-        ctx.getString(R.string.materialyou_theme) -> R.mipmap.ic_dateshortcut_round
-        else -> R.drawable.ic_date_24
-    }
-
-    val calcShortId = "calculator_shortcut"
-    val convShortId = "converter_shortcut"
-    val pgShortId = "programmer_shortcut"
-    val dateShortId = "date_shortcut"
-
-    fun removeAllShortcuts(){
-        shortcutManager.removeAllDynamicShortcuts()
-    }
-
-    fun createShortcut(calcView: CalcView) {
-        val shortCutId = when(calcView){
-            CalcView.CALCULATOR -> calcShortId
-            CalcView.CONVERTER -> convShortId
-            CalcView.PROGRAMMER -> pgShortId
-            CalcView.DATE -> dateShortId
-        }
-
-        val imgRes = when(calcView){
-            CalcView.CALCULATOR -> calculatorIcon
-            CalcView.CONVERTER -> unitConvIcon
-            CalcView.PROGRAMMER -> pgIcon
-            CalcView.DATE -> dateIcon
-        }
-
-        val shortText = when(calcView){
-            CalcView.CALCULATOR -> ctx.getString(R.string.calculator)
-            CalcView.CONVERTER -> ctx.getString(R.string.converter)
-            CalcView.PROGRAMMER -> ctx.getString(R.string.programmer)
-            CalcView.DATE -> ctx.getString(R.string.date_mode)
-        }
-
-        if (shortcutManager.isRequestPinShortcutSupported) {
-            val shortcutInfo = ShortcutInfo.Builder(ctx, shortCutId)
-                .setShortLabel(shortText)
-                .setLongLabel(shortText)
-                .setIcon(when(currentThemeConfig){
-                    ctx.getString(R.string.materialyou_theme) -> {
-                        Icon.createWithResource(ctx, imgRes)
-                    }
-                    else -> {
-                        Icon.createWithResource(ctx, imgRes)
-                    }
-                })
-                .setIntent(
-                    when(calcView){
-                        CalcView.CALCULATOR -> {
-                            Intent(ctx, CalculatorActivity::class.java).apply {
-                                action = Intent.ACTION_VIEW
-                            }
-                        }
-                        CalcView.CONVERTER -> {
-                            Intent(ctx, UnitConvActivity::class.java).apply {
-                                action = Intent.ACTION_VIEW
-                            }
-                        }
-                        CalcView.PROGRAMMER -> {
-                            Intent(ctx, ProgramCalcActivity::class.java).apply {
-                                action = Intent.ACTION_VIEW
-                            }
-                        }
-                        CalcView.DATE -> {
-                            Intent(ctx, DateCalcActivity::class.java).apply {
-                                action = Intent.ACTION_VIEW
-                            }
-                        }
-                    }
-
-                )
-                .build()
-
-            val pinnedShortcutCallbackIntent = shortcutManager.createShortcutResultIntent(shortcutInfo)
-            val successCallback = PendingIntent.getBroadcast(ctx, 0,
-                pinnedShortcutCallbackIntent, PendingIntent.FLAG_IMMUTABLE
-            )
-
-            shortcutManager.requestPinShortcut(shortcutInfo, successCallback.intentSender)
-        }
-    }
-
-    fun addAllShortcuts(){
-        val calcShortcut = ShortcutInfo.Builder(ctx, calcShortId)
-            .setShortLabel(ctx.getString(R.string.calculator))
-            .setIcon(when(currentThemeConfig){
-                ctx.getString(R.string.materialyou_theme) -> {
-                    Icon.createWithResource(ctx, calculatorIcon)
-                }
-                else -> {
-                    Icon.createWithResource(ctx, calculatorIcon)
-                }
-            })
-            .setIntent(Intent(ctx, CalculatorActivity::class.java).setAction(Intent.ACTION_VIEW))
+        val text = context.getString(label)
+        return ShortcutInfo.Builder(context, id)
+            .setShortLabel(text)
+            .setLongLabel(text)
+            .setIcon(Icon.createWithResource(context, icon))
+            .setIntent(Intent(context, activity).setAction(Intent.ACTION_VIEW))
             .build()
-
-        val unitShortcut = ShortcutInfo.Builder(ctx, convShortId)
-            .setShortLabel(ctx.getString(R.string.converter))
-            .setIcon(when(currentThemeConfig){
-                ctx.getString(R.string.materialyou_theme) -> {
-                    Icon.createWithResource(ctx, unitConvIcon)
-                }
-                else -> {
-                    Icon.createWithResource(ctx, unitConvIcon)
-                }
-            })
-            .setIntent(Intent(ctx, UnitConvActivity::class.java).setAction(Intent.ACTION_VIEW))
-            .build()
-
-        val pgShortcut = ShortcutInfo.Builder(ctx, pgShortId)
-            .setShortLabel(ctx.getString(R.string.programmer))
-            .setIcon(when(currentThemeConfig){
-                ctx.getString(R.string.materialyou_theme) -> {
-                    Icon.createWithResource(ctx, pgIcon)
-                }
-                else -> {
-                    Icon.createWithResource(ctx, pgIcon)
-                }
-            })
-            .setIntent(Intent(ctx, ProgramCalcActivity::class.java).setAction(Intent.ACTION_VIEW))
-            .build()
-
-        val dateShortcut = ShortcutInfo.Builder(ctx, dateShortId)
-            .setShortLabel(ctx.getString(R.string.date_mode))
-            .setIcon(Icon.createWithResource(ctx, dateIcon))
-            .setIntent(Intent(ctx, DateCalcActivity::class.java).setAction(Intent.ACTION_VIEW))
-            .build()
-
-        val shortcuts = listOf(
-            calcShortcut, unitShortcut, pgShortcut, dateShortcut
-        )
-
-        shortcutManager.addDynamicShortcuts(shortcuts)
     }
+
+    private data class Quad(
+        val first: String,
+        val second: Int,
+        val third: Int,
+        val fourth: Class<*>
+    )
 }

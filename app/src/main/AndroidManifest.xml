@@ -3,8 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- Only for the floating calculator -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
@@ -41,11 +39,6 @@
         <activity
             android:name=".views.HistoryActivity"
             android:exported="false" />
-        <activity
-            android:name=".views.ProgramCalcActivity"
-            android:exported="false"
-            android:label="@string/programmer"
-            android:windowSoftInputMode="stateAlwaysHidden" />
         <activity
             android:name=".views.DateCalcActivity"
             android:exported="false"

@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="author_name" translatable="false">Yet Zio</string>
     <string name="app_name" translatable="false">yetCalc</string>
@@ -12,7 +13,6 @@
     <string name="backspacebt_text" translatable="false">\u232b</string>
     <string name="percent_bttext" translatable="false">%</string>
     <string name="history_name">History</string>
-    <string name="theme_opt">Select theme</string>
     <string name="feedback">Send feedback</string>
     <string name="about">About</string>
     <string name="pi_symbol" translatable="false">𝝿</string>
@@ -158,21 +158,21 @@
     <string name="ncr_func" translatable="false">nCr(n,r)</string>
     <string name="kdelta_func" translatable="false">KDelta(i, j)</string>
     <string name="integralfunc" translatable="false">int(expr, arg, from, to)</string>
-    <string name="backward_difffunc" translatable="false"><![CDATA[difb(expr, arg, <delta>)]]></string>
-    <string name="sigma_func" translatable="false"><![CDATA[sum(i, from, to, expr, <by>)]]></string>
-    <string name="derfunc" translatable="false"><![CDATA[der(expr, arg, <point>)]]></string>
+    <string name="backward_difffunc" translatable="false">difb(expr, arg, &lt;delta&gt;)</string>
+    <string name="sigma_func" translatable="false">sum(i, from, to, expr, &lt;by&gt;)</string>
+    <string name="derfunc" translatable="false">der(expr, arg, &lt;point&gt;)</string>
     <string name="eqsolvefunc" translatable="false">solve(expr, arg, from, to)</string>
-    <string name="prod_func" translatable="false"><![CDATA[prod(i, from, to, expr, <by>)]]></string>
+    <string name="prod_func" translatable="false">prod(i, from, to, expr, &lt;by&gt;)</string>
     <string name="stirlingnumfunc" translatable="false">Stirl1(n, k)</string>
-    <string name="avg_func" translatable="false"><![CDATA[avg(i, from, to, expr, <by>)]]></string>
+    <string name="avg_func" translatable="false">avg(i, from, to, expr, &lt;by&gt;)</string>
     <string name="nderfunc" translatable="false">dern(expr, n, arg)</string>
     <string name="bernfunc" translatable="false">Bern(m,n)</string>
-    <string name="vari_func" translatable="false"><![CDATA[vari(i, from, to, expr, <by>)]]></string>
-    <string name="fwd_func" translatable="false"><![CDATA[diff(expr, arg, <delta>)]]></string>
+    <string name="vari_func" translatable="false">vari(i, from, to, expr, &lt;by&gt;)</string>
+    <string name="fwd_func" translatable="false">diff(expr, arg, &lt;delta&gt;)</string>
     <string name="worpfunc" translatable="false">Worp(n, k)</string>
-    <string name="stdi_func" translatable="false"><![CDATA[stdi(i, from, to, expr, <by>)]]></string>
-    <string name="leftderfunc" translatable="false"><![CDATA[der-(expr, arg, <point>)]]></string>
-    <string name="rightderfunc" translatable="false"><![CDATA[der+(expr, arg, <point>)]]></string>
+    <string name="stdi_func" translatable="false">stdi(i, from, to, expr, &lt;by&gt;)</string>
+    <string name="leftderfunc" translatable="false">der-(expr, arg, &lt;point&gt;)</string>
+    <string name="rightderfunc" translatable="false">der+(expr, arg, &lt;point&gt;)</string>
     <string name="stirlingnum2func" translatable="false">Stirl2(n, k)</string>
     <string name="mean_func" translatable="false">mean(a1, …, an)</string>
     <string name="parabolicconstant" translatable="false">[P2]</string>
@@ -194,69 +194,16 @@
     <string name="fourthrootval" translatable="false">^(1/4)</string>
     <string name="powertower" translatable="false">^^</string>
     <string name="moduloop" translatable="false">#</string>
-
-    <string-array name="calcmode_array">
-        <item>1ST</item>
-        <item>2ND</item>
-        <item>3RD</item>
-        <item>4TH</item>
-        <item>5TH</item>
-        <item>6TH</item>
-        <item>7TH</item>
-        <item>8TH</item>
-        <item>9TH</item>
-    </string-array>
     <string name="action_settings">Settings</string>
     <string name="historybartext">History</string>
     <string name="settingsmenu">Settings</string>
     <string name="helpmenu">Help</string>
-
-    <string name="currency_convertertitle">\nCurrency</string>
     <string name="converter">Converter</string>
-    <string name="from">From</string>
-    <string name="to">To</string>
-    <string name="amount">Amount</string>
-    <string name="update_currency_rates">Update currency rates</string>
-    <string name="result">Result</string>
-    <string name="date">Date:</string>
     <string name="datehint">YYYY-MM-DD</string>
-    <string name="datecurrhint">If you want to convert based on historical exchange rate data, specify a date below.\n<![CDATA[ <a href="https://data.jsdelivr.com/v1/package/npm/@fawazahmed0/currency-api">Possible dates</a> listed in tags.]]></string>
-    <string name="nointInfoText">Currency conversion requires an Internet connection.</string>
-    <string name="nointTitle">No internet connection was found. Check\nyour connection or try again.</string>
     <string name="nohistory">No calculation history found. You haven\'t saved any calculations yet.</string>
     <string name="try_again">Try Again</string>
-    <string name="lshstr" translatable="false"><![CDATA[<<]]></string>
-    <string name="rshstr" translatable="false"><![CDATA[>>]]></string>
-    <string name="ANDstr" translatable="false">AND</string>
-    <string name="ORstr" translatable="false">OR</string>
-    <string name="NOTstr" translatable="false">NOT</string>
-    <string name="NOTsymbol" translatable="false">!</string>
-    <string name="NANDstr" translatable="false">NAND</string>
-    <string name="NORstr" translatable="false">NOR</string>
-    <string name="XORstr" translatable="false">XOR</string>
-    <string name="XNORstr" translatable="false">XNOR</string>
-    <string name="LSHstr" translatable="false">LSH</string>
-    <string name="RSHstr" translatable="false">RSH</string>
-    <string name="URSHstr" translatable="false">URSH</string>
     <string name="RoLstr" translatable="false">RoL</string>
     <string name="RoRstr" translatable="false">RoR</string>
-    <string name="ushrtext" translatable="false">&gt;&gt;&gt;</string>
-    <string name="d" translatable="false">D</string>
-    <string name="e" translatable="false">E</string>
-    <string name="f" translatable="false">F</string>
-    <string name="cl" translatable="false">CL</string>
-    <string name="a" translatable="false">A</string>
-    <string name="b" translatable="false">B</string>
-    <string name="c" translatable="false">C</string>
-    <string name="numberdouble0" translatable="false">00</string>
-    <string name="hexStr" translatable="false">Hex</string>
-    <string name="decstr" translatable="false">Dec</string>
-    <string name="octstr" translatable="false">OCT</string>
-    <string name="binstr" translatable="false">BIN</string>
-    <string name="difference" translatable="false">Difference</string>
-    <string name="add" translatable="false">Add</string>
-    <string name="subtract" translatable="false">Subtract</string>
-    <string name="datetext" translatable="false">Date</string>
     <string name="erf" translatable="false">erf</string>
     <string name="erfc" translatable="false">erfc</string>
     <string name="erfInv" translatable="false">erf⁻¹</string>
@@ -275,555 +222,7 @@
     <string name="sgngamma_func" translatable="false">sgnGamma(</string>
     <string name="lambwzero_func" translatable="false">LambW0(</string>
     <string name="lambwnegone_func" translatable="false">LambW1(</string>
-    <string name="key_theme">chosenTheme</string>
-    <string name="dark_theme">Dark</string>
-    <string name="system_theme">System (Default)</string>
-    <string name="light_theme">Light</string>
-    <string name="abyss_theme">Abyss</string>
-    <string name="materialyou_theme">Material You</string>
     <string name="lambertzerotext" translatable="false">W₀</string>
-    <string name="messageFromAbyss">You\'ve unlocked the secrets of the void. Embrace the shadows—your battery thanks you.</string>
-
-    <string-array name="currencies_one">
-        <item>00</item>
-        <item>1INCH</item>
-        <item>AAVE</item>
-        <item>ABT</item>
-        <item>ACH</item>
-        <item>ACS</item>
-        <item>ADA</item>
-        <item>AED</item>
-        <item>AERGO</item>
-        <item>AFN</item>
-        <item>AGLD</item>
-        <item>AIOZ</item>
-        <item>AKT</item>
-        <item>ALCX</item>
-        <item>ALEPH</item>
-        <item>ALGO</item>
-        <item>ALICE</item>
-        <item>ALL</item>
-        <item>AMD</item>
-        <item>AMP</item>
-        <item>ANG</item>
-        <item>ANKR</item>
-        <item>ANT</item>
-        <item>AOA</item>
-        <item>APE</item>
-        <item>API3</item>
-        <item>APT</item>
-        <item>AR</item>
-        <item>ARB</item>
-        <item>ARPA</item>
-        <item>ARS</item>
-        <item>ASM</item>
-        <item>AST</item>
-        <item>ATA</item>
-        <item>ATOM</item>
-        <item>ATS</item>
-        <item>AUCTION</item>
-        <item>AUD</item>
-        <item>AUDIO</item>
-        <item>AURORA</item>
-        <item>AVAX</item>
-        <item>AVT</item>
-        <item>AWG</item>
-        <item>AXL</item>
-        <item>AXS</item>
-        <item>AZM</item>
-        <item>AZN</item>
-        <item>BADGER</item>
-        <item>BAKE</item>
-        <item>BAL</item>
-        <item>BAM</item>
-        <item>BAND</item>
-        <item>BAT</item>
-        <item>BBD</item>
-        <item>BCH</item>
-        <item>BDT</item>
-        <item>BEF</item>
-        <item>BGN</item>
-        <item>BHD</item>
-        <item>BICO</item>
-        <item>BIF</item>
-        <item>BIT</item>
-        <item>BLUR</item>
-        <item>BLZ</item>
-        <item>BMD</item>
-        <item>BNB</item>
-        <item>BND</item>
-        <item>BNT</item>
-        <item>BOB</item>
-        <item>BOBA</item>
-        <item>BOND</item>
-        <item>BRL</item>
-        <item>BSD</item>
-        <item>BSV</item>
-        <item>BSW</item>
-        <item>BTC</item>
-        <item>BTCB</item>
-        <item>BTG</item>
-        <item>BTN</item>
-        <item>BTRST</item>
-        <item>BTT</item>
-        <item>BUSD</item>
-        <item>BWP</item>
-        <item>BYN</item>
-        <item>BYR</item>
-        <item>BZD</item>
-        <item>C98</item>
-        <item>CAD</item>
-        <item>CAKE</item>
-        <item>CBETH</item>
-        <item>CDF</item>
-        <item>CELO</item>
-        <item>CELR</item>
-        <item>CFX</item>
-        <item>CGLD</item>
-        <item>CHF</item>
-        <item>CHZ</item>
-        <item>CLP</item>
-        <item>CLV</item>
-        <item>CNH</item>
-        <item>CNY</item>
-        <item>COMP</item>
-        <item>COP</item>
-        <item>COTI</item>
-        <item>COVAL</item>
-        <item>CRC</item>
-        <item>CRO</item>
-        <item>CRPT</item>
-        <item>CRV</item>
-        <item>CSPR</item>
-        <item>CTSI</item>
-        <item>CTX</item>
-        <item>CUC</item>
-        <item>CUP</item>
-        <item>CVC</item>
-        <item>CVE</item>
-        <item>CVX</item>
-        <item>CYP</item>
-        <item>CZK</item>
-        <item>DAI</item>
-        <item>DAR</item>
-        <item>DASH</item>
-        <item>DCR</item>
-        <item>DDX</item>
-        <item>DEM</item>
-        <item>DESO</item>
-        <item>DEXT</item>
-        <item>DFI</item>
-        <item>DIA</item>
-        <item>DIMO</item>
-        <item>DJF</item>
-        <item>DKK</item>
-        <item>DNT</item>
-        <item>DOGE</item>
-        <item>DOP</item>
-        <item>DOT</item>
-        <item>DREP</item>
-        <item>DYDX</item>
-        <item>DYP</item>
-        <item>DZD</item>
-        <item>EEK</item>
-        <item>EGLD</item>
-        <item>EGP</item>
-        <item>ELA</item>
-        <item>ENJ</item>
-        <item>ENS</item>
-        <item>EOS</item>
-        <item>ERN</item>
-        <item>ESP</item>
-        <item>ETB</item>
-        <item>ETC</item>
-        <item>ETH</item>
-        <item>ETH2</item>
-        <item>EUR</item>
-        <item>EUROC</item>
-        <item>FARM</item>
-        <item>FEI</item>
-        <item>FET</item>
-        <item>FIDA</item>
-        <item>FIL</item>
-        <item>FIM</item>
-        <item>FIS</item>
-        <item>FJD</item>
-        <item>FKP</item>
-        <item>FLOW</item>
-        <item>FLR</item>
-        <item>FORT</item>
-        <item>FORTH</item>
-        <item>FOX</item>
-        <item>FRAX</item>
-        <item>FRF</item>
-        <item>FTM</item>
-        <item>FTT</item>
-        <item>FX</item>
-        <item>FXS</item>
-        <item>GAL</item>
-        <item>GALA</item>
-        <item>GBP</item>
-        <item>GEL</item>
-        <item>GFI</item>
-        <item>GGP</item>
-        <item>GHC</item>
-        <item>GHS</item>
-        <item>GHST</item>
-        <item>GIP</item>
-        <item>GLM</item>
-        <item>GMD</item>
-        <item>GMT</item>
-        <item>GMX</item>
-        <item>GNF</item>
-        <item>GNO</item>
-        <item>GNT</item>
-        <item>GODS</item>
-        <item>GRD</item>
-        <item>GRT</item>
-        <item>GST</item>
-        <item>GT</item>
-        <item>GTC</item>
-        <item>GTQ</item>
-        <item>GUSD</item>
-        <item>GYD</item>
-        <item>GYEN</item>
-        <item>HBAR</item>
-        <item>HFT</item>
-        <item>HIGH</item>
-        <item>HKD</item>
-        <item>HNL</item>
-        <item>HNT</item>
-        <item>HOPR</item>
-        <item>HOT</item>
-        <item>HRK</item>
-        <item>HT</item>
-        <item>HTG</item>
-        <item>HUF</item>
-        <item>ICP</item>
-        <item>IDEX</item>
-        <item>IDR</item>
-        <item>IEP</item>
-        <item>ILS</item>
-        <item>ILV</item>
-        <item>IMP</item>
-        <item>IMX</item>
-        <item>INDEX</item>
-        <item>INJ</item>
-        <item>INR</item>
-        <item>INV</item>
-        <item>IOTX</item>
-        <item>IQD</item>
-        <item>IRR</item>
-        <item>ISK</item>
-        <item>ITL</item>
-        <item>JASMY</item>
-        <item>JEP</item>
-        <item>JMD</item>
-        <item>JOD</item>
-        <item>JPY</item>
-        <item>JUP</item>
-        <item>KAS</item>
-        <item>KAVA</item>
-        <item>KCS</item>
-        <item>KDA</item>
-        <item>KEEP</item>
-        <item>KES</item>
-        <item>KGS</item>
-        <item>KHR</item>
-        <item>KLAY</item>
-        <item>KMF</item>
-        <item>KNC</item>
-        <item>KPW</item>
-        <item>KRL</item>
-        <item>KRW</item>
-        <item>KSM</item>
-        <item>KWD</item>
-        <item>KYD</item>
-        <item>KZT</item>
-        <item>LAK</item>
-        <item>LBP</item>
-        <item>LCX</item>
-        <item>LDO</item>
-        <item>LEO</item>
-        <item>LINK</item>
-        <item>LIT</item>
-        <item>LKR</item>
-        <item>LOKA</item>
-        <item>LOOM</item>
-        <item>LPT</item>
-        <item>LQTY</item>
-        <item>LRC</item>
-        <item>LRD</item>
-        <item>LSETH</item>
-        <item>LSL</item>
-        <item>LTC</item>
-        <item>LTL</item>
-        <item>LUF</item>
-        <item>LUNA</item>
-        <item>LUNC</item>
-        <item>LVL</item>
-        <item>LYD</item>
-        <item>MAD</item>
-        <item>MAGIC</item>
-        <item>MANA</item>
-        <item>MASK</item>
-        <item>MATH</item>
-        <item>MATIC</item>
-        <item>MCO2</item>
-        <item>MDL</item>
-        <item>MDT</item>
-        <item>MEDIA</item>
-        <item>METIS</item>
-        <item>MGA</item>
-        <item>MGF</item>
-        <item>MINA</item>
-        <item>MIOTA</item>
-        <item>MIR</item>
-        <item>MKD</item>
-        <item>MKR</item>
-        <item>MLN</item>
-        <item>MMK</item>
-        <item>MNDE</item>
-        <item>MNT</item>
-        <item>MONA</item>
-        <item>MOP</item>
-        <item>MPL</item>
-        <item>MRO</item>
-        <item>MRU</item>
-        <item>MSOL</item>
-        <item>MTL</item>
-        <item>MULTI</item>
-        <item>MUR</item>
-        <item>MUSD</item>
-        <item>MUSE</item>
-        <item>MVR</item>
-        <item>MWK</item>
-        <item>MXC</item>
-        <item>MXN</item>
-        <item>MXV</item>
-        <item>MYR</item>
-        <item>MZM</item>
-        <item>MZN</item>
-        <item>NAD</item>
-        <item>NCT</item>
-        <item>NEAR</item>
-        <item>NEO</item>
-        <item>NEST</item>
-        <item>NEXO</item>
-        <item>NFT</item>
-        <item>NGN</item>
-        <item>NIO</item>
-        <item>NKN</item>
-        <item>NLG</item>
-        <item>NMR</item>
-        <item>NOK</item>
-        <item>NPR</item>
-        <item>NU</item>
-        <item>NZD</item>
-        <item>OCEAN</item>
-        <item>OGN</item>
-        <item>OKB</item>
-        <item>OMG</item>
-        <item>OMR</item>
-        <item>ONE</item>
-        <item>OOKI</item>
-        <item>OP</item>
-        <item>ORCA</item>
-        <item>ORN</item>
-        <item>OSMO</item>
-        <item>OXT</item>
-        <item>PAB</item>
-        <item>PAX</item>
-        <item>PAXG</item>
-        <item>PEN</item>
-        <item>PEPE</item>
-        <item>PERP</item>
-        <item>PGK</item>
-        <item>PHP</item>
-        <item>PKR</item>
-        <item>PLA</item>
-        <item>PLN</item>
-        <item>PLU</item>
-        <item>PNG</item>
-        <item>POLS</item>
-        <item>POLY</item>
-        <item>POND</item>
-        <item>POWR</item>
-        <item>PRIME</item>
-        <item>PRO</item>
-        <item>PRQ</item>
-        <item>PTE</item>
-        <item>PUNDIX</item>
-        <item>PYG</item>
-        <item>PYR</item>
-        <item>PYUSD</item>
-        <item>QAR</item>
-        <item>QI</item>
-        <item>QNT</item>
-        <item>QSP</item>
-        <item>QTUM</item>
-        <item>QUICK</item>
-        <item>RAD</item>
-        <item>RAI</item>
-        <item>RARE</item>
-        <item>RARI</item>
-        <item>RBN</item>
-        <item>REN</item>
-        <item>REP</item>
-        <item>REPV2</item>
-        <item>REQ</item>
-        <item>RGT</item>
-        <item>RLC</item>
-        <item>RLY</item>
-        <item>RNDR</item>
-        <item>ROL</item>
-        <item>RON</item>
-        <item>ROSE</item>
-        <item>RPL</item>
-        <item>RSD</item>
-        <item>RUB</item>
-        <item>RUNE</item>
-        <item>RVN</item>
-        <item>RWF</item>
-        <item>SAND</item>
-        <item>SAR</item>
-        <item>SBD</item>
-        <item>SCR</item>
-        <item>SDD</item>
-        <item>SDG</item>
-        <item>SEI</item>
-        <item>SEK</item>
-        <item>SGD</item>
-        <item>SHIB</item>
-        <item>SHP</item>
-        <item>SHPING</item>
-        <item>SIT</item>
-        <item>SKK</item>
-        <item>SKL</item>
-        <item>SLE</item>
-        <item>SLL</item>
-        <item>SNT</item>
-        <item>SNX</item>
-        <item>SOL</item>
-        <item>SOS</item>
-        <item>SPA</item>
-        <item>SPELL</item>
-        <item>SPL</item>
-        <item>SRD</item>
-        <item>SRG</item>
-        <item>SSP</item>
-        <item>STD</item>
-        <item>STG</item>
-        <item>STN</item>
-        <item>STORJ</item>
-        <item>STX</item>
-        <item>SUI</item>
-        <item>SUKU</item>
-        <item>SUPER</item>
-        <item>SUSHI</item>
-        <item>SVC</item>
-        <item>SWFTC</item>
-        <item>SYLO</item>
-        <item>SYN</item>
-        <item>SYP</item>
-        <item>SZL</item>
-        <item>T</item>
-        <item>THB</item>
-        <item>THETA</item>
-        <item>TIME</item>
-        <item>TJS</item>
-        <item>TMM</item>
-        <item>TMT</item>
-        <item>TND</item>
-        <item>TON</item>
-        <item>TONE</item>
-        <item>TOP</item>
-        <item>TRAC</item>
-        <item>TRB</item>
-        <item>TRIBE</item>
-        <item>TRL</item>
-        <item>TRU</item>
-        <item>TRX</item>
-        <item>TRY</item>
-        <item>TTD</item>
-        <item>TTT</item>
-        <item>TUSD</item>
-        <item>TVD</item>
-        <item>TVK</item>
-        <item>TWD</item>
-        <item>TWT</item>
-        <item>TZS</item>
-        <item>UAH</item>
-        <item>UGX</item>
-        <item>UMA</item>
-        <item>UNFI</item>
-        <item>UNI</item>
-        <item>UPI</item>
-        <item>USD</item>
-        <item>USDC</item>
-        <item>USDD</item>
-        <item>USDP</item>
-        <item>USDT</item>
-        <item>UST</item>
-        <item>UYU</item>
-        <item>UZS</item>
-        <item>VAL</item>
-        <item>VARA</item>
-        <item>VEB</item>
-        <item>VED</item>
-        <item>VEF</item>
-        <item>VES</item>
-        <item>VET</item>
-        <item>VGX</item>
-        <item>VND</item>
-        <item>VOXEL</item>
-        <item>VTHO</item>
-        <item>VUV</item>
-        <item>WAMPL</item>
-        <item>WAVES</item>
-        <item>WAXL</item>
-        <item>WBTC</item>
-        <item>WCFG</item>
-        <item>WEMIX</item>
-        <item>WLUNA</item>
-        <item>WOO</item>
-        <item>WST</item>
-        <item>XAF</item>
-        <item>XAG</item>
-        <item>XAU</item>
-        <item>XAUT</item>
-        <item>XBT</item>
-        <item>XCD</item>
-        <item>XCH</item>
-        <item>XCN</item>
-        <item>XDC</item>
-        <item>XDR</item>
-        <item>XEC</item>
-        <item>XEM</item>
-        <item>XLM</item>
-        <item>XMON</item>
-        <item>XMR</item>
-        <item>XOF</item>
-        <item>XPD</item>
-        <item>XPF</item>
-        <item>XPT</item>
-        <item>XRP</item>
-        <item>XTZ</item>
-        <item>XYO</item>
-        <item>YER</item>
-        <item>YFI</item>
-        <item>YFII</item>
-        <item>ZAR</item>
-        <item>ZEC</item>
-        <item>ZEN</item>
-        <item>ZIL</item>
-        <item>ZMK</item>
-        <item>ZMW</item>
-        <item>ZRX</item>
-        <item>ZWD</item>
-        <item>ZWL</item>
-    </string-array>
-
     <string-array name="lengthlist">
         <item>Femtometres(fm)</item>
         <item>Picometres(pm)</item>
@@ -847,7 +246,6 @@
         <item>Petametres(Pm)</item>
         <item>Furlongs(fur)</item>
     </string-array>
-
     <string-array name="volumelist">
         <item>Microlitres(μl)</item>
         <item>Drops(gt)</item>
@@ -879,7 +277,6 @@
         <item>Fluid Ounces(US)</item>
         <item>Fluid Ounces(UK)</item>
     </string-array>
-
     <string-array name="arealist">
         <item>Square millimetres(mm²)</item>
         <item>Square centimetres(cm²)</item>
@@ -904,7 +301,6 @@
         <item>Square terametres(Tm²)</item>
         <item>Square petametres(Pm²)</item>
     </string-array>
-
     <string-array name="weightormasslist">
         <item>Femtograms(fg)</item>
         <item>Picograms(pg)</item>
@@ -933,7 +329,6 @@
         <item>Catties(China 市斤)</item>
         <item>Catties(Hong Kong 司馬斤)</item>
     </string-array>
-
     <string-array name="temperaturelist">
         <item>Celsius(°C)</item>
         <item>Fahrenheit(°F)</item>
@@ -959,7 +354,6 @@
         <item>Zettakelvin(ZK)</item>
         <item>Yottakelvin(YK)</item>
     </string-array>
-
     <string-array name="speedlist">
         <item>Centimetres per second(cm/s)</item>
         <item>Metres per second(m/s)</item>
@@ -974,7 +368,6 @@
         <item>Bubnoff units(B)</item>
         <item>Natural units(speed of light)</item>
     </string-array>
-
     <string-array name="powerlist">
         <item>Watts(W)</item>
         <item>Kilowatts(KW)</item>
@@ -986,7 +379,6 @@
         <item>BTUs per hour(BTU/h)</item>
         <item>Tons of refrigeration(TR)</item>
     </string-array>
-
     <string-array name="energylist">
         <item>Electron volts(eV)</item>
         <item>Joules(J)</item>
@@ -998,7 +390,6 @@
         <item>Kilocalories(kcal)</item>
         <item>Foot-pounds(ft-lb)</item>
     </string-array>
-
     <string-array name="pressurelist">
         <item>Atmospheres(atm)</item>
         <item>Torrs(Torr)</item>
@@ -1016,7 +407,6 @@
         <item>Inches of water(inH₂O)</item>
         <item>Millibars(mbar)</item>
     </string-array>
-
     <string-array name="timelist">
         <item>Nanoseconds(ns)</item>
         <item>Microseconds(μs)</item>
@@ -1035,7 +425,6 @@
         <item>Millenniums</item>
         <item>Galactic years(gal)</item>
     </string-array>
-
     <string-array name="anglelist">
         <item>Degrees(°)</item>
         <item>Radians(rad)</item>
@@ -1045,7 +434,6 @@
         <item>Minutes of arc(′)</item>
         <item>Seconds of arc(″)</item>
     </string-array>
-
     <string-array name="datalist">
         <item>Bits(b)</item>
         <item>Nibbles</item>
@@ -1084,25 +472,7 @@
         <item>Yottabytes(YB)</item>
         <item>Yobibytes(YiB)</item>
     </string-array>
-
-    <string-array name="numeralsystems">
-        <item>Hexadecimal</item>
-        <item>Decimal</item>
-        <item>Octal</item>
-        <item>Binary</item>
-    </string-array>
-
-    <string-array name="calcmodeslist">
-        <item>Calculator</item>
-        <item>Converter</item>
-        <item>Programmer Mode</item>
-    </string-array>
-    <string name="title_activity_settings">SettingsActivity</string>
-    <string name="default_basecurrency" translatable="false">INR</string>
-    <string name="default_convcurrency" translatable="false">USD</string>
     <string name="default_vartext" translatable="false">x</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="currency">Currency</string>
     <string name="length">Length</string>
     <string name="volume">Volume</string>
     <string name="area">Area</string>
@@ -1116,48 +486,29 @@
     <string name="angle">Angle</string>
     <string name="data">Data</string>
     <string name="calculator">Calculator</string>
-    <string name="programmer">Programmer</string>
-
     <string name="defaultprectext" translatable="false">1.00000000000001</string>
     <string name="secondprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000001</string>
     <string name="thirdprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
     <string name="fourthprectext" translatable="false">1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
     <string name="back_nin_naction">Northern\nLights</string>
-
-    <!-- prefs -->
     <string name="viewsourcetitle">View Source Code</string>
     <string name="interestedinsource">Interested in contributing?</string>
     <string name="osslicenses">Open source licenses</string>
     <string name="appversiontitle">App version</string>
-    <string name="selectthemeforcalc">Theme</string>
-    <string name="choose_a_theme_for_the_app">Choose a theme for the app</string>
-    <string name="theme_from_the_abyss">Theme from the Abyss</string>
-    <string name="offers_a_fully_black_background_nhelps_preserve_battery_life_nalso_called_amoled_dark">Offers a fully black background,\nhelps preserve battery life.\nAlso called AMOLED Dark.</string>
-    <string name="material_youthemetitle">Material You</string>
-    <string name="apply_dynamic_colors_to_the_app">Apply dynamic colors to the app.</string>
-    <string name="styles">Styles</string>
-
     <string name="precisiontitle">Precision</string>
     <string name="precisionsubtext">Choose the number of decimal places for calculations</string>
-
     <string name="leftjustifytitle">Left Justify Result</string>
     <string name="leftjustifysubtext">Results are always left justified no matter small or large. Right justifies after pressing a button automatically</string>
-
     <string name="systemfonttitle">Use System Font</string>
     <string name="systemfontsubtext">System font will be used for expressions instead of the default font</string>
-
     <string name="almostintrtitle">Almost Integer Rounding</string>
     <string name="almostintrsubtext">A number is rounded to the nearest integer if it is close enough to an integer</string>
-
     <string name="canonicalrtitle">Canonical Rounding</string>
     <string name="canonicalrsubtext">Solves precision problems like 0.1 + 0.2. Enabling this might cause losing precision in really small numbers</string>
-
     <string name="disablescinotrtitle">Disable Scientific Notation</string>
     <string name="disablescinotrsubtext">If toggled, calculation results are never converted into scientific notation</string>
-
     <string name="appendresulttitle">Continue Typing After Result</string>
     <string name="appendresultsubtext">Numbers typed after = are added to the result instead of starting a new calculation</string>
-
     <string name="textsizetitle">Text Size</string>
     <string-array name="text_sizes">
         <item>Small</item>
@@ -1173,12 +524,10 @@
     <string name="showfractionsubtext">Shows the fraction above a decimal result, like 3/4 for 0.75</string>
     <string name="strictpercenttitle">Strict Percentages</string>
     <string name="strictpercentsubtext">Percentages are always parts of 1, so 200 - 10% gives 199.9 instead of 180</string>
-
     <string name="error_divide_by_zero">Can\'t divide by zero</string>
     <string name="error_too_large">Result is too large</string>
     <string name="error_undefined">Undefined result</string>
     <string name="error_invalid_expression">Invalid expression</string>
-
     <string name="date_mode">Date &amp; time</string>
     <string name="date_difference">Difference</string>
     <string name="date_age">Age</string>
@@ -1254,12 +603,8 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
-
     <string name="more_currencies">More currencies</string>
-    <string name="add_currency">Add</string>
     <string name="more_currencies_hint">Add currencies to see an amount in all of them at once</string>
-    <string name="currency_equals">%1$s %2$s equals</string>
-    <string name="remove_currency">Remove %s</string>
     <string name="undo">Undo</string>
     <plurals name="history_selected">
         <item quantity="one">%d selected</item>
@@ -1269,60 +614,19 @@
         <item quantity="one">%d entry deleted</item>
         <item quantity="other">%d entries deleted</item>
     </plurals>
-
     <string name="datehisttitle">Date History Format</string>
     <string name="datehistrsubtext">Select your desired date format for history</string>
-
     <string name="prefmodetitle">Preferred Mode</string>
     <string name="prefmodesubtext">Choose your default starting screen</string>
-
     <string name="hapticfeedbacktitle">Haptic Feedback</string>
     <string name="hapticfeedbacksubtext">All sorts of forces and vibrations from different interactions in the app</string>
-    <string name="refresh_shortcuts">Refresh Shortcuts</string>
-    <string name="shortcut_icons_are_refreshed_non_theme_change">Shortcut icons are refreshed\non theme change.</string>
-
-
-    <string name="appearancetitle">Appearance</string>
-    <string name="appearancesubtext">Customize how the app looks</string>
-
     <string name="generaltitle">General</string>
     <string name="generalsubtext">Adjust the app according to your needs</string>
-
     <string name="calculatortitle">Calculator</string>
     <string name="calculatorsubtext">Rounding, precision, date format</string>
-
     <string name="unitconvtitle">Unit Converter</string>
     <string name="unitconvsubtext">Recently used group, units and unit groups</string>
-
-    <string name="programmertitle">Programmer</string>
-    <string name="programmersubtext">Adjust how the programmer mode works</string>
-
     <string name="appctgtitle">App</string>
-
-    <string name="festive_themes">Festive themes</string>
-    <string name="christmas_theme">Christmas</string>
-    <string name="custom_themes">Your themes</string>
-    <string name="theme_my">My theme</string>
-    <string name="theme_in_use">In use</string>
-    <string name="theme_import">Import a theme</string>
-    <string name="theme_import_summary">Add a theme from a file</string>
-    <string name="theme_export">Save a template</string>
-    <string name="theme_export_summary">A file with the current colors and explanations, to make your own theme</string>
-    <string name="theme_needs_android_11">Your own themes need Android 11 or newer</string>
-    <string name="theme_exported">Template saved. Change its colors with a text editor, then import it.</string>
-    <string name="theme_export_failed">The template could not be saved</string>
-    <string name="theme_imported">%s was added</string>
-    <plurals name="theme_imported_adjusted">
-        <item quantity="one">%1$s was added. %2$d color was changed to keep everything readable.</item>
-        <item quantity="other">%1$s was added. %2$d colors were changed to keep everything readable.</item>
-    </plurals>
-    <string name="theme_import_failed">Theme not added</string>
-    <string name="theme_not_a_theme">This file is not a yetCalc theme. Save a template to see how a theme looks.</string>
-    <string name="theme_broken">The file is damaged. Look for a missing comma or quotation mark near %s.</string>
-    <string name="theme_wrong_color">The color \"%s\" is not valid. Colors look like #FF8800.</string>
-    <string name="theme_delete">Delete</string>
-    <string name="theme_delete_confirm">Delete %s?</string>
-
     <string name="floating_title">Floating calculator</string>
     <string name="floating_summary">Open a small calculator above other apps</string>
     <string name="floating_permission">To stay above other apps, the floating calculator needs the permission to be displayed over them. Allow it for yetCalc on the next screen, then go back.</string>
@@ -1331,7 +635,6 @@
     <string name="floating_copy">Copy the result</string>
     <string name="floating_close">Close</string>
     <string name="floating_delete">Delete</string>
-
     <string name="ingredient">Ingredient</string>
     <string name="density">Density</string>
     <string name="density_reset">Reset</string>
@@ -1367,7 +670,6 @@
         <item>Grated cheese</item>
         <item>Peanut butter</item>
     </string-array>
-
     <string name="custom_unit_add">Add your own unit</string>
     <string name="custom_unit_edit">Edit unit</string>
     <string name="custom_unit_name">Name</string>
@@ -1381,7 +683,6 @@
     <string name="custom_unit_no_size">Enter a number above 0</string>
     <string name="no_units_found">Nothing found</string>
     <string name="pin_unit">Pin</string>
-
     <string name="backup_title">Backup and restore</string>
     <string name="backup_summary">Save your settings to a file or load them</string>
     <string name="backup_include_history">Include history</string>
@@ -1401,23 +702,17 @@
     </plurals>
     <string name="backup_restore">Restore</string>
     <string name="backup_settings_only">Settings only</string>
-
     <string name="donatetitle">Donate</string>
     <string name="donatesubtext">Make a difference with your contribution.</string>
-
     <string name="abouttitle">About</string>
     <string name="aboutsubtext">Learn more about the app</string>
-
     <string name="unitgroupstitle">Unit Groups</string>
     <string name="unitgroupssubtext">Select the unit groups that you need</string>
-
     <string name="recentlyusedgrptitle">Recently Used Group</string>
     <string name="recentusedgrpsubtext">Load the recently used group at start</string>
-
     <string name="recentlyusedunittitle">Recently Used Unit</string>
     <string name="recentusedunitsubtext">Load the recently used units at start</string>
-
-    <string name="dtmFormattitle">Date Format (Currency)</string>
+    <string name="dtmFormattitle">Date Format</string>
     <string name="dtmFormatsubtext">Select the desired date format that you understand</string>
     <string name="help_summary">Questions and answers about the app</string>
     <string name="help_open">Open</string>

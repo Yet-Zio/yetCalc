@@ -4,7 +4,6 @@ aboutlibrariesCore = "11.3.0-rc02"
 agp = "9.5.3"
 desugar_jdk_libs = "2.1.5"
 dynamicToastsVersion = "4.3.0"
-evalex = "3.8.0"
 gson = "2.15.0"
 kotlin = "2.5.0"
 coreKtx = "1.20.0"
@@ -31,7 +30,6 @@ androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtim
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
 androidx-preference-ktx = { module = "androidx.preference:preference-ktx", version.ref = "preferenceKtx" }
 desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
-evalex = { module = "com.ezylang:EvalEx", version.ref = "evalex" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

@@ -3,7 +3,6 @@ package yetzio.yetcalc.enums
 enum class UnitType {
     ANGLE,
     AREA,
-    CURRENCY,
     DATA,
     ENERGY,
     LENGTH,

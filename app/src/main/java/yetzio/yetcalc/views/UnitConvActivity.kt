@@ -26,7 +26,6 @@ import yetzio.yetcalc.models.UnitGroup
 import yetzio.yetcalc.utils.doesChipGroupContain
 import yetzio.yetcalc.views.fragments.AngleFragment
 import yetzio.yetcalc.views.fragments.AreaFragment
-import yetzio.yetcalc.views.fragments.CurrencyFragment
 import yetzio.yetcalc.views.fragments.DataFragment
 import yetzio.yetcalc.views.fragments.EnergyFragment
 import yetzio.yetcalc.views.fragments.IngredientsFragment
@@ -132,7 +131,6 @@ class UnitConvActivity : CalcBaseActivity() {
 
     private fun loadCheckedChip(checkedId: Int) {
         when (checkedId) {
-            R.id.currencyChip -> loadFragment(CurrencyFragment())
             R.id.lengthChip -> loadFragment(LengthFragment())
             R.id.volChip -> loadFragment(VolumeFragment())
             R.id.areaChip -> loadFragment(AreaFragment())
@@ -146,7 +144,7 @@ class UnitConvActivity : CalcBaseActivity() {
             R.id.timeChip -> loadFragment(TimeFragment())
             R.id.angleChip -> loadFragment(AngleFragment())
             R.id.dataChip -> loadFragment(DataFragment())
-            else -> loadFragment(CurrencyFragment())
+            else -> loadFragment(LengthFragment())
         }
     }
 
@@ -215,7 +213,6 @@ class UnitConvActivity : CalcBaseActivity() {
 
     private fun getChipIdForGroup(groupName: String): Int? {
         return when (groupName) {
-            "Currency" -> R.id.currencyChip
             "Length" -> R.id.lengthChip
             "Volume" -> R.id.volChip
             "Area" -> R.id.areaChip
@@ -235,7 +232,6 @@ class UnitConvActivity : CalcBaseActivity() {
 
     private fun getIconForGroup(groupName: String): Int {
         return when (groupName) {
-            "Currency" -> R.drawable.ic_currency_exchange_24
             "Length" -> R.drawable.ic_straighten_24
             "Volume" -> R.drawable.ic_local_drink_24
             "Area" -> R.drawable.ic_area_chart_24
@@ -249,7 +245,7 @@ class UnitConvActivity : CalcBaseActivity() {
             "Time" -> R.drawable.ic_time_24
             "Angle" -> R.drawable.ic_incomplete_circle_24
             "Data" -> R.drawable.ic_text_snippet_24
-            else -> R.drawable.ic_currency_exchange_24
+            else -> R.drawable.ic_straighten_24
         }
     }
 

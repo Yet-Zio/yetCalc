@@ -11,7 +11,7 @@ import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CustomUnit
 
-/** The [key] is a currency code or the id of a unit. */
+/** The [key] is the ID of a unit. */
 class PickerItem(
     val key: String, val title: String, val subtitle: String? = null, val badge: String? = null, val custom: CustomUnit? = null
 )

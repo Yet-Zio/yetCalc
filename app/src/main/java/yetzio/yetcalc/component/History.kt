@@ -27,7 +27,6 @@ class History {
 
     @Synchronized
     fun addToDb(ex: String, res: String) {
-        println("DEBUG: Starting write operation for $ex = $res")
         try {
             val histOut = HistoryItem(Instant.now().toString(), ex, res)
             val dbFile = File(ctx?.filesDir, mdbName)
@@ -39,11 +38,9 @@ class History {
                 try {
                     gson.fromJson<ArrayList<HistoryItem>>(dbContent, type) ?: arrayListOf()
                 } catch (e: Exception) {
-                    println("DEBUG: Error reading existing items: ${e.message}")
                     arrayListOf()
                 }
             } else {
-                println("DEBUG: Creating new database file")
                 dbFile.createNewFile()
                 arrayListOf()
             }
@@ -56,35 +53,26 @@ class History {
                     val content = gson.toJson(histList)
                     it.write(content.toByteArray())
                     it.flush()
-                    println("DEBUG: Write completed successfully")
                     histViewModel?.listCount?.postValue(histViewModel?.listCount?.value?.plus(1))
-                    println("listcount histlist ${histViewModel?.listCount?.value}")
                 }
             }
         } catch (e: Exception) {
-            println("DEBUG: Error during write: ${e.message}")
             throw e
         } finally {
-            println("DEBUG: Write operation completed")
         }
     }
 
     @Synchronized
     fun getHistoryItems(): ArrayList<HistoryItem> {
-        println("DEBUG: Starting read operation")
         val retList = arrayListOf<HistoryItem>()
         val dbFile = File(ctx?.filesDir, mdbName)
 
         if (dbFile.exists()) {
             val dbContent =
                 ctx?.openFileInput(mdbName)?.bufferedReader().use { it?.readText() ?: "" }
-            println("DEBUG: Read content length: ${dbContent.length}")
-
             if (dbContent.isNotBlank()) {
                 try {
                     val histItems = gson.fromJson<ArrayList<HistoryItem>>(dbContent, type)
-                    println("DEBUG: Parsed ${histItems.size} items")
-
                     val displayFormat = when (ctx?.getDefSharedPrefs()
                         ?.getString(SharedPrefs.DATEHISTKEY, "Default format")) {
                         "dd, MMMM yyyy HH:mm:ss" -> DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss")
@@ -97,17 +85,11 @@ class History {
                     }
                     retList.addAll(histItems.reversed())
                 } catch (e: Exception) {
-                    println("DEBUG: Error parsing history: ${e.message}")
-                    e.printStackTrace()
                 }
             } else {
-                println("DEBUG: Database file is empty")
             }
         } else {
-            println("DEBUG: Database file does not exist")
         }
-
-        println("DEBUG: Returning ${retList.size} items")
         return retList
 
     }
@@ -143,12 +125,10 @@ class History {
 
     @Synchronized
     fun emptyDB() {
-        println("DEBUG: Emptying database")
         val dbfile = File(ctx?.filesDir, mdbName)
         if (dbfile.exists()) {
             dbfile.delete()
             dbfile.createNewFile()
-            println("DEBUG: Database cleared and recreated")
             histViewModel?.listCount?.value = 0
         }
     }

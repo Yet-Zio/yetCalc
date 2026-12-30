@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="4dp">
+
+    <LinearLayout
+        android:id="@+id/histLayout"
+        style="@style/DateCard"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="12dp">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/timestamptext"
+            style="@style/DateLabel"
+            android:paddingHorizontal="8dp"
+            android:textSize="13sp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/histexp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/container_round_ripple"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/nunitosans"
+            android:gravity="end"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:textColor="?attr/textExpressionColor"
+            android:textSize="22sp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/histres"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/container_round_ripple"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/nunitosans"
+            android:gravity="end"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:textColor="?attr/calcTextDefaultColor"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
