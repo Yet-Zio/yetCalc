@@ -19,44 +19,51 @@
 
 1. What can the calculator do?
 
-    It supports basic and scientific calculations, constants, functions, angle modes, variables, live results and calculation history.
+    It supports basic arithmetic, exact fractions where possible, scientific functions, constants, variables, live results and calculation history.
+    The scientific keypad has nine function pages. Use the 1ST–9TH selector to switch pages.
 
-2. Are results exact?
+2. What is on the scientific keypad's different pages?
+
+    The first pages include roots, powers, factorials, trigonometric and inverse trigonometric functions, logarithms, exponentials, absolute value, and hyperbolic and inverse hyperbolic functions.
+    Later pages include permutations and combinations, numerical integration and differentiation, equation solving, sums, products, averages, variance, standard deviation, and special functions such as gamma and error functions.
+    Some operations insert a template with arguments to fill in. For example, integration uses `int(expr, arg, from, to)`, and equation solving uses `solve(expr, arg, from, to)`.
+
+3. Are results exact?
 
     Basic arithmetic and whole powers use exact results where possible. Non-terminating or very long decimals are displayed with a limited number of digits.
     Functions, constants and roots are evaluated by mXparser with about 16 digits.
 
-3. How do percentages work?
+4. How do percentages work?
 
     A percentage after + or - is taken from the value before it: 200-10% is 180. In other expressions it is a part of 1: 200*10% is 20.
     Settings > Calculator > Strict Percentages restores the older behavior.
 
-4. Can I change the size of the text?
+5. Can I change the size of the text?
 
     Yes. Go to Settings > Calculator > Text Size. Long calculations also shrink to fit the display.
 
-5. How do I stop results from using scientific notation?
+6. How do I stop results from using scientific notation?
 
     Go to Settings > Calculator and turn on Disable Scientific Notation.
 
-6. Why does typing a number after = start a new calculation?
+7. Why does typing a number after = start a new calculation?
 
     The equals key finishes the current calculation. Type an operator to continue with the result, or a number to start over.
     Turn on Continue Typing After Result to append numbers to the displayed result instead.
 
-7. Is my calculation lost when I switch screens?
+8. Is my calculation lost when I switch screens?
 
     No. Unfinished calculations are retained when you return to the calculator, including after closing the app.
 
-8. How do I delete entries from history?
+9. How do I delete entries from history?
 
     Swipe an entry, or long press to select entries and tap the delete button. You can undo a deletion for a few seconds.
 
-9. What is the fraction shown above the result?
+10. What is the fraction shown above the result?
 
     After =, an exact decimal result may also be shown as a fraction, such as 3/4 for 0.75. You can turn this off in Settings > Calculator > Show Fractions.
 
-10. Do I have to type × in expressions such as 4(5) or 2pi?
+11. Do I have to type × in expressions such as 4(5) or 2pi?
 
     No. 4(5), (2)(3), 2pi and 2sin(30) use implicit multiplication.
 
@@ -87,7 +94,7 @@
 
 1. What can I do in Date & time mode?
 
-    Calculate the time between two dates, calculate an age and the days until the next birthday, add or subtract time from a date, and compare playback lengths at different speeds.
+    Calculate the time between two dates, add or subtract a duration from a date, and compare times in different time zones.
 
 2. How do I compare times in different time zones?
 
