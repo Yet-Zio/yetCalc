@@ -24,11 +24,13 @@ Based on yetCalc 2.1.0.
 - Shared unit/ingredient row backgrounds were retained and renamed so they no longer carry currency-specific names.
 - Country-flag formatting remains for the offline world-clock city picker; currency-only formatting code was removed.
 - F-Droid-sensitive mXparser and AboutLibraries versions and the mXparser licence correction were retained.
+- The Easter-egg message uses Android's built-in Toast rather than the removed DynamicToast library.
+- Release builds enable R8 code shrinking and Android resource shrinking, and limit packaged resources to English. This keeps the full scientific-calculator feature set while letting the optimizer remove unused implementation and library resources.
 
 ## Verification
 
 - Source references were checked before removing the currency-only helpers and programmer-only artwork/icon. The country flag helper was preserved because the world-clock city picker still uses it.
 - Nunito Sans remains used by calculator and world-clock UI. The Northern Lights image remains used by its Easter-egg view. The area-chart and speed icons remain used by the unit converter.
-- GitHub Actions now runs Android Lint, unit tests and a debug APK build on each push.
-- A previous Actions attempt failed during Android SDK setup, before Gradle tasks started; it did not report a source compilation or test failure. A successful build and device runtime test are still required.
+- GitHub Actions checks Android Lint, JVM unit tests, the debug APK and the optimized release APK on each push.
 - Minimum supported Android version remains Android 9 (API 28).
+- The optimized release artifact produced by CI is debug-key signed for personal sideload testing only; a distributable release must use a private release key.

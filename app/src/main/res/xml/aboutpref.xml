@@ -11,8 +11,7 @@
 
     <Preference
         app:title="@string/viewsourcetitle"
-        app:summary="@string/interestedinsource"
-        app:icon="@drawable/ic_baseline_code_24">
+        app:summary="@string/interestedinsource">
         <intent
             android:action="android.intent.action.VIEW"
             android:data="https://github.com/Yet-Zio/yetCalc/"/>

@@ -17,7 +17,8 @@ private fun shift(color: Int, target: Int, wanted: Double = READABLE, contrast: 
 fun readableOn(color: Int, background: Int) =
     shift(color, if (isDark(background)) WHITE else BLACK) { contrast(it, background) }
 
-private fun isDark(color: Int) = contrast(color, WHITE) >= contrast(color, BLACK)
+/** Returns whether a color is perceptually closer to black than white. */
+internal fun isDark(color: Int) = contrast(color, WHITE) >= contrast(color, BLACK)
 
 fun blend(from: Int, to: Int, amount: Double): Int {
     fun channel(shift: Int): Int {

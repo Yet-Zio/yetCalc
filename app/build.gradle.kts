@@ -43,12 +43,22 @@ android {
         versionCode = 25
         versionName = "2.1.0"
 
+        // The app is intentionally English-only; avoid bundling library translations.
+        resourceConfigurations += listOf("en")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 removes unused bytecode; resource shrinking removes unused packaged resources.
+            isMinifyEnabled = true
+            isShrinkResources = true
+
+            // This optimized APK is for personal sideload testing, not store publication.
+            // Replace this with a private release key before distributing a public release.
+            signingConfig = signingConfigs.getByName("debug")
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
