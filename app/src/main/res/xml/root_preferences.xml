@@ -32,15 +32,6 @@
             app:icon="@drawable/round_settings_backup_restore_24" />
 
         <Preference
-            app:title="@string/donatetitle"
-            app:summary="@string/donatesubtext"
-            app:icon="@drawable/round_volunteer_activism_24">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="https://github.com/Yet-Zio/yetCalc/blob/main/DONATE.md"/>
-        </Preference>
-
-        <Preference
             android:key="aboutkey"
             app:title="@string/abouttitle"
             app:summary="@string/aboutsubtext"
