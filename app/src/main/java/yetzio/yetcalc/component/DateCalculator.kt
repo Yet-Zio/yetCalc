@@ -17,13 +17,6 @@ object DateCalculator {
         return DateDifference(Period.between(from, to), ChronoUnit.DAYS.between(from, to))
     }
 
-    /** The next birthday after [today]. Someone born on 29 February has it on the 28th in common years. */
-    fun nextBirthday(birth: LocalDate, today: LocalDate): LocalDate {
-        var years = ChronoUnit.YEARS.between(birth, today).coerceAtLeast(0)
-        while (!birth.plusYears(years).isAfter(today)) years++
-        return birth.plusYears(years)
-    }
-
     /** Null if the result is outside of the years 1 to 9999. */
     fun add(date: LocalDate, years: Long, months: Long, days: Long, subtract: Boolean): LocalDate? {
         val sign = if (subtract) -1 else 1
