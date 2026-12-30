@@ -23,11 +23,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-37"
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-37"
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
