@@ -15,14 +15,12 @@ import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.datepicker.MaterialDatePicker
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.DateCalculator
 import yetzio.yetcalc.component.DateDifference
-import yetzio.yetcalc.component.playbackDuration
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
 import yetzio.yetcalc.models.DateCalcViewModel
@@ -34,8 +32,6 @@ import java.time.Period
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-
-private val SPEEDS = listOf("0.75", "1.25", "1.5", "1.75", "2")
 
 class DateCalcActivity : CalcBaseActivity() {
     private lateinit var viewModel: DateCalcViewModel
@@ -49,11 +45,6 @@ class DateCalcActivity : CalcBaseActivity() {
     private lateinit var yearsField: EditText
     private lateinit var monthsField: EditText
     private lateinit var daysField: EditText
-    private lateinit var hoursField: EditText
-    private lateinit var minutesField: EditText
-    private lateinit var secondsField: EditText
-    private lateinit var speedField: EditText
-    private lateinit var speedChips: ChipGroup
     private lateinit var resultTitle: MaterialTextView
     private lateinit var resultText: MaterialTextView
     private lateinit var detailText: MaterialTextView
@@ -82,37 +73,18 @@ class DateCalcActivity : CalcBaseActivity() {
         yearsField = findViewById(R.id.yearsField)
         monthsField = findViewById(R.id.monthsField)
         daysField = findViewById(R.id.daysField)
-        hoursField = findViewById(R.id.hoursField)
-        minutesField = findViewById(R.id.minutesField)
-        secondsField = findViewById(R.id.secondsField)
-        speedField = findViewById(R.id.speedField)
-        speedChips = findViewById(R.id.speedChips)
         resultTitle = findViewById(R.id.resultTitle)
         resultText = findViewById(R.id.dateResult)
         detailText = findViewById(R.id.dateDetail)
 
-        for(speed in SPEEDS){
-            val chip = layoutInflater.inflate(R.layout.item_speed_chip, speedChips, false) as Chip
-            chip.text = getString(R.string.playback_speed_times, NumberFormat.getNumberInstance().format(speed.toBigDecimal()))
-            chip.tag = speed
-            chip.setOnClickListener {
-                speedField.setText(speed)
-                update()
-            }
-            speedChips.addView(chip)
-        }
         findViewById<MaterialButton>(R.id.shareButton).setOnClickListener { share() }
 
         findViewById<View>(R.id.firstDateRow).setOnClickListener {
-            when(tabs.checkedChipId){
-                R.id.ageChip -> pickDate(viewModel.birth){ viewModel.birth = it }
-                R.id.addChip -> pickDate(viewModel.start){ viewModel.start = it }
-                else -> pickDate(viewModel.from){ viewModel.from = it }
-            }
+            if(tabs.checkedChipId == R.id.addChip) pickDate(viewModel.start){ viewModel.start = it }
+            else pickDate(viewModel.from){ viewModel.from = it }
         }
         findViewById<View>(R.id.secondDateRow).setOnClickListener {
-            if(tabs.checkedChipId == R.id.ageChip) pickDate(viewModel.ageOn){ viewModel.ageOn = it }
-            else pickDate(viewModel.to){ viewModel.to = it }
+            pickDate(viewModel.to){ viewModel.to = it }
         }
 
         tabs.setOnCheckedStateChangeListener { _, _ ->
@@ -120,7 +92,7 @@ class DateCalcActivity : CalcBaseActivity() {
             findViewById<View>(R.id.dateScroll).scrollTo(0, 0)
         }
         signChips.setOnCheckedStateChangeListener { _, _ -> update() }
-        for(field in listOf(yearsField, monthsField, daysField, hoursField, minutesField, secondsField, speedField)){
+        for(field in listOf(yearsField, monthsField, daysField)){
             field.doAfterTextChanged { update() }
         }
 
@@ -175,21 +147,13 @@ class DateCalcActivity : CalcBaseActivity() {
         }
 
         val isAdd = tabs.checkedChipId == R.id.addChip
-        val isPlayback = tabs.checkedChipId == R.id.playbackChip
-        findViewById<View>(R.id.dateCard).isVisible = !isPlayback
+        findViewById<View>(R.id.dateCard).isVisible = true
         findViewById<View>(R.id.dateRowDivider).isVisible = !isAdd
         findViewById<View>(R.id.secondDateRow).isVisible = !isAdd
         signChips.isVisible = isAdd
         findViewById<View>(R.id.amountContainer).isVisible = isAdd
-        findViewById<View>(R.id.durationContainer).isVisible = isPlayback
-        findViewById<View>(R.id.speedContainer).isVisible = isPlayback
 
-        when(tabs.checkedChipId){
-            R.id.ageChip -> showAge()
-            R.id.addChip -> showAdd()
-            R.id.playbackChip -> showPlayback()
-            else -> showDifference()
-        }
+        if(tabs.checkedChipId == R.id.addChip) showAdd() else showDifference()
     }
 
     /** Shows up to three amounts as large numbers. The names of the units are below them. */
@@ -243,31 +207,6 @@ class DateCalcActivity : CalcBaseActivity() {
         shareText = "${firstDate.text} – ${secondDate.text}\n${format(difference.period)}\n$detail".trim()
     }
 
-    private fun showAge(){
-        val birth = viewModel.birth
-        firstLabel.setText(R.string.date_birth)
-        firstDate.text = birth?.let { format(it) } ?: getString(R.string.date_select)
-        secondLabel.setText(R.string.date_age_on)
-        secondDate.text = format(viewModel.ageOn)
-
-        if(birth == null || birth.isAfter(viewModel.ageOn)){
-            showText(R.string.date_age, getString(if(birth == null) R.string.date_select_birth else R.string.date_not_born))
-            shareText = resultText.text.toString()
-            return
-        }
-
-        val age = DateCalculator.difference(birth, viewModel.ageOn)
-        val birthday = DateCalculator.nextBirthday(birth, viewModel.ageOn)
-        val daysLeft = DateCalculator.difference(viewModel.ageOn, birthday).totalDays
-
-        val detail = listOfNotNull(
-            totalDays(age),
-            getString(R.string.date_next_birthday, format(birthday), amount(R.plurals.date_days, daysLeft))
-        ).joinToString("\n")
-        showPeriod(R.string.date_age, age.period, detail)
-        shareText = "${format(age.period)}\n$detail"
-    }
-
     private fun showAdd(){
         firstLabel.setText(R.string.date_start)
         firstDate.text = format(viewModel.start)
@@ -279,37 +218,6 @@ class DateCalcActivity : CalcBaseActivity() {
         showText(R.string.date_result, result?.let { format(it, FormatStyle.FULL) } ?: getString(R.string.error_too_large))
         shareText = resultText.text.toString()
     }
-
-    private fun showPlayback(){
-        val original = number(hoursField) * 3600 + number(minutesField) * 60 + number(secondsField)
-        val speed = speedField.text.toString().toBigDecimalOrNull()
-        val duration = speed?.let { playbackDuration(original, it) }
-
-        for(chip in speedChips.children) (chip as Chip).isChecked = speed?.compareTo((chip.tag as String).toBigDecimal()) == 0
-
-        if(duration == null){
-            showText(R.string.date_result, getString(R.string.playback_invalid_speed))
-            shareText = resultText.text.toString()
-            return
-        }
-        val detail = when {
-            duration == original -> ""
-            duration < original -> getString(R.string.playback_saved, formatDuration(original - duration))
-            else -> getString(R.string.playback_longer, formatDuration(duration - original))
-        }
-        showColumns(
-            R.string.date_result, detail, R.string.playback_hours_hint to duration / 3600,
-            R.string.playback_minutes_hint to duration / 60 % 60, R.string.playback_seconds_hint to duration % 60
-        )
-        shareText = "${formatDuration(duration)}\n$detail".trim()
-    }
-
-    private fun formatDuration(seconds: Long): String = joinAmounts(
-        R.plurals.time_hours to seconds / 3600,
-        R.plurals.time_minutes to seconds / 60 % 60,
-        R.plurals.time_seconds to seconds % 60,
-        zero = R.plurals.time_seconds
-    )
 
     // Not needed if the result is already in days only
     private fun totalDays(difference: DateDifference): String? {
