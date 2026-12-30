@@ -530,26 +530,14 @@
     <string name="error_invalid_expression">Invalid expression</string>
     <string name="date_mode">Date &amp; time</string>
     <string name="date_difference">Difference</string>
-    <string name="date_age">Age</string>
     <string name="date_add_subtract">Add or subtract</string>
     <string name="date_from">From</string>
     <string name="date_to">To</string>
-    <string name="date_birth">Date of birth</string>
-    <string name="date_age_on">Age on</string>
     <string name="date_start">Start date</string>
     <string name="date_select">Select a date</string>
-    <string name="date_not_born">The date of birth is after the second date</string>
-    <string name="date_next_birthday">Next birthday: %1$s (in %2$s)</string>
     <string name="date_add">Add</string>
     <string name="date_subtract">Subtract</string>
-    <string name="date_playback">Playback</string>
-    <string name="playback_speed">Speed</string>
-    <string name="playback_invalid_speed">The speed has to be above 0</string>
-    <string name="playback_saved">%s shorter</string>
-    <string name="playback_longer">%s longer</string>
     <string name="date_result">Result</string>
-    <string name="date_select_birth">Select your date of birth</string>
-    <string name="playback_speed_times">%s×</string>
     <string name="swap_units">Swap</string>
     <string name="date_share">Share</string>
     <string name="time_zones">Time zones</string>
@@ -569,9 +557,6 @@
     <string name="time_zones_remove">Remove</string>
     <string name="time_zones_options">Options for %s</string>
     <string name="time_zones_search_empty">No places found. Try a larger city nearby</string>
-    <string name="playback_hours_hint">Hours</string>
-    <string name="playback_minutes_hint">Minutes</string>
-    <string name="playback_seconds_hint">Seconds</string>
     <plurals name="time_hours">
         <item quantity="one">%d hour</item>
         <item quantity="other">%d hours</item>
@@ -702,8 +687,6 @@
     </plurals>
     <string name="backup_restore">Restore</string>
     <string name="backup_settings_only">Settings only</string>
-    <string name="donatetitle">Donate</string>
-    <string name="donatesubtext">Make a difference with your contribution.</string>
     <string name="abouttitle">About</string>
     <string name="aboutsubtext">Learn more about the app</string>
     <string name="unitgroupstitle">Unit Groups</string>
