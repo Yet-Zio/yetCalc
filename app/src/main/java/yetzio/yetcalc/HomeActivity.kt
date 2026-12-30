@@ -3,6 +3,9 @@ package yetzio.yetcalc
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.config.ShortcutManager
 import yetzio.yetcalc.views.CalculatorActivity
@@ -13,7 +16,12 @@ class HomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        ShortcutManager(this).addAllShortcuts()
+        // ShortcutManager.addDynamicShortcuts is a worker-thread API.
+        // Keep shortcut maintenance off the launch/UI thread.
+        lifecycleScope.launch(Dispatchers.IO) {
+            ShortcutManager(applicationContext).addAllShortcuts()
+        }
+
         val preferredMode = getSharedPreferences(SharedPrefs.PREF_NAME, MODE_PRIVATE)
             .getString(SharedPrefs.PREFMODEKEY, getString(R.string.calculator))
 
