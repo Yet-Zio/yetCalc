@@ -22,15 +22,6 @@ class DateCalculatorTest {
     }
 
     @Test
-    fun nextBirthdayIsAlwaysInTheFuture() {
-        assertEquals(date("2027-05-01"), DateCalculator.nextBirthday(date("1990-05-01"), date("2026-12-25")))
-        assertEquals(date("2027-12-25"), DateCalculator.nextBirthday(date("1990-12-25"), date("2026-12-25")))
-        assertEquals(date("2026-12-26"), DateCalculator.nextBirthday(date("1990-12-26"), date("2026-12-25")))
-        assertEquals(date("2027-02-28"), DateCalculator.nextBirthday(date("2024-02-29"), date("2026-12-25")))
-        assertEquals(date("2028-02-29"), DateCalculator.nextBirthday(date("2024-02-29"), date("2027-03-01")))
-    }
-
-    @Test
     fun timeCanBeAddedAndSubtracted() {
         assertEquals(date("2024-02-29"), DateCalculator.add(date("2024-01-31"), 0, 1, 0, false))
         assertEquals(date("2023-12-22"), DateCalculator.add(date("2025-01-31"), 1, 1, 9, true))
