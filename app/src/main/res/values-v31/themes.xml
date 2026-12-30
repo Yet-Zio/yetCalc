@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 31-only clipping enhancement; keep the base card compatible with API 28+. -->
+    <style name="DateCard" parent="@style/DateCardBase">
+        <item name="android:clipToOutline">true</item>
+    </style>
+</resources>
