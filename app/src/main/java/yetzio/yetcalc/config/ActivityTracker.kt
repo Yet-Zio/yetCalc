@@ -4,8 +4,6 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
-import yetzio.yetcalc.component.SharedPrefs
-import yetzio.yetcalc.component.getDefSharedPrefs
 
 class ActivityTracker(private val appContext: Context) : Application.ActivityLifecycleCallbacks {
     private val activeActivities = mutableListOf<Activity>()
@@ -13,16 +11,6 @@ class ActivityTracker(private val appContext: Context) : Application.ActivityLif
     fun recreateAllActivities() {
         activeActivities.forEach { activity ->
             activity.recreate()
-        }
-
-        val sharedPrefs = appContext.getDefSharedPrefs()
-        val refreshShorts = sharedPrefs.getBoolean(SharedPrefs.REFRESH_SHORTCUT, true)
-
-        if(refreshShorts){
-            val shortcuts = ShortcutManager(appContext)
-            shortcuts.removeAllShortcuts()
-
-            shortcuts.addAllShortcuts()
         }
     }
 
@@ -33,7 +21,7 @@ class ActivityTracker(private val appContext: Context) : Application.ActivityLif
     override fun onActivityDestroyed(activity: Activity) {
         activeActivities.remove(activity)
     }
-    
+
     override fun onActivityStarted(activity: Activity) {}
     override fun onActivityResumed(activity: Activity) {}
     override fun onActivityPaused(activity: Activity) {}
