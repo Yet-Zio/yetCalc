@@ -557,19 +557,7 @@
     <string name="time_zones_remove">Remove</string>
     <string name="time_zones_options">Options for %s</string>
     <string name="time_zones_search_empty">No places found. Try a larger city nearby</string>
-    <plurals name="time_hours">
-        <item quantity="one">%d hour</item>
-        <item quantity="other">%d hours</item>
-    </plurals>
-    <plurals name="time_minutes">
-        <item quantity="one">%d minute</item>
-        <item quantity="other">%d minutes</item>
-    </plurals>
-    <plurals name="time_seconds">
-        <item quantity="one">%d second</item>
-        <item quantity="other">%d seconds</item>
-    </plurals>
-    <string name="date_years_hint">Years</string>
+<string name="date_years_hint">Years</string>
     <string name="date_months_hint">Months</string>
     <string name="date_days_hint">Days</string>
     <plurals name="date_years">
