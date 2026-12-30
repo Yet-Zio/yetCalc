@@ -1,6 +1,7 @@
 package yetzio.yetcalc.config
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.TypedValue
 import android.widget.AutoCompleteTextView
@@ -16,6 +17,7 @@ import com.google.android.material.textfield.TextInputLayout
 import yetzio.yetcalc.R
 import yetzio.yetcalc.adapters.ModeSelectAdapter
 import yetzio.yetcalc.component.Calculator
+import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.views.CalculatorActivity
 import yetzio.yetcalc.views.DateCalcActivity
@@ -28,6 +30,8 @@ private const val LINE_HEIGHT = 1.4f
 
 open class CalcBaseActivity : AppCompatActivity() {
     val Calc = Calculator()
+    val preferences: SharedPreferences by lazy { getDefSharedPrefs() }
+    val editor: SharedPreferences.Editor get() = preferences.edit()
     lateinit var historyViewModel: HistoryViewModel
     lateinit var modeSelector: TextInputLayout
     var currentView: CalcView = CalcView.CALCULATOR
