@@ -31,7 +31,7 @@ private const val LINE_HEIGHT = 1.4f
 open class CalcBaseActivity : AppCompatActivity() {
     val Calc = Calculator()
     val preferences: SharedPreferences by lazy { getDefSharedPrefs() }
-    val editor: SharedPreferences.Editor get() = preferences.edit()
+    val editor: SharedPreferences.Editor by lazy { preferences.edit() }
     lateinit var historyViewModel: HistoryViewModel
     lateinit var modeSelector: TextInputLayout
     var currentView: CalcView = CalcView.CALCULATOR
