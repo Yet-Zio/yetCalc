@@ -1,3 +1,17 @@
+## 2026-12-31: Fix literal percentage string lint error
+
+**Model:** GPT-6
+
+**Changes**
+
+- Marked the strict-percentage description as non-formatted so its literal percent sign is not treated as a formatting directive.
+
+**Checks**
+
+- Confirmed the preceding Actions failure was Android Lint's `StringFormatInvalid` error on this resource. A fresh CI run is needed to verify the correction.
+
+---
+
 ## 2026-12-30: Offline English black/red build variant
 
 **Model:** GPT-6

@@ -523,7 +523,7 @@
     <string name="showfractiontitle">Show Fractions</string>
     <string name="showfractionsubtext">Shows the fraction above a decimal result, like 3/4 for 0.75</string>
     <string name="strictpercenttitle">Strict Percentages</string>
-    <string name="strictpercentsubtext">Percentages are always parts of 1, so 200 - 10% gives 199.9 instead of 180</string>
+    <string name="strictpercentsubtext" formatted="false">Percentages are always parts of 1, so 200 - 10% gives 199.9 instead of 180</string>
     <string name="error_divide_by_zero">Can\'t divide by zero</string>
     <string name="error_too_large">Result is too large</string>
     <string name="error_undefined">Undefined result</string>
