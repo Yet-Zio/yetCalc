@@ -44,13 +44,7 @@
                 android:text="@string/time_zones"
                 app:chipIconVisible="false" />
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/ageChip"
-                style="@style/UnitConvContainerChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/date_age"
-                app:chipIconVisible="false" />
+            
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/addChip"
@@ -60,13 +54,7 @@
                 android:text="@string/date_add_subtract"
                 app:chipIconVisible="false" />
 
-            <com.google.android.material.chip.Chip
-                android:id="@+id/playbackChip"
-                style="@style/UnitConvContainerChip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/date_playback"
-                app:chipIconVisible="false" />
+            
 
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
@@ -225,99 +213,9 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/durationContainer"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="-4dp"
-                    android:layout_marginEnd="-4dp"
-                    android:layout_marginTop="12dp"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
+                
 
-                    <LinearLayout style="@style/NumberBox">
-
-                        <EditText
-                            android:id="@+id/hoursField"
-                            style="@style/NumberBoxField" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            style="@style/NumberBoxLabel"
-                            android:labelFor="@id/hoursField"
-                            android:text="@string/playback_hours_hint" />
-                    </LinearLayout>
-
-                    <LinearLayout style="@style/NumberBox">
-
-                        <EditText
-                            android:id="@+id/minutesField"
-                            style="@style/NumberBoxField" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            style="@style/NumberBoxLabel"
-                            android:labelFor="@id/minutesField"
-                            android:text="@string/playback_minutes_hint" />
-                    </LinearLayout>
-
-                    <LinearLayout style="@style/NumberBox">
-
-                        <EditText
-                            android:id="@+id/secondsField"
-                            style="@style/NumberBoxField" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            style="@style/NumberBoxLabel"
-                            android:labelFor="@id/secondsField"
-                            android:text="@string/playback_seconds_hint" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/speedContainer"
-                    style="@style/DateCard"
-                    android:layout_marginTop="12dp"
-                    android:addStatesFromChildren="true"
-                    android:background="@drawable/number_box_bg"
-                    android:paddingHorizontal="16dp"
-                    android:paddingBottom="8dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:addStatesFromChildren="true"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <com.google.android.material.textview.MaterialTextView
-                            style="@style/DateLabel"
-                            android:layout_width="0dp"
-                            android:layout_weight="1"
-                            android:labelFor="@id/speedField"
-                            android:text="@string/playback_speed"
-                            android:textSize="16sp" />
-
-                        <EditText
-                            android:id="@+id/speedField"
-                            style="@style/NumberBoxField"
-                            android:layout_width="96dp"
-                            android:gravity="end|center_vertical"
-                            android:inputType="numberDecimal"
-                            android:paddingVertical="10dp"
-                            android:text="1.5" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            style="@style/DateLabel"
-                            android:layout_width="wrap_content"
-                            android:text="×"
-                            android:textSize="22sp"
-                            tools:ignore="HardcodedText" />
-                    </LinearLayout>
-
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/speedChips"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
+                
 
                 <LinearLayout
                     android:id="@+id/resultCard"
