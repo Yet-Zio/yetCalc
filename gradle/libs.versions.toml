@@ -3,7 +3,6 @@
 aboutlibrariesCore = "11.3.0-rc02"
 agp = "9.5.3"
 desugar_jdk_libs = "2.1.5"
-dynamicToastsVersion = "4.3.0"
 gson = "2.15.0"
 kotlin = "2.5.0"
 coreKtx = "1.20.0"
@@ -19,12 +18,10 @@ constraintlayout = "2.2.2"
 # Pinned, see AGENTS.md: newer versions are not FOSS
 mathparserOrgMxparser = "4.4.3"
 preferenceKtx = "1.2.1"
-navigationUiKtx = "2.10.2"
 
 [libraries]
 aboutlibraries = { module = "com.mikepenz:aboutlibraries", version.ref = "aboutlibrariesCore" }
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutlibrariesCore" }
-android-dynamic-toasts = { module = "com.pranavpandey.android:dynamic-toasts", version.ref = "dynamicToastsVersion" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycleViewmodelKtx" }
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtx" }
@@ -41,7 +38,6 @@ material = { group = "com.google.android.material", name = "material", version.r
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 mathParser-org-mXparser = { module = "org.mariuszgromada.math:MathParser.org-mXparser", version.ref = "mathparserOrgMxparser" }
-androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigationUiKtx" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
