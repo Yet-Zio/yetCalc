@@ -81,7 +81,6 @@ kotlin {
 dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.navigation.ui.ktx)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     implementation(libs.mathParser.org.mXparser)
@@ -90,7 +89,6 @@ dependencies {
     implementation(libs.aboutlibraries.core)
     implementation(libs.aboutlibraries)
 
-    implementation(libs.android.dynamic.toasts)
 
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
