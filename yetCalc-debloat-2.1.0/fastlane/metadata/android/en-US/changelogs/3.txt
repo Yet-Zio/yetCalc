@@ -1,1 +1,0 @@
-- Options to disable haptic feedback!
