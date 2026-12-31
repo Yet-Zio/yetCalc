@@ -1,4 +1,4 @@
-# yetCalc — offline black/red build
+# yeetCalc — offline black/red build
 
 A debloated source variant of [yetCalc](https://github.com/Yet-Zio/yetCalc), based on version 2.1.0.
 
@@ -29,7 +29,7 @@ Use JDK 17 or newer and configure the Android SDK in `local.properties`.
 ./gradlew lintDebug testDebugUnitTest assembleDebug assembleRelease --no-daemon
 ```
 
-GitHub Actions runs lint, unit tests, and both APK builds on pushes. Download the `yetCalc-optimized-release-apk` artifact for the smaller sideload build. That CI APK is signed with the runner's Android debug key for testing, not for publishing; sign a public distribution with your own private release key.
+GitHub Actions runs lint, unit tests, and both APK builds on pushes. Download the `yeetCalc-optimized-release-apk` artifact for the smaller sideload build. That CI APK is signed with the runner's Android debug key for testing, not for publishing; sign a public distribution with your own private release key.
 
 ## License and upstream
 

@@ -1,6 +1,6 @@
-# Changes in this source variant
+# Changes in the yeetCalc source variant
 
-Based on yetCalc 2.1.0.
+Renamed, debloated offline variant based on yetCalc 2.1.0.
 
 ## Removed
 

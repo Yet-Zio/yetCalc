@@ -1,3 +1,20 @@
+## 2026-12-31: Rename app to yeetCalc and update project metadata
+
+**Model:** GPT-6
+
+**Changes**
+
+- Changed the Android application label and in-app references to yeetCalc; kept the existing application ID so this remains an update to the same installed app.
+- Updated README, in-app Help, maintainer notes, the English store listing and CI artifact names.
+- Rewrote the English store description to remove claims about removed Programmer mode, currency conversion and theme selection.
+
+**Checks**
+
+- Confirmed the manifest uses the shared `app_name` resource for the launcher and Quick Settings tile labels.
+- A new CI run will verify these branding and metadata changes.
+
+---
+
 ## 2026-12-31: Fix literal percentage string lint error
 
 **Model:** GPT-6
@@ -8,7 +25,7 @@
 
 **Checks**
 
-- Confirmed the preceding Actions failure was Android Lint's `StringFormatInvalid` error on this resource. A fresh CI run is needed to verify the correction.
+- Confirmed the preceding Actions failure was Android Lint's `StringFormatInvalid` error on this resource. GitHub Actions run 52817956574 verified the correction: lint, unit tests, debug APK and optimized release APK all passed.
 
 ---
 

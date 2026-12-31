@@ -1,14 +1,13 @@
 # AGENTS.md
 
-Guide for AI coding agents working on yetCalc. Read this before changing anything, and add an entry to
+Guide for AI coding agents working on yeetCalc. Read this before changing anything, and add an entry to
 [AGENT_LOG.md](AGENT_LOG.md) when you finish.
 
 ## What this is
 
-yetCalc is a free and open source Android calculator written in Kotlin with XML views (no Compose). It has a
-basic/scientific calculator, an offline standard-unit converter, and date/time calculations. This variant is designed to run on Android 9 and later. It is published on
-[F-Droid](https://f-droid.org/packages/yetzio.yetcalc/) and GitHub Releases. F-Droid builds it from source, so every
-change has to keep that build working.
+yeetCalc is this branch's renamed, debloated offline variant of yetCalc, a free and open source Android calculator written in Kotlin with XML views (no Compose). It retains the basic/scientific calculator, an offline standard-unit converter, and date/time calculations, and is designed to run on Android 9 and later.
+
+The variant keeps the upstream application ID and F-Droid-sensitive dependency configuration, but this branch is a separate source variant rather than an F-Droid release. The upstream package is published on [F-Droid](https://f-droid.org/packages/yetzio.yetcalc/) and GitHub Releases.
 
 ## Layout
 

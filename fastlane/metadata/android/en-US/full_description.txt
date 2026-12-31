@@ -1,24 +1,22 @@
-Calculator with basic and scientific calculation features, a unit converter and a programmer mode.
-It's design is inspired by Google's Calculator and tries to address its flaws.
+yeetCalc is a lightweight, offline calculator for Android.
 
-v2 of yetCalc comes with the following features:
+<b>Calculator</b>
+- Basic arithmetic with live results and calculation history.
+- Scientific functions including trigonometric and hyperbolic functions, roots, powers, factorials, logarithms and constants.
+- Permutations, combinations, numerical integration and differentiation, equation solving, summations, products, statistics and special functions.
+- Exact arithmetic and fractions where supported, with configurable result precision and angle modes.
 
-- Redesigned Calculator with scientific mode in both Portrait and Landscape mode
-- Customizable Unit Converter with selectable unit groups, unit pins, search and much more...
-- Fully Redesigned Programmer mode with new operators and functions.
-- Selectable starting mode.
-- Shortcuts for home screen with themed icons support.
-- New and Improved Settings providing endless customizability.
-- New Abyss mode (AMOLED Dark) for those wanting to preserve battery life.
-- Material You Support or Dynamic Colors, with 4 unique styles to serve your needs.
+<b>Unit converter</b>
+- Offline conversion for measurement groups, including length, area, volume, mass, time and more.
+- Ingredient volume-to-weight conversion.
+- Add, edit and remove your own units.
 
-New in v2.1.0: date & time mode with a world clock, floating calculator, festive and custom themes, backups, several currencies at once and your own units.
+<b>Date &amp; time</b>
+- Calculate the duration between dates and add or subtract durations.
+- Compare times across world time zones.
 
-<b>Features:</b>
+<b>Other features</b>
+- Optional floating calculator and Quick Settings tiles.
+- Local backup and restore.
 
-- Progressive Calculations
-- Scientific Mode with trigonometric, hyperbolic and inverse functions, calculus and iterated operators, much more.
-- Unit Converter
-- Programmer Mode with number systems and logical operations.
-
-NOTE: Internet connection is used for currency conversions and nothing else.
+This variant uses one fixed black theme with red accents and English app resources. It does not include Programmer mode or currency conversion and does not request Internet access. Supported versions: Android 9 and newer.

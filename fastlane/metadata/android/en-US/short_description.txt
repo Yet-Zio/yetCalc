@@ -1,1 +1,1 @@
-Progressive calculator, converter and much more.
+Offline scientific calculator, unit converter and date/time tools.

@@ -116,12 +116,12 @@
 
 2. How do I open the app from Quick Settings?
 
-    Edit Quick Settings and add the yetCalc tile. It opens the app in your preferred mode.
+    Edit Quick Settings and add the yeetCalc tile. It opens the app in your preferred mode.
 
 3. How do I use the calculator above another app?
 
     Add the Floating calculator tile to Quick Settings, or open it from Settings > General. Android requires the Display over other apps permission for this feature.
-    yetCalc asks for that permission when you first open the floating calculator and uses it only for the floating window.
+    yeetCalc asks for that permission when you first open the floating calculator and uses it only for the floating window.
 
 4. Where is the source code?
 

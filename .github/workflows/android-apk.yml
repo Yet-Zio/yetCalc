@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build yeetCalc APK
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and test APK
+    name: Build and test yeetCalc APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -40,7 +40,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: yetCalc-debug-apk
+          name: yeetCalc-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
@@ -48,7 +48,7 @@ jobs:
       - name: Upload optimized release APK
         uses: actions/upload-artifact@v4
         with:
-          name: yetCalc-optimized-release-apk
+          name: yeetCalc-optimized-release-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
@@ -57,7 +57,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: yetCalc-unit-test-reports
+          name: yeetCalc-unit-test-reports
           path: app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: ignore
           retention-days: 14
@@ -66,7 +66,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: yetCalc-lint-reports
+          name: yeetCalc-lint-reports
           path: |
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.sarif

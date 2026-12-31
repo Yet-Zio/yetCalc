@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="author_name" translatable="false">Yet Zio</string>
-    <string name="app_name" translatable="false">yetCalc</string>
+    <string name="app_name" translatable="false">yeetCalc</string>
     <string name="VERSION_NUM" translatable="false">2.1.0</string>
     <string name="VERSION_NAMEANDNUM">Northern Lights (2.1.0)</string>
     <string name="eastereggtoast">Congratulations, Now you are a Gigachad!</string>
@@ -602,7 +602,7 @@
     <string name="appctgtitle">App</string>
     <string name="floating_title">Floating calculator</string>
     <string name="floating_summary">Open a small calculator above other apps</string>
-    <string name="floating_permission">To stay above other apps, the floating calculator needs the permission to be displayed over them. Allow it for yetCalc on the next screen, then go back.</string>
+    <string name="floating_permission">To stay above other apps, the floating calculator needs the permission to be displayed over them. Allow it for yeetCalc on the next screen, then go back.</string>
     <string name="floating_open_settings">Open settings</string>
     <string name="floating_notification">Tap to close</string>
     <string name="floating_copy">Copy the result</string>
@@ -667,7 +667,7 @@
     <string name="backup_saved">Backup saved</string>
     <string name="backup_restored">Backup restored</string>
     <string name="backup_save_failed">The backup could not be saved</string>
-    <string name="backup_load_failed">This file is not a yetCalc backup, or it is damaged. Nothing was changed.</string>
+    <string name="backup_load_failed">This file is not a yeetCalc backup, or it is damaged. Nothing was changed.</string>
     <string name="backup_confirm">Replace your current settings with the ones from this file?</string>
     <plurals name="backup_confirm_history">
         <item quantity="one">It also has %d calculation. It is added to your history, and nothing is removed.</item>
