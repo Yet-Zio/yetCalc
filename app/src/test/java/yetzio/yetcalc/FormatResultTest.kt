@@ -3,6 +3,8 @@ package yetzio.yetcalc
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import yetzio.yetcalc.component.formatResult
+import yetzio.yetcalc.component.displayNumber
+import yetzio.yetcalc.component.groupThousands
 
 class FormatResultTest {
     @Test
@@ -25,6 +27,13 @@ class FormatResultTest {
         assertEquals("0.0000001", formatResult(1e-7, true))
         assertEquals("-100000000000000000000", formatResult(-1e20, true))
         assertEquals("0.5", formatResult(0.5, true))
+    }
+
+    @Test
+    fun displayedNumbersUseSpacesAndSelectedDecimalPlaces() {
+        assertEquals("1 234 567.891", displayNumber("1234567.891234", 3))
+        assertEquals("-1 234 567.9", displayNumber("-1234567.8999", 1))
+        assertEquals("1 234 567.89E8", groupThousands("1234567.89E8"))
     }
 
     @Test

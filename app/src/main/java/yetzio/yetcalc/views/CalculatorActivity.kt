@@ -397,6 +397,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         preferences.edit {
             putString(SharedPrefs.CALCEXPR, expression)
             putBoolean(SharedPrefs.CALCEXPRISRESULT, expression == mviewModel.lastResult)
+            putString(SharedPrefs.CALCPRECISERESULT, mviewModel.lastPreciseResult)
             putString(SharedPrefs.CALCANGLEMODE, mviewModel.angleMode.name)
         }
     }
@@ -415,6 +416,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         if(preferences.getBoolean(SharedPrefs.CALCEXPRISRESULT, false)){
             mviewModel.lastResult = expression
+            mviewModel.lastPreciseResult = preferences.getString(SharedPrefs.CALCPRECISERESULT, expression)
         }
     }
 
@@ -582,6 +584,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private fun clearFields() {
         resultLoader.cancel()
         mviewModel.lastResult = null
+        mviewModel.lastPreciseResult = null
         textexpression.setText("")
         textres.setText("")
         result = textres.text.toString()
@@ -736,8 +739,20 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun addExpression(ex: String){
+        val expression = textexpression.text.toString()
+        val untouchedResult = expression == mviewModel.lastResult &&
+            textexpression.selectionStart == expression.length
+
         if(shouldStartNewCalculation(ex)){
             textexpression.setText("")
+            mviewModel.lastPreciseResult = null
+        } else if (untouchedResult) {
+            // Keep using the exact result when an operator is appended to a rounded display.
+            mviewModel.lastPreciseResult?.let { precise ->
+                textexpression.setText(precise)
+                textexpression.setSelection(precise.length)
+            }
+            mviewModel.lastPreciseResult = null
         }
         mviewModel.lastResult = null
 
@@ -792,6 +807,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         result = shownResult
         mviewModel.lastResult = shownResult
+        mviewModel.lastPreciseResult = resultText
     }
 
     private fun portraitButtonHandler(id: Int){
@@ -1270,6 +1286,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 val cursorPos = textexpression.selectionStart - 1
                 val textexprstr = textexpression.text.toString()
                 mviewModel.lastResult = null
+                mviewModel.lastPreciseResult = null
 
                 if(textexprstr.isNotEmpty()){
                     try {

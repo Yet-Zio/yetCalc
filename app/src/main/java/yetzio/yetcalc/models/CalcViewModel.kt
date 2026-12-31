@@ -14,4 +14,6 @@ class CalcViewModel: ViewModel(){
 
     // Set while the expression is the untouched result of the last calculation
     var lastResult: String? = null
+    // Full-precision numeric result behind the rounded value shown to the user.
+    var lastPreciseResult: String? = null
 }

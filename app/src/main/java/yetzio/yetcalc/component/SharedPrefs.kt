@@ -61,6 +61,7 @@ object SharedPrefs {
 
     const val CALCEXPR = "calcExpression"
     const val CALCEXPRISRESULT = "calcExpressionIsResult"
+    const val CALCPRECISERESULT = "calcPreciseResult"
     const val CALCANGLEMODE = "calcAngleMode"
 
     const val TIME_PLACES = "timePlaces"

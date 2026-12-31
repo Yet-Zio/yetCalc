@@ -22,6 +22,18 @@ class DateCalculatorTest {
     }
 
     @Test
+    fun dateTimeSupportsHoursAndMinutes() {
+        assertEquals(
+            java.time.LocalDateTime.parse("2024-02-29T02:45"),
+            DateCalculator.addDateTime(date("2024-02-28"), 0, 0, 1, 2, 45, false)
+        )
+        assertEquals(
+            java.time.LocalDateTime.parse("2024-02-29T22:30"),
+            DateCalculator.addDateTime(date("2024-03-01"), 0, 0, 0, 1, 30, true)
+        )
+    }
+
+    @Test
     fun timeCanBeAddedAndSubtracted() {
         assertEquals(date("2024-02-29"), DateCalculator.add(date("2024-01-31"), 0, 1, 0, false))
         assertEquals(date("2023-12-22"), DateCalculator.add(date("2025-01-31"), 1, 1, 9, true))
