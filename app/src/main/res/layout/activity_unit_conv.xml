@@ -41,7 +41,7 @@
                 style="@style/AutoCompleteTVTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:dropDownHeight="224dp"
+                android:dropDownHeight="204dp"
                 android:fontFamily="@font/nunitosans"
                 android:inputType="none"
                 android:paddingStart="16dp"
