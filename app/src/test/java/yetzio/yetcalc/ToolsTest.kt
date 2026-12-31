@@ -39,7 +39,8 @@ class ToolsTest {
 
     @Test
     fun understandsMoney() {
-        check("Split a $135 bill with 18% tip for 4 people", "tip", "39.83", "bill" to "135", "tip" to "18", "people" to "4")
+        check("Jacket for $80, now 25% off", "discount", "60.00", "price" to "80", "off" to "25")
+        check("Dinner was $96 plus 15% tip, shared by 3 friends", "tip", "36.80", "bill" to "96", "tip" to "15", "people" to "3")
         check("I bought it for $40 and sold it for $50", "margin", "10.00")
         assertNull(ask().read("A concert has 1200 seats and 850 are sold, how many are left"))
         check("20% tip on 64.50", "tip", "77.40", "bill" to "64.5", "tip" to "20", "people" to "1")

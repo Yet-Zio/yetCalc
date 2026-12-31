@@ -1493,7 +1493,7 @@
 
     <!-- Tools mode -->
     <string name="tools_mode">Tools</string>
-    <string name="ask_hint">Split a $135 bill with 18% tip for 4 people</string>
+    <string name="ask_hint">Jacket for $80, now 25% off</string>
     <string name="ask_button">Make a tool from this sentence</string>
     <string name="ask_thinking">Thinking…</string>
     <string name="ask_thinking_note">The AI model is reading your question on this phone. The first time takes longer.</string>

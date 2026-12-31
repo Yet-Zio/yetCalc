@@ -314,7 +314,7 @@
 1. What are tools?
 
     Small calculators with fields, for example for a tip, a loan or fuel. Open Tools from the list of modes and choose a template, or write what you want
-    to know, like Split a $135 bill with 18% tip for 4 people. Tap Save to keep a tool with your numbers.
+    to know, like Jacket for $80, now 25% off. Tap Save to keep a tool with your numbers.
 
 2. How does yetCalc understand my sentence?
 
