@@ -2,6 +2,23 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: New store pictures
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- New phone screenshots 1 to 8 (1080 x 1920) and a new feature graphic (1024 x 500) with the modes, themes and extensions of 2.2.0. The README describes
+  each picture in its alt text.
+
+**Checks**
+
+- The screens in the pictures were taken from the app on an Android 15 emulator. Sizes and format were checked, all pictures are opaque PNG files.
+
+**Notes**
+
+- Exchange rates in the pictures are examples of one day. Google Play accepts at most eight phone screenshots.
+
 ## 2026-12-31: Version 2.2.0
 
 **Model:** Claude Opus 5.6

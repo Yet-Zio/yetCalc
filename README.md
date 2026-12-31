@@ -9,16 +9,16 @@
 <img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="yetCalc Brand" style="display: block; margin: 0 auto 30px;">
 
 <div>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%"/>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%"/>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%"/>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%"/>
+    <img alt="All modes of the calculator in one menu" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%"/>
+    <img alt="An equation with its solutions" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%"/>
+    <img alt="Graphs with zeros, slopes and sliders" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%"/>
+    <img alt="Tools for discounts, loans and more" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%"/>
 </div>
 <div>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%"/>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%"/>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="24%"/>
-    <img alt="Screenshot" src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="24%"/>
+    <img alt="Converter with several currencies" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%"/>
+    <img alt="Programmer mode and world clock" src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%"/>
+    <img alt="Five of the color themes" src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="24%"/>
+    <img alt="Extensions" src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="24%"/>
 </div>
 
 ## Translations
