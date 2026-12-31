@@ -181,6 +181,8 @@
     <string name="viswanathconstant" translatable="false">[K.]</string>
     <string name="plasticconstant" translatable="false">[PN]</string>
     <string name="commachar" translatable="false">,</string>
+    <string name="precision_decimal_places">%1$d decimal places</string>
+    <string name="precision_example">π ≈ %1$s</string>
     <string name="spacetext">space</string>
     <string name="spacechar" translatable="false">" "</string>
     <string name="alphabets" translatable="false">a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z</string>
