@@ -107,7 +107,7 @@
             style="@style/CircularButton"
             android:fontFamily="@font/nunitosans"
             android:text="@string/leftbracket"
-            android:textSize="28sp"
+            android:textSize="24sp"
             android:textColor="?attr/altButtonTextColor"
             app:rippleColor="?attr/altButtonClickedColor" />
 
@@ -119,7 +119,7 @@
             style="@style/CircularButton"
             android:fontFamily="@font/nunitosans"
             android:text="@string/rightbracket"
-            android:textSize="28sp"
+            android:textSize="24sp"
             android:textColor="?attr/altButtonTextColor"
             app:rippleColor="?attr/altButtonClickedColor" />
 
@@ -130,23 +130,23 @@
             android:fontFamily="@font/nunitosans"
             android:backgroundTint="?attr/altButtonBgColor"
             style="@style/CircularButton"
-            android:textSize="28sp"
+            android:textSize="24sp"
             app:icon="@drawable/pi_box"
             app:iconSize="24dp"
             app:iconGravity="textStart"
             app:iconTint="?attr/altButtonTextColor"
             app:rippleColor="?attr/altButtonClickedColor" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/backspacebutton"
+                <com.google.android.material.button.MaterialButton
+            android:id="@+id/commabutton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             style="@style/CircularButton"
             android:backgroundTint="?attr/altButtonBgColor"
-            app:icon="@drawable/backspace_outline"
-            app:iconSize="24dp"
-            app:iconGravity="textStart"
-            app:iconTint="?attr/altButtonTextColor"
+            android:fontFamily="@font/nunitosans"
+            android:text="@string/commachar"
+            android:textSize="22sp"
+            android:textColor="?attr/altButtonTextColor"
             app:rippleColor="?attr/altButtonClickedColor" />
 
     </yetzio.yetcalc.widget.KeypadLayout>
@@ -190,7 +190,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/ACButton"
                         android:text="@string/ac_buttontext"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/powerbutton"
@@ -199,7 +199,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/SpecialButtons"
                         android:text="@string/powerbutton"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/percentbutton"
@@ -208,7 +208,7 @@
                         android:fontFamily="@font/nunitosans"
                         android:text="@string/percent_bttext"
                         style="@style/SpecialButtons"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/divideop"
@@ -217,7 +217,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/SpecialButtons"
                         android:text="@string/dividetext"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numberseven"
@@ -226,7 +226,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numberseven"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numbereight"
@@ -235,7 +235,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numbereight"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numbernine"
@@ -244,7 +244,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numbernine"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/mulop"
@@ -253,7 +253,7 @@
                         android:fontFamily="@font/nunitosans"
                         android:text="@string/mulop"
                         style="@style/SpecialButtons"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numberfour"
@@ -262,7 +262,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numberfour"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numberfive"
@@ -271,7 +271,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numberfive"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numbersix"
@@ -280,7 +280,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numbersix"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/minusop"
@@ -289,7 +289,7 @@
                         android:fontFamily="@font/nunitosans"
                         android:text="@string/minusop"
                         style="@style/SpecialButtons"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numberone"
@@ -298,7 +298,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numberone"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numbertwo"
@@ -307,7 +307,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numbertwo"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/numberthree"
@@ -316,7 +316,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numberthree"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/plusop"
@@ -325,45 +325,55 @@
                         android:fontFamily="@font/nunitosans"
                         android:text="@string/plusop"
                         style="@style/SpecialButtons"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/numberzero"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/nunitosans"
-                        style="@style/NumberButton"
-                        android:text="@string/numberzero"
-                        android:textSize="28sp" />
+                    
 
-                    <com.google.android.material.button.MaterialButton
+                    
+
+                    
+
+                    
+
+                <com.google.android.material.button.MaterialButton
                         android:id="@+id/pointbutton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/point_text"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/commabutton"
+<com.google.android.material.button.MaterialButton
+                        android:id="@+id/numberzero"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
-                        android:text="@string/commachar"
-                        android:textSize="28sp" />
+                        android:text="@string/numberzero"
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/backspacebutton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunitosans"
+                        style="@style/NumberButton"
+                        app:icon="@drawable/backspace_outline"
+                        app:iconSize="24dp"
+                        app:iconTint="?attr/numberButtonTextColor"
+                        android:contentDescription="@string/backspacebt_text" />
+
+<com.google.android.material.button.MaterialButton
                         android:id="@+id/equalop"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/nunitosans"
                         android:text="@string/equalop"
                         style="@style/EqualButton"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
-                </yetzio.yetcalc.widget.KeypadLayout>
+</yetzio.yetcalc.widget.KeypadLayout>
 
         </FrameLayout>
 
@@ -497,7 +507,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="x"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/varModeDropdown"
@@ -557,7 +567,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/numberzero"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/pointbuttonsecond"
@@ -566,7 +576,7 @@
                         android:fontFamily="@font/nunitosans"
                         style="@style/NumberButton"
                         android:text="@string/point_text"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/sqrtbutton"
@@ -583,7 +593,7 @@
                         android:fontFamily="@font/nunitosans"
                         android:text="@string/equalop"
                         style="@style/EqualButton"
-                        android:textSize="28sp" />
+                        android:textSize="24sp" />
 
                 </yetzio.yetcalc.widget.KeypadLayout>
         </FrameLayout>
