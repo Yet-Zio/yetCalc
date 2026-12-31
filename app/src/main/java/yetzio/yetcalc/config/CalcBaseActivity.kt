@@ -246,8 +246,8 @@ open class CalcBaseActivity : AppCompatActivity() {
         modeTV?.setOnItemClickListener { _, _, position, _ ->
             val selected = others[position]
 
-            modeTV.setText(selected.name, false)
-            modeSelector.setStartIconDrawable(selected.icon)
+            // This screen can be seen again with the back gesture, so it keeps its own name
+            modeTV.setText(current.name, false)
             startActivity(selected.intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         }
     }

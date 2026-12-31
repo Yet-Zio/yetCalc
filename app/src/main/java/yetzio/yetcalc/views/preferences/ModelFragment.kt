@@ -31,6 +31,8 @@ import yetzio.yetcalc.model.ModelOffer
 import yetzio.yetcalc.model.ModelStore
 import yetzio.yetcalc.views.SettingsActivity
 import java.io.IOException
+import java.math.RoundingMode
+import java.text.NumberFormat
 
 /** Copies and checks a model, also while the screen is turned. */
 class ModelViewModel(application: android.app.Application) : AndroidViewModel(application) {
@@ -74,6 +76,9 @@ class ModelFragment : PreferenceFragmentCompat() {
     private val store get() = model.store
     private val openFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(model::import) }
     private var shown = ""
+    private var download: DownloadRow? = null
+    // 100% only when everything is there
+    private val percent = NumberFormat.getPercentInstance().apply { roundingMode = RoundingMode.DOWN }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceScreen = preferenceManager.createPreferenceScreen(preferenceManager.context)
@@ -110,25 +115,28 @@ class ModelFragment : PreferenceFragmentCompat() {
             model.problem.value = R.string.model_failed
         } else if (progress?.isFinished == true) return model.finish(progress)
         val installed = store.installed
-        val status = when {
-            isBusy -> getString(R.string.model_checking)
-            progress == null || progress.isFailed -> null
-            progress.isWaiting -> getString(R.string.model_waiting, progress.offer.name)
-            else -> getString(R.string.model_loading, progress.offer.name, size(progress.done), size(progress.offer.bytes))
-        }
-        // Drawing the same again would move the focus of screen readers
-        val now = "$status ${installed?.name}"
-        if (now == shown) return
+        val loading = progress?.takeIf { !it.isFailed }
+        val isLoading = isBusy || loading != null
+        // Drawing the list again would flash and move the focus of screen readers, so a download only changes its own row
+        val now = "$isLoading ${installed?.name}"
+        if (now == shown) return showDownload(loading)
         shown = now
 
         preferenceScreen.removeAll()
+        download = null
         row(group(null), getString(R.string.model_about))
-        if (installed != null || status != null) {
+        if (installed != null || isLoading) {
             val mine = group(R.string.model_yours)
-            if (status != null) row(mine, status, if (isBusy) null else getString(R.string.model_cancel_note), R.drawable.round_download_24, if (isBusy) null else ::askCancel)
+            if (isLoading) {
+                download = DownloadRow(preferenceManager.context).also {
+                    it.setOnPreferenceClickListener { if (model.isBusy.value != true) askCancel(); true }
+                    showDownload(loading, it)
+                    mine.addPreference(it)
+                }
+            }
             if (installed != null) row(mine, store.name.orEmpty(), getString(R.string.model_ready, size(installed.length())), R.drawable.round_check_circle_24, ::askDelete)
         }
-        if (status == null) {
+        if (!isLoading) {
             val offers = group(R.string.model_choose)
             for (offer in MODEL_OFFERS) if (offer.name != store.name) {
                 row(offers, offer.name, getString(R.string.model_details, size(offer.bytes), offer.memoryGb), R.drawable.round_download_24) { offer(offer) }
@@ -136,6 +144,18 @@ class ModelFragment : PreferenceFragmentCompat() {
             row(offers, getString(R.string.model_import), getString(R.string.model_import_summary), R.drawable.round_upload_file_24) { openFile.launch(arrayOf("*/*")) }
         }
         row(group(null), getString(R.string.model_note))
+    }
+
+    /** Shows what the download does, or that the model is checked if there is no [progress]. */
+    private fun showDownload(progress: ModelStore.Progress?, row: DownloadRow? = download) {
+        if (progress == null) {
+            row?.show(getString(R.string.model_checking), "", "", null)
+            return
+        }
+        val part = (progress.done.toDouble() / progress.offer.bytes).coerceIn(0.0, 1.0)
+        val state = if (progress.isWaiting) getString(R.string.model_waiting)
+            else getString(R.string.model_loading, size(progress.done.coerceAtLeast(0)), size(progress.offer.bytes), percent.format(part))
+        row?.show(progress.offer.name, state, getString(R.string.model_cancel_note), if (progress.done <= 0) null else (part * 1000).toInt())
     }
 
     private fun offer(offer: ModelOffer) {

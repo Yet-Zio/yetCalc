@@ -219,6 +219,21 @@ apksigner verify --print-certs yetCalc-v2.2.0.apk
 D1:87:0C:69:5F:5C:BB:6E:2D:12:93:54:4B:25:60:EF:22:67:CB:F3:22:63:2D:50:F5:34:82:64:9A:6A:A4:21
 ```
 
+## Keep Android Open
+
+yetCalc supports [Keep Android Open](https://keepandroidopen.org/).
+
+**What is happening?** Google wants the developers of all Android apps to register with it and to prove who they are. This started on September 30, 2026 with
+large app stores in Brazil, Indonesia, Singapore and Thailand, and Google [plans](https://developer.android.com/developer-verification) to extend it in 2027
+to all apps on certified Android devices worldwide. Apps of developers who did not register could then only be installed with adb or after extra security
+steps. Google says that this protects people from scams and harmful apps.
+
+**Why does it matter?** Many free and open source apps are made in spare time and shared outside of Google Play. F-Droid, where you can get yetCalc, calls the
+plan a threat to its existence. The campaign warns that one company would decide which apps can easily be installed on your own phone.
+
+**How can you help?** Use [F-Droid](https://f-droid.org/) and tell others about it, sign the petition, share the open letter, or write to the consumer or
+competition authority of your country. The [website of the campaign](https://keepandroidopen.org/) has all links.
+
 ## Donations
 
 You can support yetCalc through [GitHub Sponsors](https://github.com/sponsors/Yet-Zio) or [Buy Me a Coffee](https://www.buymeacoffee.com/yetzio). All ways to

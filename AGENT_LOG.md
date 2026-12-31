@@ -2,6 +2,27 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Fixes after trying 2.2.0 on a phone
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Tools finds templates, own tools and tools of extensions by words, like tax or discount, while typing (`tools/Search.kt`). Text with digits stays a question.
+- The download of a model has its own row with a circle (`DownloadRow`). It is changed in place, because drawing the list every second flashed.
+- Equations: `;` is a key of the function mode 10TH (instead of a second x) and on a long press of the comma key.
+- The list of modes keeps the name of its own screen, so it is right after going back. Names of function modes fit on one line on small phones.
+- The buttons of the licence dialog are readable in all themes, more space above fields in sheets, clearer text about the AI model.
+- Settings > About and the README explain the campaign Keep Android Open and link to it.
+
+**Checks**
+
+- Unit tests, debug and release builds, and all changes on an Android 15 emulator at 360 dp width, including a real model download.
+
+**Notes**
+
+- The text about Google's developer verification names dates (`keep_open_what_text` and README). Check it when the plans change.
+
 ## 2026-12-31: Donation links and sponsors
 
 **Model:** Claude Opus 5.6

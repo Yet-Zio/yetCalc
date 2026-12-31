@@ -8,13 +8,16 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.TextPaint
 import android.text.style.StyleSpan
+import android.util.TypedValue
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -52,6 +55,7 @@ import yetzio.yetcalc.utils.setVibOnClick
 import yetzio.yetcalc.utils.showLayoutWithAnimationF
 import yetzio.yetcalc.widget.CalcText
 import yetzio.yetcalc.widget.CalcTextListener
+import kotlin.math.abs
 
 class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var mviewModel: CalcViewModel
@@ -458,9 +462,23 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             setFunctionKeys()
         }
 
+        calcModeTV?.setSingleLine()
+        calcModeTV?.let(::fitModeName)
+
         if(mviewModel.keyMode !in keyModes.indices) mviewModel.keyMode = 0
         calcModeTV?.setText(keyModes[mviewModel.keyMode].name, false)
         setFunctionKeys()
+    }
+
+    // Small phones have little space next to the arrow, and names like 10TH must not break
+    private fun fitModeName(name: TextView){
+        val size = name.textSize
+        name.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val space = name.width - name.compoundPaddingLeft - name.compoundPaddingRight
+            val needed = TextPaint(name.paint).apply { textSize = size }.measureText(name.text.toString())
+            val fitting = if(needed > space && space > 0) size * space / needed * 0.98f else size
+            if(abs(fitting - name.textSize) > 0.5f) name.post { name.setTextSize(TypedValue.COMPLEX_UNIT_PX, fitting) }
+        }
     }
 
     // Extensions can add modes to the ones of the app
@@ -487,6 +505,14 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 bkspacebt.isHapticFeedbackEnabled = false
             }
             clearFields()
+            true
+        }
+
+        // Between several equations
+        commabt.setOnLongClickListener {
+            it.isHapticFeedbackEnabled = mviewModel.hapticPref
+            addExpression(";")
+            evaluate_expr()
             true
         }
 

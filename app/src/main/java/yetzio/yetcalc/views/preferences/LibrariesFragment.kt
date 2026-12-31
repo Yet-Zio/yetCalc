@@ -1,12 +1,9 @@
 package yetzio.yetcalc.views.preferences
 
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
-import androidx.core.net.toUri
 import androidx.core.widget.doAfterTextChanged
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -16,6 +13,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.LibraryInfo
 import yetzio.yetcalc.component.parseLibraries
+import yetzio.yetcalc.dialogs.colorButtons
 import yetzio.yetcalc.views.SettingsActivity
 
 /** Lists the open source libraries in the app. A tap on one shows its licence. */
@@ -53,19 +51,13 @@ class LibrariesFragment : PreferenceFragmentCompat() {
 
     private fun showLicense(library: LibraryInfo) {
         val text = library.licenses.joinToString("\n\n") { it.text ?: listOfNotNull(it.name, it.url).joinToString("\n") }
-        val dialog = MaterialAlertDialogBuilder(requireContext())
+        val dialog = MaterialAlertDialogBuilder(requireContext(), R.style.UnitConvDialogTheme)
             .setTitle(library.name)
             .setMessage(text)
             .setPositiveButton(android.R.string.ok, null)
         val link = library.website?.takeIf { it.startsWith("http") }
-        if (link != null) dialog.setNeutralButton(R.string.library_website) { _, _ ->
-            try {
-                startActivity(Intent(Intent.ACTION_VIEW, link.toUri()))
-            } catch (_: ActivityNotFoundException) {
-                // No browser on this device
-            }
-        }
-        dialog.show()
+        if (link != null) dialog.setNeutralButton(R.string.library_website) { _, _ -> openLink(link) }
+        dialog.show().colorButtons()
     }
 }
 

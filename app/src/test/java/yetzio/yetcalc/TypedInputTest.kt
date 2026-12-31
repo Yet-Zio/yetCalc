@@ -44,7 +44,7 @@ class TypedInputTest {
         for (mode in KEY_MODES) for (key in mode.keys) {
             val input = key.input
             if (input.last() != '(') {
-                val texts = listOf(input, "5$input", "5${input}2")
+                val texts = listOf(input, "5$input", "5${input}2", "x=5${input}y=2")
                 assertNotNull("${mode.name} ${key.label}", texts.map { Calculator().evaluate(it) }.firstOrNull { it != CalcResult.Error.INVALID })
             } else {
                 val hint = argumentHint(input, input.length)

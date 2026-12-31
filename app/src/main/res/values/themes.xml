@@ -331,7 +331,7 @@
         <item name="android:paddingBottom">0dp</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
         <item name="android:popupBackground">@drawable/dropdown_last_bg</item>
-        <item name="android:textSize">12dp</item>
+        <item name="android:textSize">14dp</item>
     </style>
 
     <style name="AutoCompleteTVThemeLand">

@@ -46,7 +46,7 @@
 3. Can yetCalc solve equations?
 
     Yes. Type an equation like x^2-5x+6=0 and all solutions appear above it. Tap them to see one per line, to copy one or to continue with it.
-    The = for equations is in the function mode 10TH, or hold the = key.
+    The = for equations is in the function mode 10TH, or hold the = key. The ; between several equations is there as well, or hold the , key.
 
     1. Several equations with several letters: x+y=10; x-y=2
     2. For one letter of a formula: solve(a*x+b=c, x)
@@ -314,7 +314,7 @@
 1. What are tools?
 
     Small calculators with fields, for example for a tip, a loan or fuel. Open Tools from the list of modes and choose a template, or write what you want
-    to know, like Jacket for $80, now 25% off. Tap Save to keep a tool with your numbers.
+    to know, like Jacket for $80, now 25% off. A single word like tax shows the tools it fits. Tap Save to keep a tool with your numbers.
 
 2. How does yetCalc understand my sentence?
 

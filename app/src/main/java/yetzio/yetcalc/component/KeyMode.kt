@@ -39,7 +39,7 @@ val KEY_MODES = listOf(
     mode("9TH", R.string.keys_gamma, key("Γ"), key("sgnΓ", "sgnGamma("), key("B", "Beta("), key("lnΓ", "logGamma("), key("erf"), key("erfc"), key("ψ"),
         key("erf⁻¹", "erfInv("), key("erfc⁻¹", "erfcInv(")),
     mode("10TH", R.string.keys_algebra, key("=", "="), key("y", "y"), key("z", "z"), key("solve"), key("factor"), key("expand"), key("lim"),
-        key("simp", "simplify("), key("x", "x")),
+        key("simp", "simplify("), key(";", ";")),
     mode("11TH", R.string.keys_whole_numbers, key("mod"), key("φ(n)", "phi("), key("!", "!"), key("gcd"), key("lcm"), key("prime", "isprime("),
         key("next", "nextprime("), key("ndiv"), key("Fib")),
     mode("12TH", R.string.keys_rounding, key("if"), key("&", "&"), key("∨", "∨"), key("round"), key("floor"), key("ceil"), key("<", "<"), key("≤", "≤"), key("≠", "≠")),

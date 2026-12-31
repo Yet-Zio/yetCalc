@@ -8,11 +8,14 @@ import org.junit.Test
 import yetzio.yetcalc.extension.Definitions
 import yetzio.yetcalc.extension.calculate
 import yetzio.yetcalc.tools.Ask
+import yetzio.yetcalc.tools.Findable
 import yetzio.yetcalc.tools.SavedTool
 import yetzio.yetcalc.tools.TEMPLATES
 import yetzio.yetcalc.tools.askWords
 import yetzio.yetcalc.tools.customTool
+import yetzio.yetcalc.tools.findTools
 import yetzio.yetcalc.tools.parseTools
+import yetzio.yetcalc.tools.wordList
 import yetzio.yetcalc.tools.writeTools
 import java.io.File
 
@@ -35,6 +38,26 @@ class ToolsTest {
         assertEquals(sentence, id, asked!!.tool.id)
         for ((name, value) in values) assertEquals("$sentence: $name", value, asked.values[name])
         assertEquals(sentence, first, asked.tool.calculate(asked.values, Definitions()).first().text)
+    }
+
+    @Test
+    fun findsToolsByName() {
+        val tools = TEMPLATES.map { Findable(it.id, text(it.name), text(it.description), wordList(text(it.words))) }
+        fun find(sentence: String) = findTools(sentence, tools)
+        // Every name finds its own tool, also in capital letters
+        for (name in TEMPLATES.map { text(it.name) }) assertEquals(name, find(name.uppercase()).first().let { id -> text(TEMPLATES.first { it.id == id }.name) })
+        for ((word, id) in listOf("tax" to "tax", "Discount" to "discount", "disc" to "discount", " tip " to "tip", "mortgage" to "loan", "bmi" to "bmi", "VAT" to "tax"))
+            assertEquals(word, id, find(word).first())
+        // Words inside of a question
+        assertTrue("tip" in find("How much is the tip"))
+        assertTrue("discount" in find("calculate a discount please"))
+        assertEquals(emptyList<String>(), find("weather tomorrow"))
+        assertEquals(emptyList<String>(), find(""))
+        assertEquals(emptyList<String>(), find("?!"))
+        // A name of the user, with accents, and one in a language without spaces
+        val own = listOf(Findable(1, "Café à deux"), Findable(2, "消費税の計算"))
+        assertEquals(listOf(1), findTools("cafe", own))
+        assertEquals(listOf(2), findTools("税", own))
     }
 
     @Test

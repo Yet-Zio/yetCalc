@@ -1501,17 +1501,33 @@
     <string name="ask_model_instead">Ask the AI model instead</string>
     <string name="ask_model_unknown">The AI model found no formula that uses all your numbers. Try other words.</string>
 
+    <!-- The campaign Keep Android Open, whose name stays in English -->
+    <string name="keep_open" translatable="false">Keep Android Open</string>
+    <string name="keep_open_support">We support</string>
+    <string name="keep_open_summary">Why it matters where your apps come from, and how you can help</string>
+    <string name="keep_open_what">What is happening?</string>
+    <string name="keep_open_what_text">Google wants the developers of all Android apps to register with it and to prove who they are. This started on September 30, 2026 with large app stores in Brazil, Indonesia, Singapore and Thailand. Google plans to extend it in 2027 to all apps on certified Android devices worldwide.\n\nApps of developers who did not register could then only be installed with a computer (adb), or after extra security steps. Google says that this protects people from scams and harmful apps.</string>
+    <string name="keep_open_why">Why does it matter?</string>
+    <string name="keep_open_why_text">Many free and open source apps, like yetCalc, are made in spare time and also shared outside of Google Play, for example on F-Droid. F-Droid calls the plan a threat to its existence.\n\nThe campaign Keep Android Open warns that one company would decide which apps can easily be installed on your own phone, and that developers would have to show an ID to that company just to share an app.</string>
+    <string name="keep_open_help">How can I help?</string>
+    <string name="keep_open_help_store">Use F-Droid, and tell others about it</string>
+    <string name="keep_open_help_sign">Sign the petition and share the open letter</string>
+    <string name="keep_open_help_write">Write to the consumer or competition authority of your country</string>
+    <string name="keep_open_more">Find out more</string>
+    <string name="keep_open_visit">Go to Keep Android Open</string>
+    <string name="keep_open_google">What Google says about it</string>
+
     <!-- The optional language model that runs on the phone -->
     <string name="model">AI model</string>
     <string name="model_summary">Optional help with questions in Tools</string>
-    <string name="model_about">Tools understands many questions without AI. For other questions, you can add a small AI model that writes a formula. The calculator then does the maths.</string>
+    <string name="model_about">The Tools mode can answer many questions without AI. For the others, you can add a small AI model that writes a formula. The calculator then does the maths.</string>
     <string name="model_note">The model runs on this phone. Your questions never leave it and are not used for training. Only downloading needs the internet: the model comes from huggingface.co, which sees your IP address then.</string>
     <string name="model_yours">Your model</string>
     <string name="model_choose">Choose a model</string>
     <string name="model_details">%1$s, for phones with %2$d GB of memory or more</string>
     <string name="model_ready">%s. Tap to delete.</string>
-    <string name="model_loading">%1$s: %2$s of %3$s</string>
-    <string name="model_waiting">%s: waiting for a connection</string>
+    <string name="model_loading">%1$s of %2$s (%3$s)</string>
+    <string name="model_waiting">Waiting for a connection</string>
     <string name="model_checking">Checking the model…</string>
     <string name="model_cancel_note">Goes on in the background. Tap to cancel.</string>
     <string name="model_cancel">Cancel the download?</string>
@@ -1530,6 +1546,8 @@
 
     <string name="ask_unknown">I could not find a calculation in this sentence. Try other words, or pick a template below.</string>
     <string name="tool_all">All tools</string>
+    <string name="tool_found">Matching tools</string>
+    <string name="tool_show_all">Show all tools</string>
     <string name="tool_mine">My tools</string>
     <string name="tool_from_extensions">From extensions</string>
     <string name="tool_templates">Templates</string>

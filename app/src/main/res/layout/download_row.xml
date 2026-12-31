@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/downloadProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:max="1000"
+            android:importantForAccessibility="no"
+            app:indicatorColor="?attr/calcTextDefaultColor"
+            app:indicatorInset="0dp"
+            app:indicatorSize="44dp"
+            app:trackColor="?attr/altRippleColor"
+            app:trackCornerRadius="2dp"
+            app:trackThickness="4dp" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/downloadWaiting"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:importantForAccessibility="no"
+            app:indicatorColor="?attr/calcTextDefaultColor"
+            app:indicatorInset="0dp"
+            app:indicatorSize="44dp"
+            app:trackColor="?attr/altRippleColor"
+            app:trackCornerRadius="2dp"
+            app:trackThickness="4dp" />
+
+        <ImageView
+            android:id="@+id/downloadCancel"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/round_close_24"
+            app:tint="?attr/calcTextDefaultColor" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/downloadName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textColor="?attr/textExpressionColor"
+            android:textSize="17sp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/downloadState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textColor="?attr/calcTextDefaultColor"
+            android:textSize="14sp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/downloadNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/nunitosans"
+            android:textColor="?attr/textResultColor"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

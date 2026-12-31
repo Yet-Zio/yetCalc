@@ -380,6 +380,11 @@ class AboutPreferenceFragment : PreferenceFragmentCompat() {
             true
         }
 
+        findPreference<Preference>("keepopenpref")?.setOnPreferenceClickListener {
+            parentFragmentManager.openSettings(KeepOpenFragment())
+            true
+        }
+
         val verionPref = findPreference<Preference>("versionpref")
         verionPref?.setOnPreferenceClickListener {
             mViewModel.clickCount.value = mViewModel.clickCount.value?.plus(1)

@@ -46,12 +46,15 @@ import yetzio.yetcalc.extension.fieldNumber
 import yetzio.yetcalc.models.ToolsViewModel
 import yetzio.yetcalc.tools.Ask
 import yetzio.yetcalc.tools.Asked
+import yetzio.yetcalc.tools.Findable
 import yetzio.yetcalc.tools.SavedTool
 import yetzio.yetcalc.tools.SavedTools
 import yetzio.yetcalc.tools.TEMPLATES
 import yetzio.yetcalc.tools.askWords
 import yetzio.yetcalc.tools.customTool
+import yetzio.yetcalc.tools.findTools
 import yetzio.yetcalc.tools.parseTools
+import yetzio.yetcalc.tools.wordList
 import yetzio.yetcalc.tools.writeTools
 import yetzio.yetcalc.utils.getThemeColor
 
@@ -91,6 +94,10 @@ class ToolsActivity : CalcBaseActivity() {
         }
         // The keyboard shows its own key instead of a line break, but long sentences still get several lines
         askText.setRawInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+        askText.doAfterTextChanged {
+            // Typing a word shows the tools it fits
+            if (viewModel.tool == null && extensionMode == null && find().map { it.name } != shownNames) show()
+        }
         back
         observeModel()
     }
@@ -148,32 +155,55 @@ class ToolsActivity : CalcBaseActivity() {
 
     // ---- The list ----
 
+    private val ownCards get() = saved.all.map { item ->
+        val first = item.tool.calculate(item.values, extensions.definitions).firstOrNull()
+        val text = first?.text?.let { "${first.result.label}: ${withUnit(it, first.result.unit)}" } ?: item.tool.description
+        Card(item.tool.name, text, extensionIcon(item.tool.icon, R.drawable.ic_bookmark_24)) { open(item.tool, item.values, true) }
+    }
+
+    private val extensionCards get() = extensions.tools.map { Card(it.name, it.description, extensionIcon(it.icon)) { open(it) } }
+
+    private val templateCards: List<Card> get() {
+        val usesMiles = Locale.getDefault().country in listOf("US", "GB", "LR", "MM")
+        return TEMPLATES.filter { it.isImperial == null || it.isImperial == usesMiles }.map { template ->
+            Card(getString(template.name), getString(template.description), template.icon, wordList(getString(template.words))) { open(template.tool(currency, ::getString)) }
+        }
+    }
+
+    /** The names of the tools that the text above the list found. */
+    private var shownNames = emptyList<String>()
+
+    /** Tools for the words above the list. A text with a number is a question and not a search. */
+    private fun find(): List<Card> {
+        val text = askText.text.toString()
+        if (text.isBlank() || text.any { it.isDigit() }) return emptyList()
+        return findTools(text, (ownCards + extensionCards + templateCards).map { Findable(it, it.name, it.text, it.words) })
+    }
+
     private fun showList() {
         val mode = extensionMode
         if (mode != null) return cards(mode.tools.map { Card(it.name, it.description, extensionIcon(it.icon)) { open(it) } })
 
-        val own = saved.all
+        val found = find()
+        shownNames = found.map { it.name }
+        if (found.isNotEmpty()) {
+            title(R.string.tool_found)
+            return cards(found + Card(getString(R.string.tool_show_all), "", R.drawable.round_close_24) { askText.setText("") })
+        }
+        val own = ownCards
         if (own.isNotEmpty()) {
             title(R.string.tool_mine)
-            cards(own.map { item ->
-                val first = item.tool.calculate(item.values, extensions.definitions).firstOrNull()
-                val text = first?.text?.let { "${first.result.label}: ${withUnit(it, first.result.unit)}" } ?: item.tool.description
-                Card(item.tool.name, text, extensionIcon(item.tool.icon, R.drawable.ic_bookmark_24)) { open(item.tool, item.values, true) }
-            })
+            cards(own)
         }
         if (extensions.tools.isNotEmpty()) {
             title(R.string.tool_from_extensions)
-            cards(extensions.tools.map { Card(it.name, it.description, extensionIcon(it.icon)) { open(it) } })
+            cards(extensionCards)
         }
         title(R.string.tool_templates)
-        val usesMiles = Locale.getDefault().country in listOf("US", "GB", "LR", "MM")
-        val templates = TEMPLATES.filter { it.isImperial == null || it.isImperial == usesMiles }.map { template ->
-            Card(getString(template.name), getString(template.description), template.icon) { open(template.tool(currency, ::getString)) }
-        }
-        cards(listOf(Card(getString(R.string.tool_own), getString(R.string.tool_own_about), R.drawable.ic_plus_24) { edit(null) }) + templates)
+        cards(listOf(Card(getString(R.string.tool_own), getString(R.string.tool_own_about), R.drawable.ic_plus_24) { edit(null) }) + templateCards)
     }
 
-    private class Card(val name: String, val text: String, @DrawableRes val icon: Int, val onClick: () -> Unit)
+    private class Card(val name: String, val text: String, @DrawableRes val icon: Int, val words: List<String> = emptyList(), val onClick: () -> Unit)
 
     private fun title(@StringRes text: Int) {
         val view = layoutInflater.inflate(R.layout.item_tool_title, content, false) as TextView
@@ -209,8 +239,12 @@ class ToolsActivity : CalcBaseActivity() {
         val sentence = askText.text.toString().trim()
         if (sentence.isEmpty()) return
         val asked = reader().read(sentence)
+        val found = if (asked == null) find() else emptyList()
         when {
             asked != null -> answer(asked, sentence, false)
+            found.size == 1 || found.isNotEmpty() && found[0].name.equals(sentence, ignoreCase = true) -> found[0].onClick()
+            // The list already shows them
+            found.isNotEmpty() -> { hideKeyboard(); scroll.scrollTo(0, 0) }
             viewModel.hasModel -> { hideKeyboard(); viewModel.think(sentence) }
             else -> Snackbar.make(content, R.string.ask_unknown, 8000).setTextMaxLines(5)
                 .setAction(R.string.model) { startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.OPEN_MODEL, true)) }.show()
