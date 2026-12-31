@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <item name="ingredientsChip" type="id" />
+    <item name="lengthChip" type="id" />
+    <item name="volChip" type="id" />
+    <item name="areaChip" type="id" />
+    <item name="wmChip" type="id" />
+    <item name="tempChip" type="id" />
+    <item name="speedChip" type="id" />
+    <item name="powerChip" type="id" />
+    <item name="energyChip" type="id" />
+    <item name="pressureChip" type="id" />
+    <item name="timeChip" type="id" />
+    <item name="angleChip" type="id" />
+    <item name="dataChip" type="id" />
 </resources>
