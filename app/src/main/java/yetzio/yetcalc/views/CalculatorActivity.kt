@@ -34,6 +34,7 @@ import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CalcResult
 import yetzio.yetcalc.component.groupThousands
+import yetzio.yetcalc.component.displayNumber
 import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.loadSettings
 import yetzio.yetcalc.component.SharedPrefs
@@ -589,7 +590,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private fun evaluate_expr(){
         resultLoader.load(textexpression.text.toString()){ res ->
             // Unfinished input is usually invalid, errors are only shown on =
-            textres.text = (res as? CalcResult.Value)?.text?.let(::groupThousands) ?: ""
+            val places = preferences.getInt(SharedPrefs.DISPLAY_PRECISION_KEY, 6).coerceIn(3, 15)
+            textres.text = (res as? CalcResult.Value)?.text?.let { displayNumber(it, places) } ?: ""
             result = textres.text.toString()
         }
     }
@@ -776,8 +778,10 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         val showFraction = preferences.getBoolean(SharedPrefs.SHOWFRACTIONKEY, true)
 
-        textexpression.setText(resultText)
-        textres.text = if (showFraction) res.fraction?.let(::groupThousands) ?: groupThousands(resultText) else groupThousands(resultText)
+        val places = preferences.getInt(SharedPrefs.DISPLAY_PRECISION_KEY, 6).coerceIn(3, 15)
+        val shownResult = displayNumber(resultText, places)
+        textexpression.setText(shownResult)
+        textres.text = if (showFraction) res.fraction?.let(::groupThousands) ?: shownResult else shownResult
         textexpression.setSelection(textexpression.text!!.length)
 
         val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTRES, true)
@@ -786,8 +790,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             textexpression.scrollToStart()
         }
 
-        result = resultText
-        mviewModel.lastResult = resultText
+        result = shownResult
+        mviewModel.lastResult = shownResult
     }
 
     private fun portraitButtonHandler(id: Int){

@@ -33,6 +33,7 @@ import kotlinx.coroutines.cancel
 import androidx.core.content.edit
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.groupThousands
+import yetzio.yetcalc.component.displayNumber
 import kotlinx.coroutines.launch
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CalcResult
@@ -283,7 +284,7 @@ class FloatingCalcService : Service() {
         expressionText.text = input.text
         if (input.canCalculate()) {
             // Unfinished input is usually invalid, errors are only shown on =
-            resultLoader.load(input.text) { resultText.text = (it as? CalcResult.Value)?.text?.let(::groupThousands) ?: "" }
+            resultLoader.load(input.text) { resultText.text = (it as? CalcResult.Value)?.text?.let { value -> displayNumber(value, getDefSharedPrefs().getInt(SharedPrefs.DISPLAY_PRECISION_KEY, 6).coerceIn(3, 15)) } ?: "" }
         } else {
             resultLoader.cancel()
             resultText.text = ""

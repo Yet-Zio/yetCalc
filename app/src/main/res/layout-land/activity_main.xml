@@ -531,7 +531,7 @@
                 style="@style/SpecialButtons"
                 app:icon="@drawable/backspace_outline"
                 app:iconSize="22dp"
-                app:iconTint="?attr/numberButtonTextColor"
+                app:iconTint="?attr/calcTextDefaultColor"
                 android:contentDescription="@string/backspacebt_text" />
 
 <com.google.android.material.button.MaterialButton

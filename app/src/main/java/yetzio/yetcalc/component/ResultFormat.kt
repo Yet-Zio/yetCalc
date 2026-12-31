@@ -10,13 +10,11 @@ internal const val ROUNDED_DIGITS = 16
 
 private val PLAIN_MIN = BigDecimal("0.000001")
 
-internal fun formatResult(value: Double, disableScientificNotation: Boolean, decimalPlaces: Int? = null): String {
+internal fun formatResult(value: Double, disableScientificNotation: Boolean): String {
     // invalid expression or result too big, cannot be converted into BigDecimal
     if(value.isNaN() || value.isInfinite()) return value.toString()
 
-    val decimal = removeRoundingError(BigDecimal(value.toString()))
-    val rounded = decimalPlaces?.let { roundDecimal(decimal, it) } ?: decimal
-    return formatDecimal(rounded, disableScientificNotation)
+    return formatDecimal(removeRoundingError(BigDecimal(value.toString())), disableScientificNotation)
 }
 
 /** The value to show for an exact result. Only very long and never ending ones are rounded. */
@@ -76,4 +74,11 @@ fun groupThousands(text: String): String {
     val fraction = if (decimalAt >= 0) unsigned.substring(decimalAt) else ""
     if (integer.isEmpty() || !integer.all(Char::isDigit)) return text
     return sign + integer.reversed().chunked(3).joinToString(" ").reversed() + fraction + exponent
+}
+
+
+/** Rounds a numeric result for display without changing the underlying calculation value. */
+fun displayNumber(text: String, decimalPlaces: Int): String {
+    val value = text.toBigDecimalOrNull() ?: return groupThousands(text)
+    return groupThousands(roundDecimal(value, decimalPlaces).toPlainString())
 }
