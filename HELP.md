@@ -57,7 +57,7 @@
 
 9. How do I delete entries from history?
 
-    Swipe an entry, or long press to select entries and tap the delete button. You can undo a deletion for a few seconds.
+    Swipe an entry to delete it, then use Undo in the message that appears to restore it. To delete selected entries, long press an entry, select the entries and tap Delete. To clear all history, tap Delete without selecting anything. Both button actions ask you to confirm; clearing all history cannot be undone.
 
 10. What is the fraction shown above the result?
 
