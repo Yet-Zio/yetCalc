@@ -19,6 +19,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import kotlin.math.abs
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -29,6 +30,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import androidx.core.content.edit
+import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.groupThousands
 import kotlinx.coroutines.launch
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CalcResult
@@ -52,6 +56,7 @@ private const val OTHER_DP = 170 // Everything above the keys and some space aro
 /** Shows a small calculator above other apps until it is closed. Android requires a notification for that. */
 class FloatingCalcService : Service() {
     private val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val calculator = Calculator()
     private val resultLoader = ResultLoader(mainScope, calculator::evaluate)
     private val input = KeypadInput()
@@ -61,6 +66,8 @@ class FloatingCalcService : Service() {
     private lateinit var params: WindowManager.LayoutParams
     private lateinit var expressionText: TextView
     private lateinit var resultText: TextView
+    private var opacity = 0.92f
+    private var isActive = true
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -81,6 +88,7 @@ class FloatingCalcService : Service() {
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
         ServiceCompat.startForeground(this, NOTIFICATION_ID, createNotification(), type)
         calculator.loadSettings(getDefSharedPrefs())
+        opacity = getDefSharedPrefs().getFloat(SharedPrefs.FLOATING_OPACITY_KEY, 0.92f).coerceIn(0.35f, 1f)
         if (window == null) showWindow()
         return START_NOT_STICKY
     }
@@ -88,7 +96,9 @@ class FloatingCalcService : Service() {
     override fun onDestroy() {
         setRunning(false)
         removeWindow()
+        resultLoader.dispose()
         mainScope.cancel()
+        ioScope.cancel()
         super.onDestroy()
     }
 
@@ -138,14 +148,23 @@ class FloatingCalcService : Service() {
 
         view.findViewById<View>(R.id.floatingCopy).setOnClickListener { copyToClipboard(resultText.text.toString().ifEmpty { input.text }) }
         view.findViewById<View>(R.id.floatingClose).setOnClickListener { stopSelf() }
-        view.findViewById<View>(R.id.floatingHeader).setOnTouchListener(::drag)
+        view.findViewById<View>(R.id.floatingHeader).setOnTouchListener(::headerTouch)
+        view.setOnTouchListener { _, event ->
+            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) setActive(false)
+            event.actionMasked == MotionEvent.ACTION_OUTSIDE
+        }
 
         // Not focusable, so the keyboard and the back gesture still belong to the app below
         params = WindowManager.LayoutParams(
             dp(WIDTH_DP).coerceAtMost(screen.widthPixels), WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+            PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
+            alpha = if (isActive) opacity else opacity * 0.35f
             x = savedX ?: ((screen.widthPixels - width) / 2)
             y = savedY ?: (screen.heightPixels / 5)
         }
@@ -159,6 +178,8 @@ class FloatingCalcService : Service() {
             return
         }
         window = view
+        view.findViewById<KeypadLayout>(R.id.floatingKeypad).children.forEach { it.isEnabled = isActive }
+        view.findViewById<View>(R.id.floatingCopy).isEnabled = isActive
         view.post { moveTo(params.x, params.y) }
         showInput()
     }
@@ -168,19 +189,68 @@ class FloatingCalcService : Service() {
         window = null
     }
 
-    private var dragX = 0f
-    private var dragY = 0f
+    private var downX = 0f
+    private var downY = 0f
+    private var downWindowX = 0
+    private var downWindowY = 0
+    private var downOpacity = 0.92f
+    private var headerMoved = false
 
     @SuppressLint("ClickableViewAccessibility")
-    private fun drag(@Suppress("UNUSED_PARAMETER") view: View, event: MotionEvent): Boolean {
+    private fun headerTouch(@Suppress("UNUSED_PARAMETER") view: View, event: MotionEvent): Boolean {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
-                dragX = params.x - event.rawX
-                dragY = params.y - event.rawY
+                downX = event.rawX
+                downY = event.rawY
+                downWindowX = params.x
+                downWindowY = params.y
+                downOpacity = opacity
+                headerMoved = false
+                return true
             }
-            MotionEvent.ACTION_MOVE -> moveTo((dragX + event.rawX).toInt(), (dragY + event.rawY).toInt())
+            MotionEvent.ACTION_MOVE -> {
+                val dx = event.rawX - downX
+                val dy = event.rawY - downY
+                if (abs(dx) < dp(8) && abs(dy) < dp(8)) return true
+                headerMoved = true
+                if (abs(dy) > abs(dx)) {
+                    // A vertical header drag is an opacity control.
+                    opacity = (downOpacity - dy / resources.displayMetrics.heightPixels.toFloat()).coerceIn(0.35f, 1f)
+                    getDefSharedPrefs().edit { putFloat(SharedPrefs.FLOATING_OPACITY_KEY, opacity) }
+                    updateWindowAppearance()
+                } else {
+                    // A horizontal drag moves the window; the smaller vertical component is preserved.
+                    moveTo(downWindowX + dx.toInt(), downWindowY + dy.toInt())
+                }
+                return true
+            }
+            MotionEvent.ACTION_UP -> {
+                if (!headerMoved) setActive(!isActive)
+                return true
+            }
+            MotionEvent.ACTION_CANCEL -> return true
         }
         return true
+    }
+
+    private fun updateWindowAppearance() {
+        val view = window ?: return
+        params.alpha = if (isActive) opacity else (opacity * 0.35f).coerceIn(0.12f, 0.35f)
+        try {
+            windowManager.updateViewLayout(view, params)
+        } catch (_: IllegalArgumentException) {
+            // The window may have been removed during a configuration change.
+        }
+    }
+
+    private fun setActive(active: Boolean) {
+        if (isActive == active) return
+        isActive = active
+        window?.findViewById<KeypadLayout>(R.id.floatingKeypad)?.let { keypad ->
+            keypad.children.forEach { it.isEnabled = active }
+        }
+        window?.findViewById<View>(R.id.floatingCopy)?.isEnabled = active
+        updateWindowAppearance()
     }
 
     /** Keeps the whole window on the screen. */
@@ -213,7 +283,7 @@ class FloatingCalcService : Service() {
         expressionText.text = input.text
         if (input.canCalculate()) {
             // Unfinished input is usually invalid, errors are only shown on =
-            resultLoader.load(input.text) { resultText.text = (it as? CalcResult.Value)?.text ?: "" }
+            resultLoader.load(input.text) { resultText.text = (it as? CalcResult.Value)?.text?.let(::groupThousands) ?: "" }
         } else {
             resultLoader.cancel()
             resultText.text = ""
@@ -229,7 +299,7 @@ class FloatingCalcService : Service() {
                 is CalcResult.Value -> {
                     input.showResult(result.text)
                     showInput()
-                    CoroutineScope(Dispatchers.IO).launch { calculator.addToHistory(expression, result.text) }
+                    ioScope.launch { calculator.addToHistory(expression, result.text) }
                 }
                 is CalcResult.Error -> resultText.setText(result.message)
             }
