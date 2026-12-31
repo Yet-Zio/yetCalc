@@ -2,6 +2,18 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Version 2.2.0
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Version code 26, version name 2.2.0, changelog and store text. The code name stays Northern Lights.
+
+**Checks**
+
+- Unit tests, debug and release builds.
+
 ## 2026-12-31: Icons for extensions
 
 **Model:** Claude Opus 5.6

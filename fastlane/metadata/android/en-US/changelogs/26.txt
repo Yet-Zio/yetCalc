@@ -1,0 +1,15 @@
+Version 2.2.0 is all about doing more!
+
+New:
+- Graphing mode with sliders and analysis
+- Solve equations, several variables
+- Tools: ask in your own words, or use templates for loans, tips, fuel...
+- Community themes and extensions
+- Optional AI model that runs only on your phone
+- ± key, programmer history and text size
+
+Better:
+- New calculation engine with up to 300 digits
+- Much smaller app
+
+Changed: -2^2 is now -4, as in written maths

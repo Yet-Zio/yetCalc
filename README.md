@@ -167,7 +167,7 @@ Releases on GitHub and F-Droid are signed with the same key. You can check a dow
 build tools, or with an app like [AppVerifier](https://github.com/soupslurpr/AppVerifier):
 
 ```
-apksigner verify --print-certs yetCalc-v2.1.0.apk
+apksigner verify --print-certs yetCalc-v2.2.0.apk
 ```
 
 - Package name: `yetzio.yetcalc`
