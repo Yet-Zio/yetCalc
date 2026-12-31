@@ -223,3 +223,9 @@ D1:87:0C:69:5F:5C:BB:6E:2D:12:93:54:4B:25:60:EF:22:67:CB:F3:22:63:2D:50:F5:34:82
 
 You can support yetCalc through [GitHub Sponsors](https://github.com/sponsors/Yet-Zio) or [Buy Me a Coffee](https://www.buymeacoffee.com/yetzio). All ways to
 donate are in [DONATE.md](./DONATE.md).
+
+## Sponsors
+
+Thank you to everyone who supports yetCalc! Monthly sponsors from $25 appear here.
+
+<a href="https://github.com/sponsors/Yet-Zio"><img src="https://raw.githubusercontent.com/Yet-Zio/yetCalc/sponsors/sponsors.svg" alt="Sponsors of yetCalc"></a>

@@ -1,0 +1,38 @@
+name: Sponsors
+
+# Draws the sponsors for the README once a day. The picture is the only file of the branch "sponsors", so main gets no commits
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sponsors
+
+jobs:
+  draw:
+    if: github.repository == 'Yet-Zio/yetCalc'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Draw the picture
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          python3 .github/scripts/sponsors.py "$RUNNER_TEMP/out/sponsors.svg"
+        env:
+          SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
+      - name: Replace the branch with the new picture
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b sponsors
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sponsors.svg
+          git commit -q -m "Update the sponsors"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" sponsors
+        env:
+          GH_TOKEN: ${{ github.token }}

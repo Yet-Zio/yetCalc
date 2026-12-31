@@ -2,6 +2,24 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Donation links and sponsors
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- GitHub Sponsors replaces Patreon in `FUNDING.yml`, the README and `DONATE.md`.
+- A daily workflow (`sponsors.yml`) draws the public monthly sponsors from $25 as `sponsors.svg` and puts it on the branch `sponsors`. The README shows
+  that picture, so new sponsors need no commit on `main`.
+
+**Checks**
+
+- Choosing and drawing were tested with made-up sponsors. The workflow itself has not run yet.
+
+**Notes**
+
+- The workflow needs the secret `SPONSORS_TOKEN`, and runs only from the default branch.
+
 ## 2026-12-31: Code name Full Bloom
 
 **Model:** Claude Opus 5.6
