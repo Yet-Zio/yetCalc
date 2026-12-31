@@ -11,6 +11,7 @@
 
     <LinearLayout
         android:id="@+id/floatingHeader"
+        android:contentDescription="@string/floating_toggle"
         android:layout_width="match_parent"
         android:layout_height="44dp"
         android:gravity="center_vertical"

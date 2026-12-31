@@ -7,7 +7,6 @@ import android.view.View
 import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.TextView
-import android.widget.TimePicker
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
@@ -19,7 +18,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.datepicker.MaterialDatePicker
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.timepicker.MaterialTimePicker
+import com.google.android.material.timepicker.TimeFormat
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.DateCalculator
@@ -149,23 +149,23 @@ class DateCalcActivity : CalcBaseActivity() {
         picker.show(supportFragmentManager, "DATE_CALC_PICKER")
     }
 
-    /** Time changes are committed only after the visible OK button is pressed. */
+    /** MaterialTimePicker supplies working hour/minute controls and visible OK/Cancel actions. */
     private fun pickTime(current: LocalDateTime, onPicked: (LocalDateTime) -> Unit) {
-        val picker = TimePicker(this).apply {
-            setIs24HourView(DateFormat.is24HourFormat(this@DateCalcActivity))
-            hour = current.hour
-            minute = current.minute
-        }
+        val format = if (DateFormat.is24HourFormat(this)) TimeFormat.CLOCK_24H else TimeFormat.CLOCK_12H
+        val picker = MaterialTimePicker.Builder()
+            .setTheme(R.style.TimePickerTheme)
+            .setTimeFormat(format)
+            .setInputMode(MaterialTimePicker.INPUT_MODE_KEYBOARD)
+            .setHour(current.hour)
+            .setMinute(current.minute)
+            .setTitleText(getString(R.string.date_choose_time))
+            .build()
 
-        MaterialAlertDialogBuilder(this, R.style.UnitConvDialogTheme)
-            .setTitle(R.string.date_choose_time)
-            .setView(picker)
-            .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(android.R.string.ok) { _, _ ->
-                onPicked(current.withHour(picker.hour).withMinute(picker.minute))
-                update()
-            }
-            .show()
+        picker.addOnPositiveButtonClickListener {
+            onPicked(current.withHour(picker.hour).withMinute(picker.minute))
+            update()
+        }
+        picker.show(supportFragmentManager, "DATE_CALC_TIME_PICKER")
     }
 
     private fun showSelectedTab(){

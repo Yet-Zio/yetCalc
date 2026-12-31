@@ -623,6 +623,7 @@
     <string name="floating_notification">Tap to close</string>
     <string name="floating_copy">Copy the result</string>
     <string name="floating_close">Close</string>
+    <string name="floating_toggle">Tap to show or hide calculator buttons; drag to move</string>
     <string name="floating_delete">Delete</string>
     <string name="floating_opacity">Opacity</string>
     <string name="ingredient">Ingredient</string>
