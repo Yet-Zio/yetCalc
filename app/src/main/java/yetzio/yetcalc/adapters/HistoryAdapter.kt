@@ -9,7 +9,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.models.HistoryItem
-import yetzio.yetcalc.component.groupThousands
+import yetzio.yetcalc.component.displayNumber
+import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.utils.setVibOnClick
 
 class HistoryAdapter(
@@ -61,7 +63,10 @@ class HistoryAdapter(
         init {
             itemView.setOnClickListener { if (selected.isNotEmpty()) select() }
             expView.setOnClickListener { selectOrUse("expression", expView) }
-            resView.setOnClickListener { selectOrUse("result", resView) }
+            resView.setOnClickListener {
+                val item = histList.getOrNull(bindingAdapterPosition) ?: return@setOnClickListener
+                selectOrUse("result", resView, item.result)
+            }
 
             for (view in listOf(itemView, expView, resView)) {
                 view.setOnLongClickListener {
@@ -74,7 +79,8 @@ class HistoryAdapter(
         fun bind(historyItem: HistoryItem, isSelected: Boolean) {
             timestampView.text = historyItem.timestamp
             expView.text = historyItem.expression
-            resView.text = groupThousands(historyItem.result)
+            val places = context.getDefSharedPrefs().getInt(SharedPrefs.DISPLAY_PRECISION_KEY, 6).coerceIn(3, 15)
+            resView.text = displayNumber(historyItem.result, places)
             itemView.isSelected = isSelected
             card.setBackgroundResource(if (isSelected) R.drawable.history_selected_bg else R.drawable.date_card_bg)
         }
@@ -84,13 +90,13 @@ class HistoryAdapter(
             toggleSelection(bindingAdapterPosition)
         }
 
-        private fun selectOrUse(key: String, view: MaterialTextView) {
+        private fun selectOrUse(key: String, view: MaterialTextView, rawValue: String = view.text.toString()) {
             if (selected.isNotEmpty()) {
                 select()
                 return
             }
             setVibOnClick(context.applicationContext)
-            context.setResult(Activity.RESULT_OK, Intent().putExtra(key, view.text.toString()))
+            context.setResult(Activity.RESULT_OK, Intent().putExtra(key, rawValue))
             context.finish()
         }
     }

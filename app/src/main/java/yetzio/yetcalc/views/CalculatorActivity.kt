@@ -390,6 +390,11 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (::inlineHistoryAdapter.isInitialized) inlineHistoryAdapter.refreshDisplay()
+    }
+
     override fun onPause() {
         super.onPause()
         val expression = textexpression.text.toString()
