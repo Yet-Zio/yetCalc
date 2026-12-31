@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.models.HistoryItem
+import yetzio.yetcalc.component.groupThousands
 import yetzio.yetcalc.utils.setVibOnClick
 
 class HistoryAdapter(
@@ -73,7 +74,7 @@ class HistoryAdapter(
         fun bind(historyItem: HistoryItem, isSelected: Boolean) {
             timestampView.text = historyItem.timestamp
             expView.text = historyItem.expression
-            resView.text = historyItem.result
+            resView.text = groupThousands(historyItem.result)
             itemView.isSelected = isSelected
             card.setBackgroundResource(if (isSelected) R.drawable.history_selected_bg else R.drawable.date_card_bg)
         }

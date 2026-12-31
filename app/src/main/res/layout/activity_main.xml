@@ -41,6 +41,40 @@
             android:layout_width="match_parent"
             android:fontFamily="@font/nunitosans"
             style="@style/CalcTextExp"/>
+        <LinearLayout
+            android:id="@+id/inlineHistoryPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <FrameLayout
+                android:id="@+id/historyResizeHandle"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:contentDescription="@string/history_resize"
+                android:clickable="true"
+                android:focusable="true">
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:paddingStart="8dp"
+                    android:text="@string/historybartext"
+                    android:textColor="?attr/calcTextDefaultColor"
+                    android:textSize="12sp" />
+                <View
+                    android:layout_width="42dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/drop_container_lines" />
+            </FrameLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/inlineHistoryList"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:clipToPadding="false"
+                android:overScrollMode="ifContentScrolls"
+                android:scrollbars="vertical" />
+        </LinearLayout>
     </LinearLayout>
 
     <yetzio.yetcalc.widget.KeypadLayout

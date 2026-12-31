@@ -7,6 +7,7 @@ import android.content.res.Configuration
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
+import android.view.MotionEvent
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.FrameLayout
@@ -19,16 +20,20 @@ import androidx.core.content.edit
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CalcResult
+import yetzio.yetcalc.component.groupThousands
 import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.loadSettings
 import yetzio.yetcalc.component.SharedPrefs
@@ -37,6 +42,7 @@ import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.enums.AngleMode
 import yetzio.yetcalc.enums.CalcMode
 import yetzio.yetcalc.models.CalcViewModel
+import yetzio.yetcalc.adapters.InlineHistoryAdapter
 import yetzio.yetcalc.utils.getScreenOrientation
 import yetzio.yetcalc.utils.hideLayoutWithAnimationF
 import yetzio.yetcalc.utils.setVibOnClick
@@ -57,6 +63,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     private lateinit var textexpression: CalcText
     private lateinit var textres: MaterialTextView
+    private lateinit var inlineHistoryList: RecyclerView
+    private lateinit var inlineHistoryAdapter: InlineHistoryAdapter
     private var result: String = ""
     private val resultLoader = ResultLoader(mCoroutineScope){ Calc.evaluate(it) }
 
@@ -181,6 +189,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         textres = findViewById(R.id.textres)
         setupDisplay(textexpression, textres)
+        setupInlineHistory()
 
         if(getScreenOrientation(applicationContext) == Configuration.ORIENTATION_PORTRAIT){
             dropContainer = findViewById(R.id.dropContainer)
@@ -329,6 +338,55 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 startActivity(setIntent)
             }
         })
+    }
+
+
+    private fun setupInlineHistory() {
+        inlineHistoryList = findViewById(R.id.inlineHistoryList)
+        inlineHistoryList.layoutManager = LinearLayoutManager(this)
+        inlineHistoryAdapter = InlineHistoryAdapter { expression ->
+            addExpression(expression)
+            evaluate_expr()
+        }
+        inlineHistoryList.adapter = inlineHistoryAdapter
+        inlineHistoryList.isNestedScrollingEnabled = false
+
+        Calc.m_history.histViewModel?.histArrList?.observe(this) {
+            inlineHistoryAdapter.show(it)
+            inlineHistoryList.scrollToPosition(0)
+        }
+        Calc.m_history.histViewModel?.listCount?.observe(this) {
+            Calc.m_history.histViewModel?.histArrList?.value = Calc.m_history.getHistoryItems()
+        }
+        Calc.m_history.histViewModel?.histArrList?.value = Calc.m_history.getHistoryItems()
+
+        val handle = findViewById<View>(R.id.historyResizeHandle)
+        val stops = listOf(48, 72, 108, 144).map { (it * resources.displayMetrics.density).toInt() }
+        var startY = 0f
+        var startHeight = inlineHistoryList.layoutParams.height
+        handle.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    startY = event.rawY
+                    startHeight = inlineHistoryList.layoutParams.height
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    val lp = inlineHistoryList.layoutParams
+                    lp.height = (startHeight + (startY - event.rawY).toInt())
+                        .coerceIn(stops.first(), stops.last())
+                    inlineHistoryList.layoutParams = lp
+                    true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    val lp = inlineHistoryList.layoutParams
+                    lp.height = stops.minByOrNull { kotlin.math.abs(it - lp.height) } ?: startHeight
+                    inlineHistoryList.layoutParams = lp
+                    true
+                }
+                else -> true
+            }
+        }
     }
 
     override fun onPause() {
@@ -531,7 +589,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private fun evaluate_expr(){
         resultLoader.load(textexpression.text.toString()){ res ->
             // Unfinished input is usually invalid, errors are only shown on =
-            textres.text = (res as? CalcResult.Value)?.text ?: ""
+            textres.text = (res as? CalcResult.Value)?.text?.let(::groupThousands) ?: ""
             result = textres.text.toString()
         }
     }
@@ -719,7 +777,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         val showFraction = preferences.getBoolean(SharedPrefs.SHOWFRACTIONKEY, true)
 
         textexpression.setText(resultText)
-        textres.text = if(showFraction) res.fraction ?: "" else ""
+        textres.text = if (showFraction) res.fraction?.let(::groupThousands) ?: groupThousands(resultText) else groupThousands(resultText)
         textexpression.setSelection(textexpression.text!!.length)
 
         val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTRES, true)
@@ -1278,5 +1336,11 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 evaluate_expr()
             }
         }
+    }
+    override fun onDestroy() {
+        resultLoader.dispose()
+        mCoroutineScope.cancel()
+        IOCoroutineScope.cancel()
+        super.onDestroy()
     }
 }
