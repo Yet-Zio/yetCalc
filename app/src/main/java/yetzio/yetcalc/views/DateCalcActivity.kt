@@ -139,6 +139,8 @@ class DateCalcActivity : CalcBaseActivity() {
         val picker = MaterialDatePicker.Builder.datePicker()
             .setTheme(R.style.DatePickerTheme)
             .setSelection(selection)
+            .setPositiveButtonText(R.string.date_save)
+            .setNegativeButtonText(android.R.string.cancel)
             .build()
 
         picker.addOnPositiveButtonClickListener { selected ->
@@ -159,6 +161,8 @@ class DateCalcActivity : CalcBaseActivity() {
             .setHour(current.hour)
             .setMinute(current.minute)
             .setTitleText(getString(R.string.date_choose_time))
+            .setPositiveButtonText(R.string.date_save)
+            .setNegativeButtonText(android.R.string.cancel)
             .build()
 
         picker.addOnPositiveButtonClickListener {
