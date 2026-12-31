@@ -2,6 +2,29 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: New calculation engine and equations
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The calculator uses its own engine (`engine/`) instead of a library. It keeps fractions exact, calculates everything else with 10 to 300 digits
+  (setting Precision), solves equations, systems and inequalities, and simplifies, factors, derives and integrates formulas.
+- The keys of the function modes are data now (`component/KeyMode.kt`), and there are 17 modes instead of 9. They have mathematical symbols.
+- Long press on = types an equals sign. Solutions open in a sheet (`dialogs/SolutionsSheet.kt`).
+- AboutLibraries is up to date and only used as a build plugin. `LibrariesFragment` shows its list, so `android.newDsl=false` is gone.
+- Release builds are shrunk with R8, without obfuscation: 4.4 MB instead of 17.4 MB (unsigned APK).
+- Removed the settings for rounding and strings that nothing used anymore.
+
+**Checks**
+
+- Unit tests with known values for all functions, debug and release builds. The shrunk release build ran on an Android 15 emulator.
+
+**Good to know**
+
+- -2^2 is -4 now. A negative result gets brackets when it is continued with a power.
+- EvalEx reads annotations of the programmer operators at runtime, so they need their rules in `proguard-rules.pro`.
+
 ## 2026-12-31: Sign key, programmer history and text size
 
 **Model:** Claude Opus 5.6

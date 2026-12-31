@@ -28,7 +28,7 @@ class CalcResultTest {
         assertEquals(CalcResult.Error.INVALID, calc.evaluate("5+"))
         assertEquals(CalcResult.Error.INVALID, calc.evaluate("5/("))
         assertEquals(CalcResult.Error.UNDEFINED, calc.evaluate("ln(-1)"))
-        assertEquals(CalcResult.Error.TOO_LARGE, calc.evaluate("9^9999"))
+        assertEquals(CalcResult.Error.TOO_LARGE, calc.evaluate("9^999999999"))
     }
 
     @Test

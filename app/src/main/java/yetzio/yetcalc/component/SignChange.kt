@@ -3,7 +3,7 @@ package yetzio.yetcalc.component
 /** The [text] after a sign change and the place of the [cursor] in it. */
 data class SignChange(val text: String, val cursor: Int)
 
-// What the root keys add
+// Roots that were typed as a power
 private val ROOTS = listOf("^(1/2)", "^(1/3)")
 
 /**
@@ -12,21 +12,19 @@ private val ROOTS = listOf("^(1/2)", "^(1/3)")
  */
 internal fun changeSign(expr: String, cursor: Int): SignChange {
     val end = cursor.coerceIn(0, expr.length)
-    var hasRoot = false
     var start = end
 
     while (start > 0) {
         val c = expr[start - 1]
         start = when {
             c == ')' || c == ']' -> openingBracket(expr, start - 1)
-            c.isLetterOrDigit() || c in " ._!%" -> start - 1
+            // |5| belongs together
+            c == '|' -> maxOf(expr.lastIndexOf('|', start - 2), 0)
+            c.isLetterOrDigit() || c in " ._!%√∛∜∫∂∑∏∆∇∞⁰¹²³⁴⁵⁶⁷⁸⁹" -> start - 1
             // The sign in 1.5E-7 is a part of the number
             c in "+-" && isExponentSign(expr, start - 1) -> start - 1
             // The sign belongs in front of the whole root
-            c == '^' && ROOTS.any { expr.startsWith(it, start - 1) && end >= start - 1 + it.length } -> {
-                hasRoot = true
-                start - 1
-            }
+            c == '^' && ROOTS.any { expr.startsWith(it, start - 1) && end >= start - 1 + it.length } -> start - 1
             else -> break
         }
     }
@@ -36,11 +34,7 @@ internal fun changeSign(expr: String, cursor: Int): SignChange {
     val signAt = expr.lastIndexOf(sign ?: ' ', start - 1)
 
     return when {
-        sign != '+' && sign != '-' -> {
-            // -9^(1/2) would be the root of -9
-            if (hasRoot) SignChange("${expr.substring(0, start)}-(${expr.substring(start, end)})${expr.substring(end)}", end + 3)
-            else SignChange(expr.replaceRange(start, start, "-"), end + 1)
-        }
+        sign != '+' && sign != '-' -> SignChange(expr.replaceRange(start, start, "-"), end + 1)
         sign == '-' && !isOperator(expr, signAt) -> SignChange(expr.removeRange(signAt, signAt + 1), end - 1)
         else -> SignChange(expr.replaceRange(signAt, signAt + 1, if (sign == '+') "-" else "+"), end)
     }

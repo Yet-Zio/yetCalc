@@ -27,7 +27,6 @@
     <string name="dividetext" translatable="false">÷</string>
     <string name="mulop" translatable="false">×</string>
     <string name="sqroot" translatable="false">√</string>
-    <string name="sqrootval" translatable="false">^(1/2)</string>
     <string name="numberfour" translatable="false">4</string>
     <string name="numberfive" translatable="false">5</string>
     <string name="numbersix" translatable="false">6</string>
@@ -57,129 +56,12 @@
     <string name="text_res">textres</string>
     <string name="mode_text">calcmode</string>
     <string name="angle_mode_text">anglemode</string>
-    <string name="squaretext" translatable="false">x\u00B2</string>
-    <string name="cosectext" translatable="false">csc</string>
-    <string name="sectext" translatable="false">sec</string>
-    <string name="cottext" translatable="false">cot</string>
-    <string name="eraisedtext" translatable="false">e\u02E3</string>
-    <string name="tenraisedtext" translatable="false">10\u02E3</string>
-    <string name="square_func" translatable="false">^2</string>
     <string name="rad_func" translatable="false">rad(</string>
     <string name="deg_func" translatable="false">deg(</string>
-    <string name="sine_func" translatable="false">sin(</string>
-    <string name="cosine_func" translatable="false">cos(</string>
-    <string name="cosec_func" translatable="false">csc(</string>
-    <string name="sec_func" translatable="false">sec(</string>
-    <string name="tan_func" translatable="false">tan(</string>
-    <string name="cot_func" translatable="false">cot(</string>
-    <string name="eraised_func" translatable="false">e^</string>
-    <string name="naturallog_func" translatable="false">ln(</string>
-    <string name="commonlog_func" translatable="false">log10(</string>
-    <string name="tenraised_func" translatable="false">10^</string>
-    <string name="mx_parser_init" translatable="false">mxparse</string>
-    <string name="eulermascheroni" translatable="false">γ</string>
-    <string name="eulermascheroni_text" translatable="false">[gam]</string>
     <string name="degreetext" translatable="false">DEG</string>
-    <string name="modulustext" translatable="false">|x|</string>
-    <string name="invsintext" translatable="false">sin⁻¹</string>
-    <string name="invcostext" translatable="false">cos⁻¹</string>
-    <string name="invtantext" translatable="false">tan⁻¹</string>
-    <string name="invcosectext" translatable="false">csc⁻¹</string>
-    <string name="invsectext" translatable="false">sec⁻¹</string>
-    <string name="invcottext" translatable="false">cot⁻¹</string>
-    <string name="abs_func" translatable="false">abs(</string>
-    <string name="invsin_func" translatable="false">arcsin(</string>
-    <string name="invcos_func" translatable="false">arccos(</string>
-    <string name="invtan_func" translatable="false">arctan(</string>
-    <string name="invcsc_func" translatable="false">arccsc(</string>
-    <string name="invsec_func" translatable="false">arcsec(</string>
-    <string name="invcot_func" translatable="false">arccot(</string>
-    <string name="signum_text" translatable="false">sgn</string>
-    <string name="sinhtext" translatable="false">sinh</string>
-    <string name="coshtext" translatable="false">cosh</string>
-    <string name="tanhtext" translatable="false">tanh</string>
-    <string name="cschtext" translatable="false">csch</string>
-    <string name="sechtext" translatable="false">sech</string>
-    <string name="cothtext" translatable="false">coth</string>
-    <string name="signum_func" translatable="false">sgn(</string>
-    <string name="sinh_func" translatable="false">sinh(</string>
-    <string name="cosh_func" translatable="false">cosh(</string>
-    <string name="tanh_func" translatable="false">tanh(</string>
-    <string name="csch_func" translatable="false">csch(</string>
-    <string name="sech_func" translatable="false">sech(</string>
-    <string name="coth_func" translatable="false">coth(</string>
-    <string name="sinc_text" translatable="false">sinc</string>
-    <string name="invsinhtext" translatable="false">sinh⁻¹</string>
-    <string name="invcoshtext" translatable="false">cosh⁻¹</string>
-    <string name="invtanhtext" translatable="false">tanh⁻¹</string>
-    <string name="invcosechtext" translatable="false">csch⁻¹</string>
-    <string name="invsechtext" translatable="false">sech⁻¹</string>
-    <string name="invcothtext" translatable="false">coth⁻¹</string>
-    <string name="sinc_func" translatable="false">sinc(</string>
-    <string name="invsinh_func" translatable="false">arcsinh(</string>
-    <string name="invcosh_func" translatable="false">arccosh(</string>
-    <string name="invtanh_func" translatable="false">arctanh(</string>
-    <string name="invcsch_func" translatable="false">arccsch(</string>
-    <string name="invsech_func" translatable="false">arcsech(</string>
-    <string name="invcoth_func" translatable="false">arccoth(</string>
     <string name="gradtext" translatable="false">grad(θ)</string>
     <string name="grad_func" translatable="false">grad(</string>
     <string name="goldenratio" translatable="false">ϕ</string>
-    <string name="goldenratio_text" translatable="false">[phi]</string>
-    <string name="ncr_text" translatable="false">nCr</string>
-    <string name="plancksconst" translatable="false">h</string>
-    <string name="speedoflight" translatable="false">c</string>
-    <string name="parabolicconst" translatable="false">P</string>
-    <string name="boltzmannconst" translatable="false">k</string>
-    <string name="integraltext" translatable="false">∫</string>
-    <string name="derivativetext" translatable="false">∂</string>
-    <string name="leftdertext" translatable="false">∂-</string>
-    <string name="rightdertext" translatable="false">∂+</string>
-    <string name="nthdertext" translatable="false">∂n</string>
-    <string name="fwd_difftext" translatable="false">∆</string>
-    <string name="npr_text" translatable="false">nPr</string>
-    <string name="viswanathconst" translatable="false">K</string>
-    <string name="backdifftext" translatable="false">∇</string>
-    <string name="eqsolvtext" translatable="false">sol</string>
-    <string name="stirlingnumonetext" translatable="false">Stirl1</string>
-    <string name="strlingnumtwotext" translatable="false">Stirl2</string>
-    <string name="berntext" translatable="false">Bern</string>
-    <string name="worptext" translatable="false">Worp</string>
-    <string name="kdelta_text" translatable="false">KDelta</string>
-    <string name="plasticconst" translatable="false">ρ</string>
-    <string name="sigmatext" translatable="false">∑</string>
-    <string name="prodtext" translatable="false">∏</string>
-    <string name="avgtext" translatable="false">avg</string>
-    <string name="varitext" translatable="false">vari</string>
-    <string name="stditext" translatable="false">stdi</string>
-    <string name="meantext" translatable="false">mean</string>
-    <string name="npr_func" translatable="false">nPr(n, r)</string>
-    <string name="boltzmannconstnum" translatable="false">1.380648509796223E-23</string>
-    <string name="ncr_func" translatable="false">nCr(n,r)</string>
-    <string name="kdelta_func" translatable="false">KDelta(i, j)</string>
-    <string name="integralfunc" translatable="false">int(expr, arg, from, to)</string>
-    <string name="backward_difffunc" translatable="false"><![CDATA[difb(expr, arg, <delta>)]]></string>
-    <string name="sigma_func" translatable="false"><![CDATA[sum(i, from, to, expr, <by>)]]></string>
-    <string name="derfunc" translatable="false"><![CDATA[der(expr, arg, <point>)]]></string>
-    <string name="eqsolvefunc" translatable="false">solve(expr, arg, from, to)</string>
-    <string name="prod_func" translatable="false"><![CDATA[prod(i, from, to, expr, <by>)]]></string>
-    <string name="stirlingnumfunc" translatable="false">Stirl1(n, k)</string>
-    <string name="avg_func" translatable="false"><![CDATA[avg(i, from, to, expr, <by>)]]></string>
-    <string name="nderfunc" translatable="false">dern(expr, n, arg)</string>
-    <string name="bernfunc" translatable="false">Bern(m,n)</string>
-    <string name="vari_func" translatable="false"><![CDATA[vari(i, from, to, expr, <by>)]]></string>
-    <string name="fwd_func" translatable="false"><![CDATA[diff(expr, arg, <delta>)]]></string>
-    <string name="worpfunc" translatable="false">Worp(n, k)</string>
-    <string name="stdi_func" translatable="false"><![CDATA[stdi(i, from, to, expr, <by>)]]></string>
-    <string name="leftderfunc" translatable="false"><![CDATA[der-(expr, arg, <point>)]]></string>
-    <string name="rightderfunc" translatable="false"><![CDATA[der+(expr, arg, <point>)]]></string>
-    <string name="stirlingnum2func" translatable="false">Stirl2(n, k)</string>
-    <string name="mean_func" translatable="false">mean(a1, …, an)</string>
-    <string name="parabolicconstant" translatable="false">[P2]</string>
-    <string name="lightspeed" translatable="false">2.99792458E8</string>
-    <string name="plancksconstant" translatable="false">[hP]</string>
-    <string name="viswanathconstant" translatable="false">[K.]</string>
-    <string name="plasticconstant" translatable="false">[PN]</string>
     <string name="commachar" translatable="false">,</string>
     <string name="spacetext">space</string>
     <string name="spacechar" translatable="false">" "</string>
@@ -187,25 +69,7 @@
     <string name="specialsym" translatable="false">=,θ,α,β</string>
     <string name="deftext" translatable="false">x</string>
     <string name="drop_downarr" translatable="false">▼</string>
-    <string name="modulotext" translatable="false">#(mod)</string>
-    <string name="cuberoottext" translatable="false">³√</string>
-    <string name="cuberootval" translatable="false">^(1/3)</string>
-    <string name="fourthroottext" translatable="false">⁴√</string>
-    <string name="fourthrootval" translatable="false">^(1/4)</string>
-    <string name="powertower" translatable="false">^^</string>
-    <string name="moduloop" translatable="false">#</string>
 
-    <string-array name="calcmode_array">
-        <item>1ST</item>
-        <item>2ND</item>
-        <item>3RD</item>
-        <item>4TH</item>
-        <item>5TH</item>
-        <item>6TH</item>
-        <item>7TH</item>
-        <item>8TH</item>
-        <item>9TH</item>
-    </string-array>
     <string name="action_settings">Settings</string>
     <string name="historybartext">History</string>
     <string name="settingsmenu">Settings</string>
@@ -257,22 +121,6 @@
     <string name="add" translatable="false">Add</string>
     <string name="subtract" translatable="false">Subtract</string>
     <string name="datetext" translatable="false">Date</string>
-    <string name="erf" translatable="false">erf</string>
-    <string name="erfc" translatable="false">erfc</string>
-    <string name="erfInv" translatable="false">erf⁻¹</string>
-    <string name="erfcInv" translatable="false">erfc⁻¹</string>
-    <string name="gamma" translatable="false">Γ</string>
-    <string name="sgngamma" translatable="false">sgnΓ</string>
-    <string name="loggamma" translatable="false">lnΓ</string>
-    <string name="digamma" translatable="false">ψ</string>
-    <string name="gamma_func" translatable="false">Gamma(</string>
-    <string name="loggamma_func" translatable="false">logGamma(</string>
-    <string name="erf_func" translatable="false">erf(</string>
-    <string name="erfc_func" translatable="false">erfc(</string>
-    <string name="digamma_func" translatable="false">diGamma(</string>
-    <string name="erfInv_func" translatable="false">erfInv(</string>
-    <string name="erfcInv_func" translatable="false">erfcInv(</string>
-    <string name="sgngamma_func" translatable="false">sgnGamma(</string>
     <string name="lambwzero_func" translatable="false">LambW0(</string>
     <string name="lambwnegone_func" translatable="false">LambW1(</string>
     <string name="key_theme">chosenTheme</string>
@@ -1118,10 +966,6 @@
     <string name="calculator">Calculator</string>
     <string name="programmer">Programmer</string>
 
-    <string name="defaultprectext" translatable="false">1.00000000000001</string>
-    <string name="secondprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000001</string>
-    <string name="thirdprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
-    <string name="fourthprectext" translatable="false">1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
     <string name="back_nin_naction">Northern\nLights</string>
 
     <!-- prefs -->
@@ -1146,11 +990,7 @@
     <string name="systemfonttitle">Use System Font</string>
     <string name="systemfontsubtext">System font will be used for expressions instead of the default font</string>
 
-    <string name="almostintrtitle">Almost Integer Rounding</string>
-    <string name="almostintrsubtext">A number is rounded to the nearest integer if it is close enough to an integer</string>
 
-    <string name="canonicalrtitle">Canonical Rounding</string>
-    <string name="canonicalrsubtext">Solves precision problems like 0.1 + 0.2. Enabling this might cause losing precision in really small numbers</string>
 
     <string name="disablescinotrtitle">Disable Scientific Notation</string>
     <string name="disablescinotrsubtext">If toggled, calculation results are never converted into scientific notation</string>
@@ -1178,6 +1018,39 @@
     <string name="error_too_large">Result is too large</string>
     <string name="error_undefined">Undefined result</string>
     <string name="error_invalid_expression">Invalid expression</string>
+    <string name="library_website">Website</string>
+    <string name="search_hint">Search</string>
+    <string name="solutions_title">Solutions</string>
+    <string name="solutions_more">There can be more solutions than these.</string>
+    <string name="solutions_hint">Tap a solution to continue with it.</string>
+
+    <!-- What the modes of the function keys are for, keep these short -->
+    <string name="keys_basic">Basic</string>
+    <string name="keys_powers">Powers</string>
+    <string name="keys_inverse">Inverse</string>
+    <string name="keys_hyperbolic">Hyperbolic</string>
+    <string name="keys_inverse_hyperbolic">Inverse hyperbolic</string>
+    <string name="keys_calculus">Calculus</string>
+    <string name="keys_solving">Solving, sequences</string>
+    <string name="keys_series">Series</string>
+    <string name="keys_gamma">Gamma, error function</string>
+    <string name="keys_algebra">Equations</string>
+    <string name="keys_whole_numbers">Whole numbers</string>
+    <string name="keys_rounding">Rounding, logic</string>
+    <string name="keys_statistics">Statistics</string>
+    <string name="keys_probability">Probability</string>
+    <string name="keys_special">Special functions</string>
+    <string name="keys_physics">Physics</string>
+    <string name="keys_more">Logarithms, money</string>
+
+    <plurals name="precision_digits">
+        <item quantity="one">%d digit</item>
+        <item quantity="other">%d digits</item>
+    </plurals>
+
+    <string name="error_too_slow">This takes too long to calculate</string>
+    <string name="error_no_solution">No solution found</string>
+    <string name="error_always_true">True for all numbers</string>
 
     <string name="date_mode">Date &amp; time</string>
     <string name="date_difference">Difference</string>
@@ -1289,7 +1162,7 @@
     <string name="generalsubtext">Adjust the app according to your needs</string>
 
     <string name="calculatortitle">Calculator</string>
-    <string name="calculatorsubtext">Rounding, precision, date format</string>
+    <string name="calculatorsubtext">Precision, results, date format</string>
 
     <string name="unitconvtitle">Unit Converter</string>
     <string name="unitconvsubtext">Recently used group, units and unit groups</string>

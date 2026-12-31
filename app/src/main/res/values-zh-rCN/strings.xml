@@ -866,10 +866,6 @@
     <string name="precisionsubtext">选一个用于计算的最大小数位</string>
     <string name="leftjustifytitle">结果向左对齐</string>
     <string name="leftjustifysubtext">计算结果无论数值大小均向左对齐, 然后按下任意键回到右对齐</string>
-    <string name="almostintrtitle">自动取整</string>
-    <string name="almostintrsubtext">当数值足够靠近时自动取最近的整数值</string>
-    <string name="canonicalrtitle">标准舍入</string>
-    <string name="canonicalrsubtext">解决类似于0.1+0.2≠0.3的问题. 启用该选项可能会导致计算细小数值时丢失精确度的问题</string>
     <string name="datehisttitle">历史日期格式</string>
     <string name="datehistrsubtext">选择历史记录中显示的日期格式</string>
     <string name="prefmodetitle">默认模式</string>
@@ -912,24 +908,6 @@
     <string name="point_text" translatable="false"></string>
     <string name="equalop" translatable="false"></string>
     <string name="radiantext" translatable="false"></string>
-    <string name="invsintext" translatable="false"></string>
-    <string name="invcostext" translatable="false"></string>
-    <string name="invtan_func" translatable="false"></string>
-    <string name="invcsc_func" translatable="false"></string>
-    <string name="invsec_func" translatable="false"></string>
-    <string name="derivativetext" translatable="false"></string>
-    <string name="leftdertext" translatable="false"></string>
-    <string name="rightdertext" translatable="false"></string>
-    <string name="nthdertext" translatable="false"></string>
-    <string name="eqsolvefunc" translatable="false"></string>
-    <string name="prod_func" translatable="false"></string>
-    <string name="stirlingnumfunc" translatable="false"></string>
-    <string name="avg_func" translatable="false"></string>
-    <string name="nderfunc" translatable="false"></string>
-    <string name="bernfunc" translatable="false"></string>
-    <string name="vari_func" translatable="false"></string>
-    <string name="fwd_func" translatable="false"></string>
-    <string name="loggamma_func" translatable="false"></string>
     <string name="backspacebt_text" translatable="false"></string>
     <string name="percent_bttext" translatable="false"></string>
     <string name="pi_symbol" translatable="false"></string>
@@ -944,7 +922,6 @@
     <string name="dividetext" translatable="false"></string>
     <string name="mulop" translatable="false"></string>
     <string name="sqroot" translatable="false"></string>
-    <string name="sqrootval" translatable="false"></string>
     <string name="numberfour" translatable="false"></string>
     <string name="numberfive" translatable="false"></string>
     <string name="numbersix" translatable="false"></string>
@@ -966,125 +943,18 @@
     <string name="zero_text" translatable="false"></string>
     <string name="doublezero_text" translatable="false"></string>
     <string name="text_res"></string>
-    <string name="squaretext" translatable="false"></string>
-    <string name="cosectext" translatable="false"></string>
-    <string name="sectext" translatable="false"></string>
-    <string name="cottext" translatable="false"></string>
-    <string name="eraisedtext" translatable="false"></string>
-    <string name="tenraisedtext" translatable="false"></string>
-    <string name="square_func" translatable="false"></string>
     <string name="rad_func" translatable="false"></string>
     <string name="deg_func" translatable="false"></string>
-    <string name="sine_func" translatable="false"></string>
-    <string name="cosine_func" translatable="false"></string>
-    <string name="cosec_func" translatable="false"></string>
-    <string name="sec_func" translatable="false"></string>
-    <string name="tan_func" translatable="false"></string>
-    <string name="cot_func" translatable="false"></string>
-    <string name="eraised_func" translatable="false"></string>
-    <string name="naturallog_func" translatable="false"></string>
-    <string name="commonlog_func" translatable="false"></string>
-    <string name="tenraised_func" translatable="false"></string>
-    <string name="mx_parser_init" translatable="false"></string>
-    <string name="eulermascheroni" translatable="false"></string>
-    <string name="eulermascheroni_text" translatable="false"></string>
     <string name="degreetext" translatable="false"></string>
-    <string name="modulustext" translatable="false"></string>
-    <string name="invtantext" translatable="false"></string>
-    <string name="invcosectext" translatable="false"></string>
-    <string name="invsectext" translatable="false"></string>
-    <string name="invcottext" translatable="false"></string>
-    <string name="abs_func" translatable="false"></string>
-    <string name="invsin_func" translatable="false"></string>
-    <string name="invcos_func" translatable="false"></string>
-    <string name="invcot_func" translatable="false"></string>
-    <string name="signum_text" translatable="false"></string>
-    <string name="sinhtext" translatable="false"></string>
-    <string name="coshtext" translatable="false"></string>
-    <string name="tanhtext" translatable="false"></string>
-    <string name="cschtext" translatable="false"></string>
-    <string name="sechtext" translatable="false"></string>
-    <string name="cothtext" translatable="false"></string>
-    <string name="signum_func" translatable="false"></string>
-    <string name="sinh_func" translatable="false"></string>
-    <string name="cosh_func" translatable="false"></string>
-    <string name="tanh_func" translatable="false"></string>
-    <string name="csch_func" translatable="false"></string>
-    <string name="sech_func" translatable="false"></string>
-    <string name="coth_func" translatable="false"></string>
-    <string name="sinc_text" translatable="false"></string>
-    <string name="invsinhtext" translatable="false"></string>
-    <string name="invcoshtext" translatable="false"></string>
-    <string name="invtanhtext" translatable="false"></string>
-    <string name="invcosechtext" translatable="false"></string>
-    <string name="invsechtext" translatable="false"></string>
-    <string name="invcothtext" translatable="false"></string>
-    <string name="sinc_func" translatable="false"></string>
-    <string name="invsinh_func" translatable="false"></string>
-    <string name="invcosh_func" translatable="false"></string>
-    <string name="invtanh_func" translatable="false"></string>
-    <string name="invcsch_func" translatable="false"></string>
-    <string name="invsech_func" translatable="false"></string>
-    <string name="invcoth_func" translatable="false"></string>
     <string name="gradtext" translatable="false"></string>
     <string name="grad_func" translatable="false"></string>
     <string name="goldenratio" translatable="false"></string>
-    <string name="goldenratio_text" translatable="false"></string>
-    <string name="ncr_text" translatable="false"></string>
-    <string name="plancksconst" translatable="false"></string>
-    <string name="speedoflight" translatable="false"></string>
-    <string name="parabolicconst" translatable="false"></string>
-    <string name="boltzmannconst" translatable="false"></string>
-    <string name="integraltext" translatable="false"></string>
-    <string name="fwd_difftext" translatable="false"></string>
-    <string name="npr_text" translatable="false"></string>
-    <string name="viswanathconst" translatable="false"></string>
-    <string name="backdifftext" translatable="false"></string>
-    <string name="eqsolvtext" translatable="false"></string>
-    <string name="stirlingnumonetext" translatable="false"></string>
-    <string name="strlingnumtwotext" translatable="false"></string>
-    <string name="berntext" translatable="false"></string>
-    <string name="worptext" translatable="false"></string>
-    <string name="kdelta_text" translatable="false"></string>
-    <string name="plasticconst" translatable="false"></string>
-    <string name="sigmatext" translatable="false"></string>
-    <string name="prodtext" translatable="false"></string>
-    <string name="avgtext" translatable="false"></string>
-    <string name="varitext" translatable="false"></string>
-    <string name="stditext" translatable="false"></string>
-    <string name="meantext" translatable="false"></string>
-    <string name="npr_func" translatable="false"></string>
-    <string name="boltzmannconstnum" translatable="false"></string>
-    <string name="ncr_func" translatable="false"></string>
-    <string name="kdelta_func" translatable="false"></string>
-    <string name="integralfunc" translatable="false"></string>
-    <string name="backward_difffunc" translatable="false"></string>
-    <string name="sigma_func" translatable="false"></string>
-    <string name="derfunc" translatable="false"></string>
-    <string name="worpfunc" translatable="false"></string>
-    <string name="stdi_func" translatable="false"></string>
-    <string name="leftderfunc" translatable="false"></string>
-    <string name="rightderfunc" translatable="false"></string>
-    <string name="stirlingnum2func" translatable="false"></string>
-    <string name="mean_func" translatable="false"></string>
-    <string name="parabolicconstant" translatable="false"></string>
-    <string name="lightspeed" translatable="false"></string>
-    <string name="plancksconstant" translatable="false"></string>
-    <string name="viswanathconstant" translatable="false"></string>
-    <string name="plasticconstant" translatable="false"></string>
     <string name="commachar" translatable="false"></string>
     <string name="spacechar" translatable="false"></string>
     <string name="alphabets" translatable="false"></string>
     <string name="specialsym" translatable="false"></string>
     <string name="deftext" translatable="false"></string>
     <string name="drop_downarr" translatable="false"></string>
-    <string name="modulotext" translatable="false"></string>
-    <string name="cuberoottext" translatable="false"></string>
-    <string name="cuberootval" translatable="false"></string>
-    <string name="fourthroottext" translatable="false"></string>
-    <string name="fourthrootval" translatable="false"></string>
-    <string name="powertower" translatable="false"></string>
-    <string name="moduloop" translatable="false"></string>
     <string name="lshstr" translatable="false"></string>
     <string name="rshstr" translatable="false"></string>
     <string name="ANDstr" translatable="false"></string>
@@ -1117,29 +987,10 @@
     <string name="add" translatable="false"></string>
     <string name="subtract" translatable="false"></string>
     <string name="datetext" translatable="false"></string>
-    <string name="erf" translatable="false"></string>
-    <string name="erfc" translatable="false"></string>
-    <string name="erfInv" translatable="false"></string>
-    <string name="erfcInv" translatable="false"></string>
-    <string name="gamma" translatable="false"></string>
-    <string name="sgngamma" translatable="false"></string>
-    <string name="loggamma" translatable="false"></string>
-    <string name="digamma" translatable="false"></string>
-    <string name="gamma_func" translatable="false"></string>
-    <string name="erf_func" translatable="false"></string>
-    <string name="erfc_func" translatable="false"></string>
-    <string name="digamma_func" translatable="false"></string>
-    <string name="erfInv_func" translatable="false"></string>
-    <string name="erfcInv_func" translatable="false"></string>
-    <string name="sgngamma_func" translatable="false"></string>
     <string name="lambwzero_func" translatable="false"></string>
     <string name="lambwnegone_func" translatable="false"></string>
     <string name="lambertzerotext" translatable="false"></string>
     <string name="default_basecurrency" translatable="false"></string>
     <string name="default_convcurrency" translatable="false"></string>
     <string name="default_vartext" translatable="false"></string>
-    <string name="defaultprectext" translatable="false"></string>
-    <string name="secondprectext" translatable="false"></string>
-    <string name="thirdprectext" translatable="false"></string>
-    <string name="fourthprectext" translatable="false"></string>
 </resources>

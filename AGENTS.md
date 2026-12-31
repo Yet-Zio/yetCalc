@@ -16,7 +16,8 @@ Single module, `:app`, package `yetzio.yetcalc`. Under `app/src/main/java/yetzio
 
 | Path | Contents |
 | --- | --- |
-| `component/` | `Calculator` (mXparser), `ProgrammerCalculator` (EvalEx), `UnitConv`, history, preference keys (`SharedPrefs.kt`) |
+| `engine/` | The calculation engine, plain Kotlin without Android: parser, evaluator, equations, derivatives and integrals |
+| `component/` | `Calculator` (uses the engine), `ProgrammerCalculator` (EvalEx), `UnitConv`, history, preference keys (`SharedPrefs.kt`) |
 | `views/` | Activities; `views/fragments/` has one fragment per converter group, `views/preferences/` the settings screens |
 | `config/` | `CalcBaseActivity` (theme setup), shortcuts, activity tracking |
 | `widget/` | Custom views and preferences |
@@ -40,27 +41,22 @@ release variant.
 
 ## Rules for dependencies
 
-**Do not upgrade these:**
-
-| Dependency | Pinned to | Why |
-| --- | --- | --- |
-| `org.mariuszgromada.math:MathParser.org-mXparser` | `4.4.3` | Later major versions are not under a FOSS licence, which would remove the app from F-Droid |
-| AboutLibraries (libraries **and** Gradle plugin) | `11.3.0-rc02` | Newer versions do not generate the `R.raw.aboutlibraries` JSON that `YetLibsActivity.fixIncorrectLicenseNotes()` reads and corrects |
-
-For everything else:
+Nothing is pinned.
 
 - Use stable releases only. No alpha, beta or RC versions.
 - Only add libraries with a FOSS licence. No trackers, ads, analytics or Google Play Services.
 - Upgrade AGP, Gradle and Kotlin together. Before raising AGP or Gradle, check that F-Droid can build that pair. Good
   evidence is an app whose latest build in [fdroiddata](https://gitlab.com/fdroid/fdroiddata) already uses it.
 - AGP 9 compiles Kotlin itself. Do not apply `org.jetbrains.kotlin.android` in `app/build.gradle.kts`.
-- Keep `android.newDsl=false` in `gradle.properties`. The pinned AboutLibraries plugin needs the legacy variant API, and
-  without it `R.raw.aboutlibraries` is not generated. AGP 10 removes this option, so stay on AGP 9.x until that is solved.
-- After any build tooling change, check that the generated `aboutlibraries.json` still lists the libraries,
-  including mXparser.
+- After any build tooling change, check that the generated `aboutlibraries.json` still lists the libraries. `LibrariesFragment` shows it. The
+  plugin works offline, so licence texts are in `app/config/licenses/`.
+- Release builds are shrunk by R8. Classes that are only found by reflection or annotations need a rule in `app/proguard-rules.pro`. Always start the
+  release build once: a missing rule only shows as a crash.
 
 ## Things that are easy to break
 
+- **The engine is exact as long as it can be.** Fractions stay fractions (`Rational`), everything else has the digits of the setting Precision. `Fast`
+  calculates with ordinary numbers and is only for graphs and searches. Long loops have to notice that their thread is interrupted.
 - **Keys get their fill from `layout_keyRole`** (number, operator or equals), which the key styles set. `KeypadLayout` computes the shades from the
   theme, so do not set key backgrounds in layouts.
 - **Settings screens are drawn as cards by `SettingsCards`.** Custom preference layouts need their own padding and no background.

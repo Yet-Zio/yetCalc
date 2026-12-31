@@ -14,8 +14,6 @@ object SharedPrefs {
     const val ABYSSENCOUNTEREDKEY = "abyssEncounter"
 
     const val DATEHISTKEY = "datehistkey"
-    const val ALMINTKEY = "almostintkey"
-    const val CANINTKEY = "canonintkey"
     const val DISABLESCINOTATIONKEY = "disablescinotationkey"
     const val APPENDTORESULTKEY = "appendtoresultkey"
     const val STRICTPERCENTKEY = "strictpercentkey"

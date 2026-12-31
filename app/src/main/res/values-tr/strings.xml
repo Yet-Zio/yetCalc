@@ -73,11 +73,7 @@
     <string name="leftjustifysubtext">Küçük ya da büyük farketmeksizin sonuç her zaman sola hizalanır. Bir düğmeye bastıktan sonra otomatik olarak sağa hizalanır.</string>
     <string name="systemfonttitle">Sistem Fontunu Kullan</string>
     <string name="systemfontsubtext">İfadeler için varsayılan font yerine sistem fontu kullanılacak</string>
-    <string name="almostintrtitle">Tam Sayıya Yuvarlama</string>
-    <string name="almostintrsubtext">Bir sayı eğer yeterince yakınsa tam sayıya yuvarlanır</string>
     <string name="hello_blank_fragment">Merhaba boş parça</string>
-    <string name="canonicalrtitle">Kanonik Yuvarlama</string>
-    <string name="canonicalrsubtext">Hassas problemleri 0.1 + 0.2 şeklinde çözer. Bunu etkinleştirmek gerçekten küçük sayılarda hassasiyet kaybına yol açar</string>
     <string name="datehisttitle">Geçmiş Kısmındaki Tarih Biçimi</string>
     <string name="datehistrsubtext">Geçmiş için arzu ettiğiniz tarih biçimini seçin</string>
     <string name="prefmodetitle">Tercih Edilen Mod</string>

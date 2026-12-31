@@ -213,7 +213,7 @@ class FloatingCalcService : Service() {
         expressionText.text = input.text
         if (input.canCalculate()) {
             // Unfinished input is usually invalid, errors are only shown on =
-            resultLoader.load(input.text) { resultText.text = (it as? CalcResult.Value)?.text ?: "" }
+            resultLoader.load(input.text) { resultText.text = it.shown ?: "" }
         } else {
             resultLoader.cancel()
             resultText.text = ""
@@ -231,6 +231,7 @@ class FloatingCalcService : Service() {
                     showInput()
                     CoroutineScope(Dispatchers.IO).launch { calculator.addToHistory(expression, result.text) }
                 }
+                is CalcResult.Formula, is CalcResult.Solutions -> resultText.text = result.shown
                 is CalcResult.Error -> resultText.setText(result.message)
             }
         }

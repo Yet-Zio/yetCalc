@@ -202,11 +202,7 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                     val result = withContext(Dispatchers.Default) {
                         mviewModel.numberSys.value?.let { PGCalc.evaluate(selectedText, it) }
                     }
-                    when(result){
-                        is CalcResult.Value -> result.text
-                        is CalcResult.Error -> getString(result.message)
-                        null -> ""
-                    }
+                    result?.shown ?: (result as? CalcResult.Error)?.let { getString(it.message) } ?: ""
                 }
             }
         })
@@ -743,6 +739,8 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                     textres.setText(res.message)
                     mviewModel.result = ""
                 }
+                // Programmer mode has no variables
+                is CalcResult.Formula, is CalcResult.Solutions -> Unit
             }
         }
     }

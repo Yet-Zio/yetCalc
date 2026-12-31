@@ -75,10 +75,6 @@
     <string name="leftjustifysubtext">Результаты всегда выровнены по левому краю независимо от размера. Автоматически выравнивает по правому краю после нажатия кнопки</string>
     <string name="systemfonttitle">Использовать системный шрифт</string>
     <string name="systemfontsubtext">Системный шрифт будет использоваться для выражений вместо шрифта по умолчанию</string>
-    <string name="almostintrtitle">Округление почти целых чисел</string>
-    <string name="almostintrsubtext">Число округляется до ближайшего целого, если оно достаточно близко к целому числу</string>
-    <string name="canonicalrtitle">Каноническое округление</string>
-    <string name="canonicalrsubtext">Решает проблемы точности типа 0.1 + 0.2. Включение может привести к потере точности в очень малых числах</string>
     <string name="datehisttitle">Формат даты истории</string>
     <string name="datehistrsubtext">Выберите желаемый формат даты для истории</string>
     <string name="prefmodetitle">Предпочитаемый режим</string>

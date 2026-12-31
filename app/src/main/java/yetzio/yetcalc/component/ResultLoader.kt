@@ -1,5 +1,6 @@
 package yetzio.yetcalc.component
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -8,9 +9,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withTimeoutOrNull
 
 private const val MAX_WAIT_MS = 500L
+private const val MAX_CALCULATION_MS = 20_000L
 
 /**
  * Calculates off the main thread and delivers only the result of the latest expression. Results
@@ -51,9 +54,13 @@ class ResultLoader(
     }
 
     private fun start(expression: String): Deferred<CalcResult> {
+        // Nobody waits for the older one anymore, slow calculations notice that they are interrupted
+        running?.second?.cancel()
         val calculation = calcScope.async {
             try {
-                evaluate(expression)
+                withTimeoutOrNull(MAX_CALCULATION_MS) { runInterruptible { evaluate(expression) } } ?: CalcResult.Error.TOO_SLOW
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 CalcResult.Error.INVALID
             } catch (e: StackOverflowError) {

@@ -16,8 +16,7 @@ private const val APP = "yetCalc"
 private const val FORMAT = 1
 
 private val SWITCHES = listOf(
-    SharedPrefs.ALMINTKEY, SharedPrefs.CANINTKEY, SharedPrefs.DISABLESCINOTATIONKEY, SharedPrefs.APPENDTORESULTKEY,
-    SharedPrefs.STRICTPERCENTKEY, SharedPrefs.SHOWFRACTIONKEY, SharedPrefs.HAPTICKEY, SharedPrefs.LEFTJUSTRES,
+    SharedPrefs.DISABLESCINOTATIONKEY, SharedPrefs.APPENDTORESULTKEY, SharedPrefs.STRICTPERCENTKEY, SharedPrefs.SHOWFRACTIONKEY, SharedPrefs.HAPTICKEY, SharedPrefs.LEFTJUSTRES,
     SharedPrefs.LEFTJUSTPGRES, SharedPrefs.SYSFONTCALCKEY, SharedPrefs.SYSFONTPGCALCKEY, SharedPrefs.SAVE_RECENT_TABKEY,
     SharedPrefs.SAVE_RECENT_UNITKEY, SharedPrefs.REFRESH_SHORTCUT
 )
@@ -25,7 +24,7 @@ private val SWITCHES = listOf(
 private val CHOICES = mapOf(
     SharedPrefs.TEXTSIZEKEY to listOf("small", "normal", "large"),
     SharedPrefs.TEXTSIZEPGKEY to listOf("small", "normal", "large"),
-    SharedPrefs.PRECKEY to listOf("Default precision", "1e-60", "1e-99", "1e-323"),
+    SharedPrefs.PRECKEY to DIGIT_CHOICES.map { it.toString() } + listOf("1e-60", "1e-99", "1e-323"), // The last ones are from older versions
     SharedPrefs.DATEHISTKEY to listOf("Default format", "dd, MMMM yyyy HH:mm:ss", "yyyy, MMMM dd HH:mm:ss"),
     SharedPrefs.DATEFMTKEY to listOf("YYYY-MM-DD", "DD-MM-YYYY", "DD-YYYY-MM", "YYYY-DD-MM", "MM-DD-YYYY", "MM-YYYY-DD"),
     SharedPrefs.CURRENTMATSTYLEKEY to

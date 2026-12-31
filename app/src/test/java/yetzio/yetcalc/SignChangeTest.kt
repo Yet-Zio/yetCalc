@@ -50,8 +50,10 @@ class SignChangeTest {
         assertSwaps("4*sin(30)", "4*-sin(30)")
         assertSwaps("1+2pi", "1-2pi")
         assertSwaps("[phi]", "-[phi]")
-        assertEquals("-(9^(1/2))", change("9^(1/2)"))
-        assertEquals("(9^(1/2))", change("-(9^(1/2))"))
+        assertSwaps("9^(1/2)", "-9^(1/2)")
+        assertSwaps("3*√(9)", "3*-√(9)")
+        assertSwaps("1+|5|", "1-|5|")
+        assertSwaps("5²", "-5²")
         assertEquals("1-9^(1/2)", change("1+9^(1/2)"))
     }
 

@@ -24,9 +24,6 @@
         android:theme="@style/Theme.YetCalc"
         tools:targetApi="tiramisu">
         <activity
-            android:name=".views.YetLibsActivity"
-            android:exported="false" />
-        <activity
             android:name=".HomeActivity"
             android:exported="true">
             <intent-filter>

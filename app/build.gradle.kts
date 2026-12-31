@@ -28,10 +28,6 @@ android {
         includeInBundle = false
     }
 
-    aboutLibraries {
-        excludeFields = arrayOf("generated")
-    }
-
     androidResources {
         generateLocaleConfig = true
     }
@@ -48,7 +44,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Removes unused code of the libraries. Names stay readable, see proguard-rules.pro
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -61,6 +59,18 @@ android {
 
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+aboutLibraries {
+    // The build must not depend on what a server answers
+    offlineMode = true
+    collect {
+        // The full texts of the licenses
+        configPath = file("config")
+    }
+    export {
+        excludeFields.add("generated")
     }
 }
 
@@ -84,12 +94,9 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
-    implementation(libs.mathParser.org.mXparser)
     implementation(libs.gson)
 
     implementation(libs.evalex)
-    implementation(libs.aboutlibraries.core)
-    implementation(libs.aboutlibraries)
 
     implementation(libs.android.dynamic.toasts)
 

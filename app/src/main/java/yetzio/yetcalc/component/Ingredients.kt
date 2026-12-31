@@ -1,5 +1,7 @@
 package yetzio.yetcalc.component
 
+import yetzio.yetcalc.engine.Rational
+
 /** The [density] is in grams per millilitre. */
 class Ingredient(val icon: String, val density: String)
 

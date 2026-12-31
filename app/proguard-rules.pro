@@ -1,21 +1,13 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# The source is public anyway, and crash reports stay readable
+-dontobfuscate
+-keepattributes SourceFile,LineNumberTable,Signature,*Annotation*
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Gson reads and writes these by the names of their fields
+-keep class yetzio.yetcalc.models.HistoryItem { *; }
+-keep enum yetzio.yetcalc.enums.NumberSystem { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# EvalEx finds the parameters of its functions and operators with annotations
+-keep class com.ezylang.evalex.** { *; }
+-keep class * extends com.ezylang.evalex.operators.AbstractOperator { *; }
+-keep class * extends com.ezylang.evalex.functions.AbstractFunction { *; }
+-dontwarn lombok.**

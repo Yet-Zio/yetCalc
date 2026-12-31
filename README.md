@@ -27,6 +27,11 @@ We’d love your help translating **yetCalc** into more languages!
 
 [![Translation status](https://toolate.othing.xyz/widget/yetcalc/multi-auto.svg)](https://toolate.othing.xyz/engage/yetcalc/)
 
+## What's new in 2.2.0
+
+- New calculation engine, written for yetCalc: more functions, up to 300 digits and an app of about a quarter of the size
+- Equations, inequalities and formulas with several variables
+
 ## What's new in 2.1.0
 
 - New look: colored keys that react to touch, and cards in the converter, history and settings
@@ -84,11 +89,12 @@ Theme Changes
 
     - Support for all basic operators.
     - Progressive calculations.```(results appear on top and change side by side as you change the expression)```
-    - Provides commonly used constants.```(Some constants might result to 0 if precision setting is not high)```
+    - Provides commonly used constants.
     - Switch between different angle measurements with ease.
     - Scientific Mode that provides various trigonometric, hyperbolic and inverse functions, calculus and iterated operators, much more.
-    - Provides variable support.```(only 1 variable)```
-    - Precision settings for precise calculations.
+    - Equations, systems of equations and inequalities with any number of variables, and formulas can be simplified, factored, derived and integrated.
+    - Exact results, and up to 300 digits for functions and constants.
+    - 17 function modes, from trigonometry to statistics and physical constants.
     - Operations like copy, cut, paste, delete are handled and results are changed accordingly.
     - Vibrations when clicking buttons?(don't know if I should have mentioned it here)
 
