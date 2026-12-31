@@ -2,7 +2,8 @@
 
 [![License](https://img.shields.io/badge/License-BSD_3--Clause-yellow.svg)](https://github.com/Yet-Zio/yetCalc/blob/main/LICENSE)
 [![GitHub Release](https://img.shields.io/github/release/Yet-Zio/yetCalc.svg?style=flat)]()
-[![Donate](https://img.shields.io/badge/$-support-ff69b4.svg?style=flat)](https://www.buymeacoffee.com/yetzio)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub-sponsor-ea4aaa.svg?style=flat&logo=githubsponsors)](https://github.com/sponsors/Yet-Zio)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-ffdd00.svg?style=flat&logo=buymeacoffee)](https://www.buymeacoffee.com/yetzio)
 
 </div>
 
@@ -220,4 +221,5 @@ D1:87:0C:69:5F:5C:BB:6E:2D:12:93:54:4B:25:60:EF:22:67:CB:F3:22:63:2D:50:F5:34:82
 
 ## Donations
 
-To donate, check out [Donate.md](./DONATE.md)
+You can support yetCalc through [GitHub Sponsors](https://github.com/sponsors/Yet-Zio) or [Buy Me a Coffee](https://www.buymeacoffee.com/yetzio). All ways to
+donate are in [DONATE.md](./DONATE.md).
