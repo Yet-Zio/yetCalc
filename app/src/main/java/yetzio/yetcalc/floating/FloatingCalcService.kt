@@ -32,7 +32,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import androidx.core.content.edit
 import yetzio.yetcalc.component.SharedPrefs
-import yetzio.yetcalc.component.groupThousands
 import yetzio.yetcalc.component.displayNumber
 import kotlinx.coroutines.launch
 import yetzio.yetcalc.R
@@ -217,7 +216,6 @@ class FloatingCalcService : Service() {
                 if (abs(dy) > abs(dx)) {
                     // A vertical header drag is an opacity control.
                     opacity = (downOpacity - dy / resources.displayMetrics.heightPixels.toFloat()).coerceIn(0.35f, 1f)
-                    getDefSharedPrefs().edit { putFloat(SharedPrefs.FLOATING_OPACITY_KEY, opacity) }
                     updateWindowAppearance()
                 } else {
                     // A horizontal drag moves the window; the smaller vertical component is preserved.
@@ -225,11 +223,15 @@ class FloatingCalcService : Service() {
                 }
                 return true
             }
-            MotionEvent.ACTION_UP -> {
-                if (!headerMoved) setActive(!isActive)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (headerMoved) {
+                    // Persist once per completed gesture, not on every move event.
+                    getDefSharedPrefs().edit { putFloat(SharedPrefs.FLOATING_OPACITY_KEY, opacity) }
+                } else if (event.actionMasked == MotionEvent.ACTION_UP) {
+                    setActive(!isActive)
+                }
                 return true
             }
-            MotionEvent.ACTION_CANCEL -> return true
         }
         return true
     }
