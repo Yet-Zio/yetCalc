@@ -1,6 +1,5 @@
 package yetzio.yetcalc.views
 
-import android.app.TimePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.text.format.DateFormat
@@ -8,6 +7,7 @@ import android.view.View
 import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.TextView
+import android.widget.TimePicker
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
@@ -19,6 +19,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.DateCalculator
@@ -87,11 +88,24 @@ class DateCalcActivity : CalcBaseActivity() {
         findViewById<MaterialButton>(R.id.shareButton).setOnClickListener { share() }
 
         findViewById<View>(R.id.firstDateRow).setOnClickListener {
-            if(tabs.checkedChipId == R.id.addChip) pickDateTime(viewModel.start){ viewModel.start = it }
-            else pickDateTime(viewModel.from){ viewModel.from = it }
+            if (tabs.checkedChipId == R.id.addChip) {
+                pickDate(viewModel.start) { viewModel.start = it }
+            } else {
+                pickDate(viewModel.from) { viewModel.from = it }
+            }
         }
         findViewById<View>(R.id.secondDateRow).setOnClickListener {
-            pickDateTime(viewModel.to){ viewModel.to = it }
+            pickDate(viewModel.to) { viewModel.to = it }
+        }
+        findViewById<MaterialButton>(R.id.firstTimeButton).setOnClickListener {
+            if (tabs.checkedChipId == R.id.addChip) {
+                pickTime(viewModel.start) { viewModel.start = it }
+            } else {
+                pickTime(viewModel.from) { viewModel.from = it }
+            }
+        }
+        findViewById<MaterialButton>(R.id.secondTimeButton).setOnClickListener {
+            pickTime(viewModel.to) { viewModel.to = it }
         }
 
         tabs.setOnCheckedStateChangeListener { _, _ ->
@@ -120,9 +134,8 @@ class DateCalcActivity : CalcBaseActivity() {
         tabs.doOnLayout { showSelectedTab() }
     }
 
-    private fun pickDateTime(current: LocalDateTime?, onPicked: (LocalDateTime) -> Unit){
-        val initial = current ?: LocalDateTime.now()
-        val selection = initial.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+    private fun pickDate(current: LocalDateTime, onPicked: (LocalDateTime) -> Unit) {
+        val selection = current.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
         val picker = MaterialDatePicker.Builder.datePicker()
             .setTheme(R.style.DatePickerTheme)
             .setSelection(selection)
@@ -130,18 +143,29 @@ class DateCalcActivity : CalcBaseActivity() {
 
         picker.addOnPositiveButtonClickListener { selected ->
             val selectedDate = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
-            TimePickerDialog(
-                this,
-                { _, hour, minute ->
-                    onPicked(LocalDateTime.of(selectedDate, LocalTime.of(hour, minute)))
-                    update()
-                },
-                initial.hour,
-                initial.minute,
-                DateFormat.is24HourFormat(this)
-            ).show()
+            onPicked(LocalDateTime.of(selectedDate, current.toLocalTime()))
+            update()
         }
         picker.show(supportFragmentManager, "DATE_CALC_PICKER")
+    }
+
+    /** Time changes are committed only after the visible OK button is pressed. */
+    private fun pickTime(current: LocalDateTime, onPicked: (LocalDateTime) -> Unit) {
+        val picker = TimePicker(this).apply {
+            setIs24HourView(DateFormat.is24HourFormat(this@DateCalcActivity))
+            hour = current.hour
+            minute = current.minute
+        }
+
+        MaterialAlertDialogBuilder(this, R.style.UnitConvDialogTheme)
+            .setTitle(R.string.date_choose_time)
+            .setView(picker)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                onPicked(current.withHour(picker.hour).withMinute(picker.minute))
+                update()
+            }
+            .show()
     }
 
     private fun showSelectedTab(){

@@ -541,6 +541,8 @@
     <string name="date_to">To</string>
     <string name="date_start">Start date</string>
     <string name="date_select">Select a date</string>
+    <string name="date_choose_time">Choose time</string>
+    <string name="date_change_time">Change time</string>
     <string name="date_add">Add</string>
     <string name="date_subtract">Subtract</string>
     <string name="date_result">Result</string>

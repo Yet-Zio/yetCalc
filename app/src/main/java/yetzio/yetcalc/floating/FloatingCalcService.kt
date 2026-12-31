@@ -150,14 +150,8 @@ class FloatingCalcService : Service() {
         (view as ViewGroup).removeView(header)
         header.setBackgroundResource(R.drawable.floating_bg)
         header.clipToOutline = true
-        header.setOnClickListener { setActive(!isActive) }
-        header.setOnTouchListener { _, event ->
-            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
-                setActive(false)
-                true
-            } else false
-        }
-        header.findViewById<View>(R.id.floatingDragHandle).setOnTouchListener(::headerTouch)
+        // The complete header is the drag/toggle target; child action buttons retain their own taps.
+        header.setOnTouchListener(::headerTouch)
 
         val keypad: KeypadLayout = view.findViewById(R.id.floatingKeypad)
         keypad.updateLayoutParams { height = dp(KEYPAD_DP).coerceAtMost(screen.heightPixels - dp(OTHER_DP)) }
@@ -182,11 +176,12 @@ class FloatingCalcService : Service() {
             }
         })
 
+        // Keypad children receive events first. Consume unhandled body touches so
+        // taps inside the active overlay cannot leak through to the app underneath.
+        view.isClickable = true
         view.setOnTouchListener { _, event ->
-            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
-                setActive(false)
-                true
-            } else false
+            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) setActive(false)
+            true
         }
 
         val baseFlags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
@@ -262,6 +257,10 @@ class FloatingCalcService : Service() {
     @SuppressLint("ClickableViewAccessibility")
     private fun headerTouch(@Suppress("UNUSED_PARAMETER") view: View, event: MotionEvent): Boolean {
         when (event.actionMasked) {
+            MotionEvent.ACTION_OUTSIDE -> {
+                setActive(false)
+                return true
+            }
             MotionEvent.ACTION_DOWN -> {
                 downX = event.rawX
                 downY = event.rawY
@@ -290,11 +289,16 @@ class FloatingCalcService : Service() {
         val body = window
         val header = headerWindow
         params.alpha = if (isActive) opacity else (opacity * 0.35f).coerceIn(0.12f, 0.35f)
-        params.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+        val touchFlags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
-            (if (isActive) 0 else WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH
+        // Assign the complete flag set on every transition, clearing NOT_TOUCHABLE when active.
+        params.flags = if (isActive) touchFlags
+            else touchFlags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
         headerParams.alpha = if (isActive) opacity else opacity * 0.8f
+        headerParams.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH
         try {
             if (body != null) windowManager.updateViewLayout(body, params)
             if (header != null) windowManager.updateViewLayout(header, headerParams)

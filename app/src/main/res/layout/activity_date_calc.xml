@@ -109,6 +109,42 @@
                         <ImageView
                             style="@style/DateRowIcon"
                             android:src="@drawable/calendar_edit" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/secondTimeButton"
+                            style="@style/DateIconButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:contentDescription="@string/date_change_time"
+                            android:insetLeft="0dp"
+                            android:insetRight="0dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:backgroundTint="@android:color/transparent"
+                            app:icon="@drawable/round_access_time_filled_24"
+                            app:iconSize="22dp"
+                            app:iconPadding="0dp"
+                            app:iconGravity="textStart" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/firstTimeButton"
+                            style="@style/DateIconButton"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:contentDescription="@string/date_change_time"
+                            android:insetLeft="0dp"
+                            android:insetRight="0dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:backgroundTint="@android:color/transparent"
+                            app:icon="@drawable/round_access_time_filled_24"
+                            app:iconSize="22dp"
+                            app:iconPadding="0dp"
+                            app:iconGravity="textStart" />
                     </LinearLayout>
 
                     <View
