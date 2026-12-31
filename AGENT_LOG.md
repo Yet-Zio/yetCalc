@@ -2,6 +2,18 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2027-01-01: Order of the help
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Tools and Extensions come before Other in `HELP.md`, so Other is the last section. The text is the same.
+
+**Checks**
+
+- Unit tests, which include the reader of the help text.
+
 ## 2027-01-01: Picture for the thinking AI model
 
 **Model:** Claude Opus 5.6
