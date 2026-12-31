@@ -328,7 +328,7 @@
 4. What is the AI model for?
 
     It is optional and not part of the app. When the rules do not understand a question, a model can write a formula for it, and the calculator does the
-    maths. Go to Settings > AI model to download one, or to use your own file. Everything runs on your phone, your questions never leave it.
+    maths. Questions without numbers work as well, like volume of a cuboid. Go to Settings > AI model to download one, or to use your own file. Everything runs on your phone, your questions never leave it.
 
 5. Do I need a good phone for the AI model?
 

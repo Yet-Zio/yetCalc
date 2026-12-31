@@ -1546,6 +1546,7 @@
     <string name="model_not_usable">yetCalc cannot use this model. The file is damaged, or of a kind that is not supported.</string>
     <string name="model_no_memory">There is not enough free memory for this model. Try a smaller one.</string>
 
+    <string name="ask_related">These tools may fit. If not, ask the AI model.</string>
     <string name="ask_unknown">I could not find a calculation in this sentence. Try other words, or pick a template below.</string>
     <string name="tool_all">All tools</string>
     <string name="tool_found">Matching tools</string>

@@ -47,6 +47,7 @@ import yetzio.yetcalc.models.ToolsViewModel
 import yetzio.yetcalc.tools.Ask
 import yetzio.yetcalc.tools.Asked
 import yetzio.yetcalc.tools.Findable
+import yetzio.yetcalc.tools.FoundTools
 import yetzio.yetcalc.tools.SavedTool
 import yetzio.yetcalc.tools.SavedTools
 import yetzio.yetcalc.tools.TEMPLATES
@@ -96,22 +97,21 @@ class ToolsActivity : CalcBaseActivity() {
         askText.setRawInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
         askText.doAfterTextChanged {
             // Typing a word shows the tools it fits
-            if (viewModel.tool == null && extensionMode == null && find().map { it.name } != shownNames) show()
+            if (viewModel.tool == null && extensionMode == null && find().tools.map { it.name } != shownNames) show()
         }
         back
         observeModel()
     }
 
     override fun onResume() {
-        super.onResume()
-        // Extensions can change in the settings
+        // Extensions can change in the settings. The list of modes is made after this, and needs to know which one is open
         val now = ExtensionStore.get(this)
         if (now !== extensions) {
             extensions = now
             saved = SavedTools(preferences, now.definitions)
             currentExtensionMode = extensionMode?.id
-            setupModeSelector()
         }
+        super.onResume()
         show()
     }
 
@@ -174,17 +174,22 @@ class ToolsActivity : CalcBaseActivity() {
     private var shownNames = emptyList<String>()
 
     /** Tools for the words above the list. A text with a number is a question and not a search. */
-    private fun find(): List<Card> {
+    private fun find(): FoundTools<Card> {
         val text = askText.text.toString()
-        if (text.isBlank() || text.any { it.isDigit() }) return emptyList()
-        return findTools(text, (ownCards + extensionCards + templateCards).map { Findable(it, it.name, it.text, it.words) })
+        if (text.isBlank() || text.any { it.isDigit() }) return FoundTools(emptyList(), false)
+        return findTools(text, (ownCards + extensionCards + templateCards).map { Findable(it, it.name, it.text, it.words) }, commonWords)
+    }
+
+    /** Words like "of" and "cost" say little about what a question is about. */
+    private val commonWords by lazy {
+        listOf(R.string.ask_hint_from, R.string.ask_hint_to, R.string.ask_hint_of, R.string.ask_hint_people, R.string.ask_hint_cost).flatMap { wordList(getString(it)) }
     }
 
     private fun showList() {
         val mode = extensionMode
         if (mode != null) return cards(mode.tools.map { Card(it.name, it.description, extensionIcon(it.icon)) { open(it) } })
 
-        val found = find()
+        val found = find().tools
         shownNames = found.map { it.name }
         if (found.isNotEmpty()) {
             title(R.string.tool_found)
@@ -239,16 +244,26 @@ class ToolsActivity : CalcBaseActivity() {
         val sentence = askText.text.toString().trim()
         if (sentence.isEmpty()) return
         val asked = reader().read(sentence)
-        val found = if (asked == null) find() else emptyList()
+        val found = if (asked == null) find() else FoundTools(emptyList(), false)
         when {
             asked != null -> answer(asked, sentence, false)
-            found.size == 1 || found.isNotEmpty() && found[0].name.equals(sentence, ignoreCase = true) -> found[0].onClick()
-            // The list already shows them
-            found.isNotEmpty() -> { hideKeyboard(); scroll.scrollTo(0, 0) }
+            found.isSure && (found.tools.size == 1 || found.tools[0].name.equals(sentence, ignoreCase = true)) -> found.tools[0].onClick()
+            // The list already shows them. If they are only a guess, the model can be asked as well
+            found.tools.isNotEmpty() -> {
+                hideKeyboard()
+                scroll.scrollTo(0, 0)
+                if (!found.isSure) offerModel(R.string.ask_related, sentence)
+            }
             viewModel.hasModel -> { hideKeyboard(); viewModel.think(sentence) }
-            else -> Snackbar.make(content, R.string.ask_unknown, 8000).setTextMaxLines(5)
-                .setAction(R.string.model) { startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.OPEN_MODEL, true)) }.show()
+            else -> offerModel(R.string.ask_unknown, sentence)
         }
+    }
+
+    private fun offerModel(@StringRes text: Int, sentence: String) {
+        Snackbar.make(content, text, 8000).setTextMaxLines(5).setAction(R.string.model) {
+            if (viewModel.hasModel) viewModel.think(sentence)
+            else startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.OPEN_MODEL, true))
+        }.show()
     }
 
     private var thinking: AlertDialog? = null

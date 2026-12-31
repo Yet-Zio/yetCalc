@@ -2,6 +2,21 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2027-01-01: Mode list, tool search and dark theme
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The list of modes is made again when extensions changed in the settings (`CalcBaseActivity.onResume`).
+- Words like "of" no longer find a tool. Tools that only fit a part of a question are shown together with an offer to ask the AI model.
+- The AI model can answer questions without numbers, like the volume of a cuboid. The values are examples then, only the formula is checked.
+- With the app in a dark theme and the phone in light mode, new views had light colors after coming back from the settings. The night mode is set earlier now.
+
+**Checks**
+
+- Unit tests, debug and release builds, two of the offered models with questions, and the list of modes and themes on an Android 15 emulator.
+
 ## 2026-12-31: Modes of extensions as start mode
 
 **Model:** Claude Opus 5.6

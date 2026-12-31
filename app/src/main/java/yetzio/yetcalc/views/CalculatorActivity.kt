@@ -292,6 +292,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             logbt, histOthBt, findViewById(R.id.signbutton)))
 
         setupCalcModeSelector()
+        calcModeSelector.editText?.let(::fitModeName)
 
         // Set on click listener for every button
         setOnClickListeners()
@@ -462,9 +463,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             setFunctionKeys()
         }
 
-        calcModeTV?.setSingleLine()
-        calcModeTV?.let(::fitModeName)
-
         if(mviewModel.keyMode !in keyModes.indices) mviewModel.keyMode = 0
         calcModeTV?.setText(keyModes[mviewModel.keyMode].name, false)
         setFunctionKeys()
@@ -472,6 +470,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     // Small phones have little space next to the arrow, and names like 10TH must not break
     private fun fitModeName(name: TextView){
+        name.setSingleLine()
         val size = name.textSize
         name.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             val space = name.width - name.compoundPaddingLeft - name.compoundPaddingRight

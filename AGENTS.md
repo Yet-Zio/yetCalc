@@ -69,6 +69,8 @@ Nothing is pinned.
 - **Theme and start mode are saved as translated text.** `chosenTheme` and `prefmodekey` hold the value of a string
   resource such as `R.string.dark_theme`. Only modes of extensions are saved with their id.
   `component/LocalizedPrefs.kt` converts values saved in another language at startup. When adding a language, add its tag to the list there.
+- **The night mode is set in `YetCalc.onCreate`**, before the first screen exists. Set later, Android drops it when another screen opens, and views that are made
+  after that get the colors of the phone. Test themes with the phone in the opposite mode, and after coming back from the settings.
 - **Backups only contain known settings.** Add every new preference key to `component/Backup.kt`.
 - **= must finish before the next key is handled.** Fast typing breaks otherwise. Use `ResultLoader` for calculations
   instead of starting coroutines directly.

@@ -5,6 +5,9 @@ import yetzio.yetcalc.component.plain
 /** A tool as the search sees it: [words] are other words that people use for it. */
 class Findable<T>(val item: T, val name: String, val text: String = "", val words: List<String> = emptyList())
 
+/** The [tools] that a text found, the best ones first. They are [isSure] if they fit the whole text, and not only a part of a question. */
+class FoundTools<T>(val tools: List<T>, val isSure: Boolean)
+
 private val WORD = Regex("[\\p{L}\\p{N}]+")
 private fun parts(text: String) = WORD.findAll(plain(text)).map { it.value }.toList()
 
@@ -13,11 +16,11 @@ private fun startsIn(part: String, texts: List<String>) = texts.any { it.startsW
 
 /**
  * Finds tools by name, for example with "tax" or the start of a word. A tool whose name or word is part of a longer text, as in "how much is the tip",
- * is only found if nothing fits the whole text. The best ones come first.
+ * is only found if nothing fits the whole text. The [common] words are too general for that.
  */
-fun <T> findTools(text: String, tools: List<Findable<T>>): List<T> {
+fun <T> findTools(text: String, tools: List<Findable<T>>, common: List<String> = emptyList()): FoundTools<T> {
     val query = parts(text)
-    if (query.isEmpty() || plain(text).count { it.isLetter() } < 2 && query[0][0].code <= 0x2E7F) return emptyList()
+    if (query.isEmpty() || plain(text).count { it.isLetter() } < 2 && query[0][0].code <= 0x2E7F) return FoundTools(emptyList(), false)
 
     val whole = plain(text).trim()
     val fitting = tools.mapNotNull { tool ->
@@ -34,9 +37,11 @@ fun <T> findTools(text: String, tools: List<Findable<T>>): List<T> {
         }
         tool.item to if (plain(tool.name).trim() == whole) Int.MAX_VALUE else score
     }
-    if (fitting.isNotEmpty()) return fitting.sortedByDescending { it.second }.map { it.first }
+    if (fitting.isNotEmpty()) return FoundTools(fitting.sortedByDescending { it.second }.map { it.first }, true)
 
-    return tools.filter { tool -> (tool.words + tool.name).any { isIn(parts(it), query) } }.map { it.item }
+    // "% of" would be found in every text with "of"
+    fun phrases(tool: Findable<T>) = tool.words.filter { it !in common && it.none { sign -> sign == '%' } } + tool.name
+    return FoundTools(tools.filter { tool -> phrases(tool).any { isIn(parts(it), query) } }.map { it.item }, false)
 }
 
 /** Whether the words of a phrase are in the text one after another. Longer words can have an ending, like "loans". */

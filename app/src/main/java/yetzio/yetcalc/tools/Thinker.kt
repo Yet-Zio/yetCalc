@@ -42,6 +42,9 @@ class Thinker(private val model: LanguageModel) {
 
 /** Numbers that a question means without naming them, like the months of a year. */
 private val USUAL = setOf("0.5", "1", "2", "3", "4", "5", "7", "10", "12", "24", "30", "52", "60", "100", "365", "1000").map(String::toBigDecimal)
+
+/** Numbers of well-known formulas, for questions that ask for one. */
+private val CONSTANTS = USUAL + (1..12).map { it.toBigDecimal() } + listOf("3.14", "3.1416", "3.14159", "9.8", "9.81").map(String::toBigDecimal)
 private val NAME = Regex("[A-Za-z][A-Za-z0-9]*(?:[ _][A-Za-z0-9]+)*")
 
 private val NUMBER = Regex("(?<![A-Za-z0-9_.])\\d+(?:\\.\\d+)?(?![A-Za-z0-9_.])")
@@ -49,6 +52,7 @@ private val NUMBER = Regex("(?<![A-Za-z0-9_.])\\d+(?:\\.\\d+)?(?![A-Za-z0-9_.])"
 /**
  * Reads an answer like "Area = length * width; length = 4; width = 5". Also understands "Area = 4 * 5" and values that are formulas themselves.
  * Returns null when a number of the question is missing or when one was invented, because small models like to do both.
+ * A question without numbers, like "volume of a box", gets the formula with values as examples.
  */
 fun readAnswer(answer: String, question: String): Asked? {
     val formulas = LinkedHashMap<String, String>()
@@ -93,16 +97,24 @@ fun readAnswer(answer: String, question: String): Asked? {
     formula = NUMBER.replace(formula) { match ->
         if (given.any { it.compareTo(match.value.toBigDecimal()) == 0 }) field("${fields.size + 1}", match.value).also { labels[it] = match.value } else match.value
     }
-    if (fields.isEmpty() || fields.size > 10) return null
-    val written = fields.values.map { it.default.toBigDecimal() } + NUMBER.findAll(formula).map { it.value.toBigDecimal() }
+    if (given.isNotEmpty() && fields.isEmpty() || fields.size > 10) return null
+    val examples = if (given.isEmpty()) emptyList() else fields.values.map { it.default.toBigDecimal() }
+    val written = examples + NUMBER.findAll(formula).map { it.value.toBigDecimal() }
     if (given.any { number -> written.none { it.compareTo(number) == 0 } }) return null
-    if (written.any { number -> USUAL.none { it.compareTo(number) == 0 } && given.none { it.compareTo(number) == 0 } }) return null
+    val usual = if (given.isEmpty()) CONSTANTS else USUAL
+    if (written.any { number -> usual.none { it.compareTo(number) == 0 } && given.none { it.compareTo(number) == 0 } }) return null
 
     // The same number with two names is mostly a mistake as well
-    if (fields.values.groupBy { it.default.toBigDecimal().stripTrailingZeros() }.any { (number, same) -> same.size > maxOf(1, given.count { it.compareTo(number) == 0 }) }) return null
+    if (given.isNotEmpty() && fields.values.groupBy { it.default.toBigDecimal().stripTrailingZeros() }.any { (number, same) -> same.size > maxOf(1, given.count { it.compareTo(number) == 0 }) }) return null
 
     val tool = customTool(question.trim().take(60), "x = $formula") ?: return null
-    if (tool.fields.any { it.name !in fields }) return null
+    // Words next to each other are a sentence and no formula
+    if (Regex("[A-Za-z]{2,} +[A-Za-z]{2,}").containsMatchIn(formula)) return null
+    for (field in tool.fields) if (field.name !in fields) {
+        if (given.isNotEmpty()) return null
+        fields[field.name] = field
+    }
+    if (fields.isEmpty()) return null
     val shown = Regex("\\bn\\d+\\b").replace(formula) { labels[it.value] ?: it.value }
     val result = tool.copy(description = "$label = $shown", fields = fields.values.toList(), results = listOf(tool.results[0].copy(label = label, name = "", decimals = null)))
     val asked = Asked(result, fields.values.associate { it.name to it.default })

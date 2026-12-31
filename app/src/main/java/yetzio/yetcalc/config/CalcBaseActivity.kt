@@ -26,6 +26,7 @@ import yetzio.yetcalc.component.ProgrammerCalculator
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
+import yetzio.yetcalc.extension.ActiveExtensions
 import yetzio.yetcalc.extension.ExtensionStore
 import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.models.HistoryViewModel
@@ -223,7 +224,17 @@ open class CalcBaseActivity : AppCompatActivity() {
 
     private class ModeChoice(val name: String, val icon: Int, val isCurrent: Boolean, val intent: Intent)
 
+    /** The extensions that the list of modes was made with. */
+    private var listedExtensions: ActiveExtensions? = null
+
+    override fun onResume() {
+        super.onResume()
+        // Extensions can be added, removed and turned off in the settings
+        if (listedExtensions != null && listedExtensions !== ExtensionStore.get(this)) setupModeSelector()
+    }
+
     fun setupModeSelector(){
+        listedExtensions = ExtensionStore.get(this)
         val choices = modes.map {
             ModeChoice(getString(it.name), it.icon, it.view == currentView && currentExtensionMode == null, Intent(applicationContext, it.activity))
         } + ExtensionStore.get(this).modes.map {

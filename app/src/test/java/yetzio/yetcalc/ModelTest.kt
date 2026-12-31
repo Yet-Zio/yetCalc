@@ -53,6 +53,15 @@ class ModelTest {
     }
 
     @Test
+    fun answersQuestionsWithoutNumbers() {
+        check("volume of cuboid", "Volume = length * width * height; length = 4; width = 5; height = 5", "100", "Length", "Width", "Height")
+        check("volume of cuboid", "Volume = length * width * height", "1", "Length", "Width", "Height")
+        check("volume of a cone", "Volume = pi * r^2 * h / 3; r = 3", "9.424777961", "R", "H")
+        check("surface area of a cube", "Surface area of a cube = 6 * side²; side = 2.", "24", "Side")
+        for (answer in listOf("Volume = 60", "The volume of a cuboid", "Volume = length * 77", "Energy = (mass * velocity) for the energy of motion")) assertNull(answer, readAnswer(answer, "volume of cuboid"))
+    }
+
+    @Test
     fun refusesOtherFiles() {
         val file = File.createTempFile("model", ".gguf")
         try {

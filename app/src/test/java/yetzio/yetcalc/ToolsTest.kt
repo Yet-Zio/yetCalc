@@ -43,7 +43,9 @@ class ToolsTest {
     @Test
     fun findsToolsByName() {
         val tools = TEMPLATES.map { Findable(it.id, text(it.name), text(it.description), wordList(text(it.words))) }
-        fun find(sentence: String) = findTools(sentence, tools)
+        val common = listOf(R.string.ask_hint_from, R.string.ask_hint_to, R.string.ask_hint_of, R.string.ask_hint_people, R.string.ask_hint_cost).flatMap { wordList(text(it)) }
+        fun found(sentence: String) = findTools(sentence, tools, common)
+        fun find(sentence: String) = found(sentence).tools
         // Every name finds its own tool, also in capital letters
         for (name in TEMPLATES.map { text(it.name) }) assertEquals(name, find(name.uppercase()).first().let { id -> text(TEMPLATES.first { it.id == id }.name) })
         for ((word, id) in listOf("tax" to "tax", "Discount" to "discount", "disc" to "discount", " tip " to "tip", "mortgage" to "loan", "bmi" to "bmi", "VAT" to "tax"))
@@ -51,13 +53,17 @@ class ToolsTest {
         // Words inside of a question
         assertTrue("tip" in find("How much is the tip"))
         assertTrue("discount" in find("calculate a discount please"))
-        assertEquals(emptyList<String>(), find("weather tomorrow"))
+        assertEquals(false, found("How much is the tip").isSure)
+        assertEquals(true, found("tip").isSure)
+        // Small words alone are no reason to offer a tool
+        for (other in listOf("volume of cuboid", "distance from earth to the moon", "surface of a ball", "weather tomorrow", "area for a circle"))
+            assertEquals(other, emptyList<String>(), find(other))
         assertEquals(emptyList<String>(), find(""))
         assertEquals(emptyList<String>(), find("?!"))
         // A name of the user, with accents, and one in a language without spaces
         val own = listOf(Findable(1, "Café à deux"), Findable(2, "消費税の計算"))
-        assertEquals(listOf(1), findTools("cafe", own))
-        assertEquals(listOf(2), findTools("税", own))
+        assertEquals(listOf(1), findTools("cafe", own).tools)
+        assertEquals(listOf(2), findTools("税", own).tools)
     }
 
     @Test
