@@ -36,6 +36,7 @@ import yetzio.yetcalc.component.Calculator
 import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.component.loadSettings
+import yetzio.yetcalc.extension.ExtensionStore
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.copyToClipboard
 import yetzio.yetcalc.utils.setVibOnClick
@@ -80,6 +81,7 @@ class FloatingCalcService : Service() {
 
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
         ServiceCompat.startForeground(this, NOTIFICATION_ID, createNotification(), type)
+        calculator.library = ExtensionStore.get(this).library
         calculator.loadSettings(getDefSharedPrefs())
         if (window == null) showWindow()
         return START_NOT_STICKY

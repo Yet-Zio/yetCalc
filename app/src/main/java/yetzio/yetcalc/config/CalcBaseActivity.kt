@@ -26,11 +26,13 @@ import yetzio.yetcalc.component.ProgrammerCalculator
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
+import yetzio.yetcalc.extension.ExtensionStore
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.DateCalcActivity
 import yetzio.yetcalc.views.GraphActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
+import yetzio.yetcalc.views.ToolsActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import kotlin.properties.Delegates
 import android.util.TypedValue
@@ -211,18 +213,30 @@ open class CalcBaseActivity : AppCompatActivity() {
         Mode(CalcView.CONVERTER, R.string.converter, R.drawable.ic_baseline_cyclone_24, UnitConvActivity::class.java),
         Mode(CalcView.PROGRAMMER, R.string.programmer, R.drawable.ic_baseline_code_24, ProgramCalcActivity::class.java),
         Mode(CalcView.DATE, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java),
-        Mode(CalcView.GRAPH, R.string.graph_mode, R.drawable.ic_graph_24, GraphActivity::class.java)
+        Mode(CalcView.GRAPH, R.string.graph_mode, R.drawable.ic_graph_24, GraphActivity::class.java),
+        Mode(CalcView.TOOLS, R.string.tools_mode, R.drawable.ic_tools_24, ToolsActivity::class.java)
     )
 
-    fun setupModeSelector(){
-        val current = modes.first { it.view == currentView }
-        val others = modes.filter { it.view != currentView }
+    /** The mode of an extension that is open, if it is one. */
+    protected var currentExtensionMode: String? = null
 
-        val adapter = ModeSelectAdapter(this, others.map { Pair(getString(it.name), it.icon) })
+    private class ModeChoice(val name: String, val icon: Int, val isCurrent: Boolean, val intent: Intent)
+
+    fun setupModeSelector(){
+        val choices = modes.map {
+            ModeChoice(getString(it.name), it.icon, it.view == currentView && currentExtensionMode == null, Intent(applicationContext, it.activity))
+        } + ExtensionStore.get(this).modes.map {
+            val intent = Intent(applicationContext, ToolsActivity::class.java).putExtra(ToolsActivity.EXTENSION_MODE, it.id)
+            ModeChoice(it.name, R.drawable.ic_extension_24, it.id == currentExtensionMode, intent)
+        }
+        val current = choices.first { it.isCurrent }
+        val others = choices - current
+
+        val adapter = ModeSelectAdapter(this, others.map { Pair(it.name, it.icon) })
         val modeTV = (modeSelector.editText as? AutoCompleteTextView)
 
         modeTV?.setAdapter(adapter)
-        modeTV?.setText(getString(current.name), false)
+        modeTV?.setText(current.name, false)
         modeSelector.setStartIconDrawable(current.icon)
 
         val colorStateList = ColorStateList.valueOf(getThemeColor(R.attr.calcTextDefaultColor))
@@ -231,9 +245,9 @@ open class CalcBaseActivity : AppCompatActivity() {
         modeTV?.setOnItemClickListener { _, _, position, _ ->
             val selected = others[position]
 
-            modeTV.setText(getString(selected.name), false)
+            modeTV.setText(selected.name, false)
             modeSelector.setStartIconDrawable(selected.icon)
-            startActivity(Intent(applicationContext, selected.activity).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            startActivity(selected.intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         }
     }
 }

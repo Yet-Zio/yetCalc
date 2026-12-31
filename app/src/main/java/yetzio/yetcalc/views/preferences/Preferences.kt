@@ -67,6 +67,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
             true
         }
 
+        findPreference<Preference>("extensions")?.setOnPreferenceClickListener {
+            parentFragmentManager.openSettings(ExtensionsFragment())
+            true
+        }
+
+        findPreference<Preference>("model")?.setOnPreferenceClickListener {
+            parentFragmentManager.openSettings(ModelFragment())
+            true
+        }
+
         findPreference<Preference>("backup")?.setOnPreferenceClickListener {
             parentFragmentManager
                 .beginTransaction()

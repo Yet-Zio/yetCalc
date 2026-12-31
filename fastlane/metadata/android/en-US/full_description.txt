@@ -21,4 +21,4 @@ New in v2.1.0: date & time mode with a world clock, floating calculator, festive
 - Unit Converter
 - Programmer Mode with number systems and logical operations.
 
-NOTE: Internet connection is used for currency conversions and nothing else.
+NOTE: Internet connection is only used for currency conversions, and if you open them, for the lists of community themes and extensions (GitHub) and for downloading an optional AI model that runs on your phone (Hugging Face). No accounts, ads or statistics.

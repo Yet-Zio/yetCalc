@@ -54,6 +54,11 @@
             android:label="@string/graph_mode"
             android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
         <activity
+            android:name=".views.ToolsActivity"
+            android:exported="false"
+            android:label="@string/tools_mode"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
             android:name=".views.UnitConvActivity"
             android:exported="false"
             android:label="@string/converter" />

@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.getDefSharedPrefs
+import yetzio.yetcalc.extension.ExtensionStore
 import yetzio.yetcalc.graph.Graph
 import yetzio.yetcalc.graph.GraphLine
 import yetzio.yetcalc.graph.SavedGraph
@@ -40,7 +41,9 @@ class GraphViewModel(app: Application) : AndroidViewModel(app) {
     val scene: LiveData<Scene> = scenes
 
     // Only one drawing is made at a time, and only the newest request waits
-    private val maker = SceneMaker()
+    private val maker = SceneMaker(ExtensionStore.get(app).library)
+    /** Functions that expressions can use. */
+    var library by maker::library
     @Volatile private var waiting: SceneRequest? = null
     private var isWorking = false
 

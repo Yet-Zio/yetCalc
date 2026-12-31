@@ -54,6 +54,7 @@ import yetzio.yetcalc.dialogs.lineStyle
 import yetzio.yetcalc.dialogs.showAnalysis
 import yetzio.yetcalc.dialogs.showSliderSettings
 import yetzio.yetcalc.dialogs.showTable
+import yetzio.yetcalc.extension.ExtensionStore
 import yetzio.yetcalc.graph.Analyzer
 import yetzio.yetcalc.graph.Fit
 import yetzio.yetcalc.graph.GRAPH_EXAMPLES
@@ -153,6 +154,12 @@ class GraphActivity : CalcBaseActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Extensions can change in the settings
+        val library = ExtensionStore.get(this).library
+        if (library !== viewModel.library) {
+            viewModel.library = library
+            draw()
+        }
         isHaptic = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
         if (viewModel.playing.isNotEmpty()) startPlaying()
     }
@@ -682,6 +689,11 @@ class GraphActivity : CalcBaseActivity() {
             load(example.toGraph(before.options.copy(degrees = false)), true)
             if (!before.isEmpty) message(getString(R.string.graph_replaced)) { load(before, false) }
         }
+        for (example in ExtensionStore.get(this).graphs) sheet.action(example.name, R.drawable.ic_extension_24) {
+            val before = graph
+            load(example.graph, true)
+            if (!before.isEmpty) message(getString(R.string.graph_replaced)) { load(before, false) }
+        }
         sheet.show()
     }
 
@@ -713,7 +725,7 @@ class GraphActivity : CalcBaseActivity() {
     private fun addFormula(id: Int, plot: Plot.OfX, isDerivative: Boolean) {
         val text = line(id)?.text ?: return
         lifecycleScope.launch {
-            val formula = withContext(Dispatchers.Default) { formulaOf(plot.node, isDerivative, graph.options.degrees) }
+            val formula = withContext(Dispatchers.Default) { formulaOf(plot.node, isDerivative, graph.options.degrees, viewModel.library) }
             when {
                 formula != null -> insertLine("y=$formula", id, false)
                 // The engine can still calculate the slope without a formula
@@ -730,7 +742,7 @@ class GraphActivity : CalcBaseActivity() {
             val (analysis, derivative, antiderivative) = withContext(Dispatchers.Default) {
                 Triple(
                     Analyzer(view.left - view.width, view.right + view.width, degrees).analyze(plot.f),
-                    formulaOf(plot.node, true, degrees), formulaOf(plot.node, false, degrees)
+                    formulaOf(plot.node, true, degrees, viewModel.library), formulaOf(plot.node, false, degrees, viewModel.library)
                 )
             }
             if (!isFinishing) showAnalysis(this@GraphActivity, line.text, analysis, derivative, antiderivative) { point ->

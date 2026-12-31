@@ -37,6 +37,8 @@ import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.argumentHint
 import yetzio.yetcalc.component.continueResult
 import yetzio.yetcalc.component.loadSettings
+import yetzio.yetcalc.extension.ActiveExtensions
+import yetzio.yetcalc.extension.ExtensionStore
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.changeSign
 import yetzio.yetcalc.component.startsNewCalculation
@@ -53,6 +55,7 @@ import yetzio.yetcalc.widget.CalcTextListener
 
 class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var mviewModel: CalcViewModel
+    private lateinit var extensions: ActiveExtensions
     private val mCoroutineScope = CoroutineScope(Dispatchers.Main)
     private val IOCoroutineScope = CoroutineScope(Dispatchers.IO)
     private var variable_charlist = ArrayList<String>()
@@ -322,6 +325,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
             mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
             initCalculationPrefs()
+            setupCalcModeSelector()
 
             if(textexpression.text!!.isNotEmpty())
                 evaluate_expr()
@@ -403,6 +407,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun initCalculationPrefs(){
+        extensions = ExtensionStore.get(this)
+        Calc.library = extensions.library
         Calc.loadSettings(preferences)
     }
 
@@ -442,25 +448,28 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         val calcModeTV = calcModeSelector.editText as? AutoCompleteTextView
 
         // The list says what each mode is for, there is no space for that in the closed box
-        val titles = KEY_MODES.map { "${it.name}  ${it.title ?: getString(it.titleId)}" }
+        val titles = keyModes.map { "${it.name}  ${it.title ?: getString(it.titleId)}" }
         calcModeTV?.setAdapter(ArrayAdapter(this, R.layout.list_item_alt, titles))
         calcModeTV?.dropDownWidth = (280 * resources.displayMetrics.density).toInt()
 
         calcModeTV?.setOnItemClickListener { _, _, position, _ ->
             mviewModel.keyMode = position
-            calcModeTV.setText(KEY_MODES[position].name, false)
+            calcModeTV.setText(keyModes[position].name, false)
             setFunctionKeys()
         }
 
-        if(mviewModel.keyMode !in KEY_MODES.indices) mviewModel.keyMode = 0
-        calcModeTV?.setText(KEY_MODES[mviewModel.keyMode].name, false)
+        if(mviewModel.keyMode !in keyModes.indices) mviewModel.keyMode = 0
+        calcModeTV?.setText(keyModes[mviewModel.keyMode].name, false)
         setFunctionKeys()
     }
+
+    // Extensions can add modes to the ones of the app
+    private val keyModes get() = KEY_MODES + extensions.keyModes
 
     private val functionKeys get() = listOf(sqrootbt, othconstbt, factbt, sinbt, cosbt, tanbt, ebt, lnbt, logbt)
 
     private fun setFunctionKeys(){
-        for((button, key) in functionKeys.zip(KEY_MODES[mviewModel.keyMode].keys)) button.text = key.label
+        for((button, key) in functionKeys.zip(keyModes[mviewModel.keyMode].keys)) button.text = key.label
     }
 
     fun setOnClickListeners(){
@@ -707,7 +716,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             R.id.sqrtbutton, R.id.otherconstbutton, R.id.factbutton, R.id.sinbutton, R.id.cosbutton, R.id.tanbutton,
             R.id.eulernumbutton, R.id.naturallogbt, R.id.commonlogbt -> {
                 val place = functionKeys.indexOfFirst { it.id == id }
-                addExpression(KEY_MODES[mviewModel.keyMode].keys[place].input)
+                addExpression(keyModes[mviewModel.keyMode].keys[place].input)
                 evaluate_expr()
             }
             R.id.angleconvbutton -> {

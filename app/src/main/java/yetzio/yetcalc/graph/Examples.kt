@@ -25,9 +25,9 @@ val GRAPH_EXAMPLES = listOf(
 )
 
 /** The derivative or an antiderivative of [node] by x as text, null if there is no formula. */
-fun formulaOf(node: Node, isDerivative: Boolean, degrees: Boolean): String? = try {
+fun formulaOf(node: Node, isDerivative: Boolean, degrees: Boolean, library: Library = Library()): String? = try {
     val symbolic = Symbolic(degrees)
-    val result = if (isDerivative) symbolic.simplify(symbolic.derivative(node, "x")) else Antiderivative(degrees, Library()).of(node, "x")
+    val result = if (isDerivative) symbolic.simplify(symbolic.derivative(node, "x")) else Antiderivative(degrees, library).of(node, "x")
     result?.let(Symbolic::format)
 } catch (_: Symbolic.Unknown) {
     null

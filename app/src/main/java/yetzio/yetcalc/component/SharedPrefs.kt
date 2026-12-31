@@ -128,6 +128,12 @@ object SharedPrefs {
     const val GRAPH = "graph"
     const val SAVED_GRAPHS = "savedGraphs"
 
+    // EXTENSIONS AND TOOLS
+    const val EXTENSIONS = "extensions"
+    const val TOOLS = "tools"
+    const val THEME_CATALOG = "themeCatalog"
+    const val EXTENSION_CATALOG = "extensionCatalog"
+
     // PREFERRED MODE
     const val PREFMODEKEY = "prefmodekey"
 

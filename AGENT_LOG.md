@@ -2,6 +2,31 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Community themes, extensions, tools and an optional language model
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Community themes and extensions are lists in their own repositories (`extension/Catalog.kt`, `CatalogFragment`). The address can be changed on the screen.
+  Files are checked with a hash. Popularity comes from the download numbers of GitHub releases.
+- Extensions (`extension/`) are JSON files with functions, constants, function keys, tools, modes, units and graph examples.
+- New mode Tools (`ToolsActivity`, `tools/`): templates, a sentence reader with rules, saved tools and own tools from formulas.
+- Optional language model (`model/`): reads GGUF files of Llama, Qwen2 and Qwen3 models in plain Kotlin. The download service of Android loads the file.
+  The model writes a formula with named numbers, and the engine calculates it. What the model read before the question is saved in a file.
+- The language model is excluded from system backups.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator. The catalogues were tested with a local server, because their repositories are not public yet.
+- Model answers were compared with known results for 16 questions. Speed on real phones was not measured.
+
+**Good to know**
+
+- The loops over byte arrays in `LanguageModel` are simple on purpose: Android turns them into vector instructions on ARM64, but not on x86 emulators.
+- Models are slow in debug builds, use the release build to try them.
+- Until the two catalogue repositories are public, their screens say that the list could not be loaded.
+
 ## 2026-12-31: Graphing mode
 
 **Model:** Claude Opus 5.6

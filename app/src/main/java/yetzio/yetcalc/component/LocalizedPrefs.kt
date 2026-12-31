@@ -19,7 +19,7 @@ private val UNTRANSLATED_THEMES = listOf(SharedPrefs.FESTIVE_THEME, SharedPrefs.
 
 private val MODE_NAMES = mapOf(
     "calculator" to R.string.calculator, "converter" to R.string.converter,
-    "programmer" to R.string.programmer, "date" to R.string.date_mode, "graph" to R.string.graph_mode
+    "programmer" to R.string.programmer, "date" to R.string.date_mode, "graph" to R.string.graph_mode, "tools" to R.string.tools_mode
 )
 
 /** The settings that are saved as translated text: the fixed name and the current text of each value. */

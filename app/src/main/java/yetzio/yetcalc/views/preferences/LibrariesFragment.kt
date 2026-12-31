@@ -28,7 +28,7 @@ class LibrariesFragment : PreferenceFragmentCompat() {
         val json = resources.openRawResource(R.raw.aboutlibraries).bufferedReader().use { it.readText() }
         val rows = parseLibraries(json).map { it to row(context, it) }
 
-        screen.addPreference(SearchRow(context) { text ->
+        screen.addPreference(SearchRow(context, "") { text ->
             for ((library, row) in rows) row.isVisible = listOf(library.name, library.authors, library.licenses.joinToString { it.name })
                 .any { it.contains(text.trim(), ignoreCase = true) }
         })
@@ -69,7 +69,8 @@ class LibrariesFragment : PreferenceFragmentCompat() {
     }
 }
 
-private class SearchRow(context: Context, private val onSearch: (String) -> Unit) : Preference(context) {
+/** A search field that fills a row of the list. */
+class SearchRow(context: Context, private val start: String, private val onSearch: (String) -> Unit) : Preference(context) {
     init {
         isPersistent = false
         isSelectable = false
@@ -81,6 +82,7 @@ private class SearchRow(context: Context, private val onSearch: (String) -> Unit
         val input = holder.findViewById(R.id.searchInput) as EditText
         if (input.tag == null) {
             input.tag = this
+            input.setText(start)
             input.doAfterTextChanged { onSearch(it.toString()) }
         }
     }

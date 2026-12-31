@@ -420,6 +420,16 @@
         <item name="iconGravity">textStart</item>
     </style>
 
+    <style name="CatalogButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">?attr/numberButtonClickedColor</item>
+        <item name="android:textColor">?attr/textExpressionColor</item>
+        <item name="android:fontFamily">@font/nunitosans</item>
+        <item name="rippleColor">?attr/altRippleColor</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+    </style>
+
     <style name="PinButton" parent="Widget.Material3.Button.IconButton">
         <item name="android:background">@drawable/pinbg</item>
         <item name="backgroundTint">@null</item>

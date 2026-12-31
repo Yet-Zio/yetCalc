@@ -18,6 +18,13 @@
 
         <!-- The imported themes are listed before these -->
         <Preference
+            android:key="themecatalog"
+            android:order="999"
+            android:icon="@drawable/outline_palette_24"
+            android:title="@string/theme_catalog"
+            android:summary="@string/theme_catalog_summary" />
+
+        <Preference
             android:key="themeimport"
             android:order="1000"
             android:icon="@drawable/round_upload_file_24"

@@ -9,6 +9,9 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import yetzio.yetcalc.enums.NumberSystem
 import yetzio.yetcalc.enums.UnitType
+import yetzio.yetcalc.extension.parseExtensions
+import yetzio.yetcalc.extension.webAddress
+import yetzio.yetcalc.extension.writeExtensions
 import yetzio.yetcalc.graph.Graph
 import yetzio.yetcalc.graph.parseGraphs
 import yetzio.yetcalc.graph.writeGraphs
@@ -58,7 +61,8 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
         SharedPrefs.INGREDIENT, SharedPrefs.INGREDIENT_DENSITIES,
         SharedPrefs.FESTIVE_CHOICE, SharedPrefs.CUSTOM_CHOICE, SharedPrefs.CUSTOM_THEMES,
         SharedPrefs.TIME_PLACES, SharedPrefs.TIME_HOME,
-        SharedPrefs.GRAPH, SharedPrefs.SAVED_GRAPHS
+        SharedPrefs.GRAPH, SharedPrefs.SAVED_GRAPHS,
+        SharedPrefs.EXTENSIONS, SharedPrefs.TOOLS, SharedPrefs.THEME_CATALOG, SharedPrefs.EXTENSION_CATALOG
     )
 
     fun write(backup: Backup): String {
@@ -151,6 +155,10 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
             SharedPrefs.GRAPH -> Graph.fromText(value)?.toJson()?.toString()
             SharedPrefs.SAVED_GRAPHS -> writeGraphs(parseGraphs(value))
             SharedPrefs.CUSTOM_UNITS -> writeCustomUnits(parseCustomUnits(value))
+            SharedPrefs.EXTENSIONS -> writeExtensions(parseExtensions(value))
+            // Tools can use functions of extensions, so they are only checked when they are shown
+            SharedPrefs.TOOLS -> value.takeIf { it.startsWith("[") }
+            SharedPrefs.THEME_CATALOG, SharedPrefs.EXTENSION_CATALOG -> webAddress(value)
             else -> value
         }
     }

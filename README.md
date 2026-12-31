@@ -32,6 +32,9 @@ We’d love your help translating **yetCalc** into more languages!
 - New calculation engine, written for yetCalc: more functions, up to 300 digits and an app of about a quarter of the size
 - Equations, inequalities and formulas with several variables
 - Graphing mode: functions, equations, inequalities, polar and parametric curves, sliders, analysis and tables
+- Tools: write what you want to know, or use templates for tips, loans, fuel and more, and save your own
+- Community themes and extensions, installed with one tap
+- Optional AI model for questions in Tools, which runs only on your phone
 
 ## What's new in 2.1.0
 
@@ -74,6 +77,7 @@ Theme Changes
 - (👨‍💻)Programmer
 - (📅)Date & time
 - (📈)Graphing
+- (🧰)Tools
 
 ## Features
 

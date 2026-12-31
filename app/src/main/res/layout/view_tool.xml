@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/toolBack"
+            style="@style/GraphPlainButton"
+            android:contentDescription="@string/tool_all"
+            app:icon="@drawable/round_arrow_back_24" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/toolName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:fontFamily="@font/nunitosans"
+            android:paddingHorizontal="8dp"
+            android:textColor="?attr/textExpressionColor"
+            android:textSize="20sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/toolSave"
+            style="@style/CatalogButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tool_save" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/toolMenu"
+            style="@style/GraphPlainButton"
+            android:contentDescription="@string/tool_options"
+            app:icon="@drawable/round_more_vert_24" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/toolDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosans"
+        android:paddingHorizontal="4dp"
+        android:paddingBottom="8dp"
+        android:textColor="?attr/textResultColor"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:id="@+id/toolResults"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/tool_results_bg"
+        android:orientation="vertical"
+        android:paddingVertical="10dp" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/toolModelNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunitosans"
+        android:paddingHorizontal="4dp"
+        android:paddingBottom="12dp"
+        android:text="@string/ask_model_note"
+        android:textColor="?attr/textResultColor"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/toolFields"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/toolAskModel"
+        style="@style/CatalogButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/ask_model_instead"
+        android:visibility="gone" />
+</LinearLayout>

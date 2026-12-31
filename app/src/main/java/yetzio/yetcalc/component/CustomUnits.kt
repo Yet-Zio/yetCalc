@@ -5,6 +5,7 @@ import androidx.core.content.edit
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import yetzio.yetcalc.engine.Rational
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.utils.getUnitsList
 
@@ -19,6 +20,8 @@ private const val MAX_NAME_LENGTH = 40
 data class CustomUnit(
     val id: Int, val type: UnitType, val name: String, val size: String, val reference: Int, val offset: String = "0"
 ) {
+    val isUsable get() = toConvUnit() != null
+
     internal fun toConvUnit(): ConvUnit? {
         val base = UNITS[type]?.getOrNull(reference) as? LinearUnit ?: return null
         val size = parseAmount(size)?.takeIf { it.num.signum() > 0 || (type == UnitType.TEMPERATURE && !it.isZero) } ?: return null
@@ -26,6 +29,9 @@ data class CustomUnit(
         return LinearUnit(base.factor * size, base.factor * offset + base.offset)
     }
 }
+
+/** The position of the unit that all others of this group are defined with, like the metre. */
+fun baseUnit(type: UnitType): Int = UNITS.getValue(type).indexOfFirst { it is LinearUnit && it.factor == Rational.ONE && it.offset.isZero }
 
 internal class NamedUnit(val id: Int, val name: String, val unit: ConvUnit, val custom: CustomUnit? = null)
 

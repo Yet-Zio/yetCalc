@@ -5,5 +5,6 @@ enum class CalcView {
     CONVERTER,
     PROGRAMMER,
     DATE,
-    GRAPH
+    GRAPH,
+    TOOLS
 }

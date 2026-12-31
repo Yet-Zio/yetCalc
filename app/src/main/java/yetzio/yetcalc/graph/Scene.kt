@@ -17,7 +17,7 @@ class Curve(val line: GraphLine, val plot: Plot, val parts: List<Line>, val mask
 class Scene(val view: Viewport, val results: Map<Int, PlotResult>, val curves: List<Curve>, val selected: Int?, val points: List<SpecialPoint>)
 
 /** Prepares drawings away from the main thread. Everything that did not change is used again. */
-class SceneMaker(private val library: Library = Library()) {
+class SceneMaker(@Volatile var library: Library = Library()) {
     private var lastTexts: List<Any>? = null
     private var lastResults: List<PlotResult> = emptyList()
     private var lastView: List<Any>? = null
@@ -26,7 +26,7 @@ class SceneMaker(private val library: Library = Library()) {
     fun make(request: SceneRequest, isCancelled: () -> Boolean): Scene? {
         val graph = request.graph
         val options = graph.options
-        val texts = listOf(graph.lines.map { it.text }, graph.sliders.mapValues { it.value.value }, options.degrees)
+        val texts = listOf(graph.lines.map { it.text }, graph.sliders.mapValues { it.value.value }, options.degrees, library)
         if (texts != lastTexts) {
             val filled = graph.lines.filter { it.text.isNotBlank() }
             val read = PlotReader(options.degrees, library).read(filled.map { it.text }, graph.sliders.mapValues { it.value.value }).iterator()

@@ -31,6 +31,18 @@
         android:summary="@string/programmersubtext"
         app:icon="@drawable/ic_baseline_code_24" />
 
+    <androidx.preference.Preference
+        android:key="extensions"
+        app:title="@string/extensions"
+        android:summary="@string/extensions_summary"
+        app:icon="@drawable/ic_extension_24" />
+
+    <androidx.preference.Preference
+        android:key="model"
+        app:title="@string/model"
+        android:summary="@string/model_summary"
+        app:icon="@drawable/ic_tools_24" />
+
     <PreferenceCategory
         app:allowDividerAbove="false"
         app:title="@string/appctgtitle">

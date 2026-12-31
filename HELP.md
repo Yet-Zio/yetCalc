@@ -12,6 +12,22 @@
     Your calculations are only saved if you turn on Include history. The file is not encrypted.
     When you load a file, your settings are replaced. Its calculations are added to your history and nothing is removed.
 
+3. How do I get themes that others made?
+
+    Go to Settings > Appearance > Community themes. You can search and sort the list and install a theme with one tap. To share your own theme, export it
+    and add it to [yetCalc-themes](https://github.com/Yet-Zio/yetCalc-themes) with a pull request.
+
+4. When does yetCalc use the internet?
+
+    Only for these four things, and only when you use them:
+
+    1. Currency conversions
+    2. The list of community themes, and themes you install from it (GitHub)
+    3. The list of extensions, and extensions you install from it (GitHub)
+    4. Downloading an AI model, if you choose one (Hugging Face)
+
+    There are no accounts, no ads and no statistics about you. Like with any website, these services can see your IP address.
+
 ## Calculator
 
 1. How do I access Scientific mode?
@@ -292,3 +308,46 @@
     No. Android shows its own file picker, and yetCalc can only use the file that you choose there. This works the same on old and new versions of Android.
 
 (you can notify us if an issue is not mentioned here!)
+
+## Tools
+
+1. What are tools?
+
+    Small calculators with fields, for example for a tip, a loan or fuel. Open Tools from the list of modes and choose a template, or write what you want
+    to know, like Split a $135 bill with 18% tip for 4 people. Tap Save to keep a tool with your numbers.
+
+2. How does yetCalc understand my sentence?
+
+    With rules: it looks for words and units it knows and puts every number into the field that fits. This works without internet and without AI. If the
+    wrong field was filled, just change the number. English sentences work best, other languages depend on the translation.
+
+3. Can I make my own tool?
+
+    Yes, tap Make your own and write one formula per line, like Total = price*(1+tax/100). Every name that is not known becomes a field.
+
+4. What is the AI model for?
+
+    It is optional and not part of the app. When the rules do not understand a question, a model can write a formula for it, and the calculator does the
+    maths. Go to Settings > AI model to download one, or to use your own file. Everything runs on your phone, your questions never leave it.
+
+5. Do I need a good phone for the AI model?
+
+    Yes. The models are 400 to 650 MB large and need 4 GB of memory or more. Preparing the model once and answering can take from some seconds to minutes.
+    Small models make mistakes, so look at the formula above the result. An answer that ignores one of your numbers is not shown at all.
+
+## Extensions
+
+1. What can extensions do?
+
+    Add functions, constants and function keys to the calculator, tools, whole modes, units and examples for graphs. Some have their own settings.
+    Go to Settings > Extensions > Browse extensions.
+
+2. Are extensions safe?
+
+    They contain only formulas, texts and numbers, no program code. They cannot read your files, use the internet or see what you calculate. A wrong formula
+    can still give a wrong result, so use extensions of people you trust for important things.
+
+3. How do I make an extension?
+
+    An extension is a text file. The format and examples are in [yetCalc-extensions](https://github.com/Yet-Zio/yetCalc-extensions). You can try your file
+    with Add from a file.

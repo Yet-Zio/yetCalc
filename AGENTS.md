@@ -19,6 +19,9 @@ Single module, `:app`, package `yetzio.yetcalc`. Under `app/src/main/java/yetzio
 | `engine/` | The calculation engine, plain Kotlin without Android: parser, evaluator, equations, derivatives and integrals |
 | `component/` | `Calculator` (uses the engine), `ProgrammerCalculator` (EvalEx), `UnitConv`, history, preference keys (`SharedPrefs.kt`) |
 | `graph/` | Graphing mode without Android: reading lines, sampling curves, analysis. `widget/GraphView` draws it |
+| `extension/` | Extensions without Android code where possible: file format, checks, storage, and the catalogue of themes and extensions |
+| `tools/` | Tools mode: templates, reading sentences with rules (`Ask`), saved tools, questions to the language model (`Thinker`) |
+| `model/` | The optional language model: GGUF files, tokenizer, calculation, download. Plain Kotlin, no native code |
 | `views/` | Activities; `views/fragments/` has one fragment per converter group, `views/preferences/` the settings screens |
 | `config/` | `CalcBaseActivity` (theme setup), shortcuts, activity tracking |
 | `widget/` | Custom views and preferences |
@@ -83,8 +86,15 @@ Nothing is pinned.
 - **Imported themes replace the `custom_*` colors at runtime** with `ColorResourcesOverride`, a restricted class of the Material library. Check that they
   still work after every update of that library. The keys in theme files (`ColorRole.key`) must not change.
 - **The floating calculator is optional.** Only ask for its permission when someone opens it, and do not use that permission elsewhere.
-- **Internet access is for currency rates only.** Do not add other network calls. New rate sources need a mention in
-  `HELP.md`.
+- **Internet access is only for currency rates, the two catalogues and downloading a model**, each only after the user opened or asked for it. Nothing
+  about the user is sent. Do not add other network calls. New sources need a mention in `HELP.md` and the store text.
+- **Extensions are data, never code.** They are checked by `parseExtension` before they are stored. The format is described in `FORMAT.md` of the
+  extension repository. Raise `EXTENSION_FORMAT` only for changes that older versions cannot read.
+- **The catalogues need `index.json`, whose hashes must fit the files.** The repositories build it with a script. Download numbers come from GitHub
+  releases, the app does not count anything.
+- **The language model stays optional.** No model in the APK, no download without the sheet that explains size and phone. `MODEL_OFFERS` has fixed versions
+  with hashes and only free licences. The model writes formulas, the engine calculates, and `readAnswer` rejects answers that skip or invent numbers.
+- **The sentence reader takes its words from `ask_*` strings.** They are lists, not texts, so their comments explain the format to translators.
 - `minSdk` is 28. Newer APIs need a version check.
 
 ## Workflow

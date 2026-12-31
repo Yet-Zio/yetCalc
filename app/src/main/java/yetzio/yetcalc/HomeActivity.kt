@@ -10,6 +10,7 @@ import yetzio.yetcalc.views.CalculatorActivity
 import yetzio.yetcalc.views.DateCalcActivity
 import yetzio.yetcalc.views.GraphActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
+import yetzio.yetcalc.views.ToolsActivity
 import yetzio.yetcalc.views.UnitConvActivity
 
 class HomeActivity : AppCompatActivity() {
@@ -31,6 +32,7 @@ class HomeActivity : AppCompatActivity() {
             getString(R.string.programmer) -> ProgramCalcActivity::class.java
             getString(R.string.date_mode) -> DateCalcActivity::class.java
             getString(R.string.graph_mode) -> GraphActivity::class.java
+            getString(R.string.tools_mode) -> ToolsActivity::class.java
             else -> CalculatorActivity::class.java
         }
 
