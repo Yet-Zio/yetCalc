@@ -10,9 +10,11 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -23,6 +25,8 @@ import androidx.preference.PreferenceViewHolder
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
+import java.io.IOException
+import java.text.NumberFormat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -43,14 +47,14 @@ import yetzio.yetcalc.extension.CatalogLoader
 import yetzio.yetcalc.extension.CatalogOrder
 import yetzio.yetcalc.extension.ExtensionException
 import yetzio.yetcalc.extension.ExtensionStore
+import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.extension.parseExtension
 import yetzio.yetcalc.extension.search
 import yetzio.yetcalc.extension.webAddress
+import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.SettingsActivity
 import yetzio.yetcalc.widget.ThemePicture
 import yetzio.yetcalc.widget.applyTheme
-import java.io.IOException
-import java.text.NumberFormat
 
 private const val PAGE = 20
 
@@ -78,6 +82,8 @@ abstract class CatalogFragment(
     protected abstract fun install(entry: CatalogEntry, content: String): String
     protected abstract fun open(entry: CatalogEntry)
     protected open fun picture(entry: CatalogEntry): Drawable? = null
+    /** The size of the picture in the list, and its height on the page of an entry, in dp. */
+    protected open val pictureSize = Triple(60, 84, 200)
     protected open val hasBrightness = false
 
     private lateinit var state: CatalogState
@@ -163,6 +169,7 @@ abstract class CatalogFragment(
         summary = listOf(entry.author, downloads(entry)).filter { it.isNotEmpty() }.joinToString(" · ")
         description = entry.description
         icon = picture(entry)
+        iconSize = pictureSize.first to pictureSize.second
         val action = action(entry)
         button = getString(if (entry.id in installing) R.string.catalog_installing else action.label)
         isButtonEnabled = entry.id !in installing && action != Action.IN_USE
@@ -215,7 +222,7 @@ abstract class CatalogFragment(
         picture(entry)?.let { picture ->
             val density = resources.displayMetrics.density
             sheet.content.addView(ImageView(requireContext()).apply { setImageDrawable(picture); scaleType = ImageView.ScaleType.FIT_CENTER },
-                android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, (200 * density).toInt()))
+                android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, (pictureSize.third * density).toInt()))
         }
         if (entry.description.isNotEmpty()) sheet.text(entry.description)
         if (entry.adds.isNotEmpty()) sheet.text(getString(R.string.extension_adds, entry.adds))
@@ -310,6 +317,11 @@ class ThemeCatalogFragment : CatalogFragment(
 class ExtensionCatalogFragment : CatalogFragment(
     SharedPrefs.EXTENSION_CATALOG, "https://raw.githubusercontent.com/Yet-Zio/yetCalc-extensions/main/", R.string.extension_catalog, R.string.extension_catalog_note
 ) {
+    override val pictureSize = Triple(32, 32, 48)
+
+    override fun picture(entry: CatalogEntry): Drawable = ContextCompat.getDrawable(requireContext(), extensionIcon(entry.icon))!!.mutate()
+        .apply { setTint(requireContext().getThemeColor(R.attr.calcTextDefaultColor)) }
+
     override fun action(entry: CatalogEntry): Action {
         val installed = ExtensionStore.get(requireContext()).all.find { it.extension.id == entry.id } ?: return Action.INSTALL
         return if (installed.extension.version != entry.version) Action.UPDATE else Action.OPEN
@@ -331,6 +343,7 @@ class CatalogRow(context: Context) : Preference(context) {
     var button = ""
     var isButtonEnabled = true
     var onButton: () -> Unit = {}
+    var iconSize = 60 to 84
 
     init {
         isPersistent = false
@@ -341,6 +354,11 @@ class CatalogRow(context: Context) : Preference(context) {
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
         holder.isDividerAllowedAbove = false
+        val density = context.resources.displayMetrics.density
+        holder.findViewById(android.R.id.icon).updateLayoutParams {
+            width = (iconSize.first * density).toInt()
+            height = (iconSize.second * density).toInt()
+        }
         (holder.findViewById(R.id.catalogDescription) as TextView).apply {
             text = description
             isVisible = description.isNotEmpty()

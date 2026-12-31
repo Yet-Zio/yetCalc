@@ -27,6 +27,7 @@ import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.extension.ExtensionStore
+import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.DateCalcActivity
@@ -227,7 +228,7 @@ open class CalcBaseActivity : AppCompatActivity() {
             ModeChoice(getString(it.name), it.icon, it.view == currentView && currentExtensionMode == null, Intent(applicationContext, it.activity))
         } + ExtensionStore.get(this).modes.map {
             val intent = Intent(applicationContext, ToolsActivity::class.java).putExtra(ToolsActivity.EXTENSION_MODE, it.id)
-            ModeChoice(it.name, R.drawable.ic_extension_24, it.id == currentExtensionMode, intent)
+            ModeChoice(it.name, extensionIcon(it.icon), it.id == currentExtensionMode, intent)
         }
         val current = choices.first { it.isCurrent }
         val others = choices - current

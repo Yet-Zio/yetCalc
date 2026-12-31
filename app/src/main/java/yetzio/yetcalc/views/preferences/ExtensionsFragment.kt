@@ -31,6 +31,7 @@ import yetzio.yetcalc.extension.FieldType
 import yetzio.yetcalc.extension.InstalledExtension
 import yetzio.yetcalc.extension.MAX_EXTENSION_BYTES
 import yetzio.yetcalc.extension.ToolField
+import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.extension.fieldNumber
 import yetzio.yetcalc.extension.parseExtension
 import yetzio.yetcalc.utils.getThemeColor
@@ -88,7 +89,7 @@ class ExtensionsFragment : PreferenceFragmentCompat() {
         preferenceScreen.removeAll()
         val installed = group(R.string.extension_installed)
         val all = ExtensionStore.get(requireContext()).all
-        for (item in all) row(installed, item.extension.name, listOfNotNull(getString(R.string.extension_off).takeIf { !item.isOn }, summary(item.extension)).joinToString(" · ")) {
+        for (item in all) row(installed, item.extension.name, listOfNotNull(getString(R.string.extension_off).takeIf { !item.isOn }, summary(item.extension)).joinToString(" · "), extensionIcon(item.extension.icon)) {
             parentFragmentManager.openSettings(ExtensionFragment.of(item.extension.id))
         }
         if (all.isEmpty()) row(installed, getString(R.string.extension_none))

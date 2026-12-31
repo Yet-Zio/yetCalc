@@ -242,5 +242,5 @@ fun customTool(name: String, formulas: String, known: Library = Library(), old: 
         results += (old?.results?.find { it.label == label } ?: ToolResult(label, "")).copy(label = label.ifEmpty { "${i + 1}" }, expression = expression, name = resultName)
     }
     if (fields.size > 20) return null
-    return Tool(id, name, old?.description.orEmpty(), fields.values.toList(), results)
+    return Tool(id, name, old?.description.orEmpty(), fields.values.toList(), results, old?.icon.orEmpty())
 }

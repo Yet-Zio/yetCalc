@@ -40,7 +40,8 @@ class City(
 
 private val ACCENTS = Regex("\\p{Mn}+")
 
-private fun plain(text: String) = Normalizer.normalize(text, Normalizer.Form.NFD).replace(ACCENTS, "").lowercase(Locale.ROOT)
+/** Small letters without accents, to search. */
+internal fun plain(text: String) = Normalizer.normalize(text, Normalizer.Form.NFD).replace(ACCENTS, "").lowercase(Locale.ROOT)
 
 /** Reads lines like "Mumbai|IN|Asia/Kolkata|19.0|72.9|Bombay". Zones this device does not know are left out. */
 internal fun parseCities(lines: Sequence<String>, zones: Set<String> = ZoneId.getAvailableZoneIds()): List<City> {

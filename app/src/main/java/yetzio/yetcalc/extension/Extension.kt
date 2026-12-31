@@ -28,9 +28,9 @@ class ExtensionException(val reason: Reason, val detail: String = "") : Exceptio
 class Described(val name: String, val usage: String, val description: String)
 
 /** A screen of its own in the mode list, with one or more tools. */
-class ExtensionMode(val id: String, val name: String, val tools: List<Tool>)
+class ExtensionMode(val id: String, val name: String, val tools: List<Tool>, val icon: String)
 
-class ExtensionGraph(val name: String, val graph: Graph)
+class ExtensionGraph(val name: String, val graph: Graph, val icon: String)
 
 /**
  * An addition to the app. It is only data: names, texts and expressions, which are calculated by the engine. There is no code in it,
@@ -40,6 +40,8 @@ class Extension(
     val id: String, val name: String, val version: String, val author: String, val contact: String, val description: String, val license: String,
     val settings: List<ToolField>, val functions: List<Described>, val constants: List<Described>, val definitions: Definitions,
     val keyModes: List<KeyMode>, val tools: List<Tool>, val modes: List<ExtensionMode>, val graphs: List<ExtensionGraph>, val units: List<CustomUnit>,
+    /** A name from [EXTENSION_ICONS], also for everything in it that has no icon of its own. */
+    val icon: String,
     /** The file, to save it. */
     val json: JsonObject
 )
@@ -125,6 +127,7 @@ private fun readExtension(json: JsonObject, values: Map<String, String>): Extens
     if (!ID.matches(id)) wrong("id")
     val name = json.text("name", 60).ifEmpty { wrong("name") }
 
+    val icon = json.text("icon", 20)
     val settings = json.objects("settings", 30, "settings").map { readField(it, "settings") }
     val constants = LinkedHashMap<String, Node>()
     for (setting in settings) {
@@ -161,17 +164,17 @@ private fun readExtension(json: JsonObject, values: Map<String, String>): Extens
         if (keys.size != KeyMode.KEYS) wrong("keys: $title")
         KeyMode(item.text("name", 5).ifEmpty { title.take(5) }, title, 0, keys)
     }
-    val tools = json.objects("tools", 50, "tools").map { item -> readTool(item, definitions, "tools").let { it.copy(id = "$id/${it.id.ifEmpty { it.name }}") } }
+    val tools = json.objects("tools", 50, "tools").map { item -> readTool(item, definitions, "tools").let { it.copy(id = "$id/${it.id.ifEmpty { it.name }}", icon = it.icon.ifEmpty { icon }) } }
     if (tools.map { it.id }.distinct().size != tools.size) wrong("tools: id")
     val modes = json.objects("modes", 5, "modes").map { item ->
         val mode = item.text("id", 40)
         val names = item["tools"]?.asJsonArray?.map { "$id/${it.asString}" }.orEmpty()
         val used = names.map { tool -> tools.find { it.id == tool } ?: wrong("modes: $tool") }
         if (!ID.matches(mode) || used.isEmpty()) wrong("modes: $mode")
-        ExtensionMode("$id/$mode", item.text("name", 30).ifEmpty { wrong("modes: name") }, used)
+        ExtensionMode("$id/$mode", item.text("name", 30).ifEmpty { wrong("modes: name") }, used, item.text("icon", 20).ifEmpty { icon })
     }
     val graphs = json.objects("graphs", 30, "graphs").map { item ->
-        ExtensionGraph(item.text("name", 60).ifEmpty { wrong("graphs: name") }, Graph.fromJson(item) ?: wrong("graphs: ${item.text("name", 60)}"))
+        ExtensionGraph(item.text("name", 60).ifEmpty { wrong("graphs: name") }, Graph.fromJson(item) ?: wrong("graphs: ${item.text("name", 60)}"), icon)
     }
     val units = json.objects("units", 100, "units").map { item ->
         val unit = item.text("name", 40)
@@ -183,6 +186,6 @@ private fun readExtension(json: JsonObject, values: Map<String, String>): Extens
     if (functions.isEmpty() && describedConstants.isEmpty() && keyModes.isEmpty() && tools.isEmpty() && graphs.isEmpty() && units.isEmpty()) wrong("empty")
     return Extension(
         id, name, json.text("version", 20).ifEmpty { "1.0" }, json.text("author", 60), json.text("contact", 200), json.text("description", 1000), json.text("license", 40),
-        settings, describedFunctions, describedConstants, definitions, keyModes, tools, modes, graphs, units, json
+        settings, describedFunctions, describedConstants, definitions, keyModes, tools, modes, graphs, units, icon, json
     )
 }

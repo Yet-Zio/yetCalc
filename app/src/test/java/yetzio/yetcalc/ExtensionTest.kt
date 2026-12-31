@@ -14,6 +14,7 @@ import yetzio.yetcalc.extension.Extension
 import yetzio.yetcalc.extension.ExtensionException
 import yetzio.yetcalc.extension.InstalledExtension
 import yetzio.yetcalc.extension.calculate
+import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.extension.parseCatalog
 import yetzio.yetcalc.extension.parseExtension
 import yetzio.yetcalc.extension.parseExtensions
@@ -59,6 +60,19 @@ class ExtensionTest {
         assertEquals("Smoot", extension.units.single().name)
         val mars = parseExtension(FULL, mapOf("planet" to "0.38", "gravity" to "10"))
         assertEquals("7.60", mars.tools.single().calculate(emptyMap(), mars.definitions).single().text)
+    }
+
+    @Test
+    fun readsIcons() {
+        assertEquals(R.drawable.ic_bolt_24, extensionIcon("electricity"))
+        assertEquals("", parseExtension(FULL).tools.single().icon)
+        val extension = parseExtension(FULL.replaceFirst("\"version\"", "\"icon\": \"science\", \"version\"").replace("\"id\": \"lab\"", "\"id\": \"lab\", \"icon\": \"speed\""))
+        assertEquals("science", extension.icon)
+        // What has no icon of its own gets the one of the extension
+        assertEquals("science", extension.tools.single().icon)
+        assertEquals("speed", extension.modes.single().icon)
+        assertEquals(R.drawable.ic_speed_24, extensionIcon("speed"))
+        assertEquals(R.drawable.ic_extension_24, extensionIcon("from-the-future"))
     }
 
     @Test

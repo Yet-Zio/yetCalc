@@ -90,6 +90,8 @@ Nothing is pinned.
   about the user is sent. Do not add other network calls. New sources need a mention in `HELP.md` and the store text.
 - **Extensions are data, never code.** They are checked by `parseExtension` before they are stored. The format is described in `FORMAT.md` of the
   extension repository. Raise `EXTENSION_FORMAT` only for changes that older versions cannot read.
+- **Extensions choose icons by name** from `EXTENSION_ICONS`. The names are part of the format: never rename or remove one, and add new ones also to `ICONS` in
+  `scripts/catalog.py` and to `FORMAT.md` of the extension repository. Unknown names show a puzzle piece.
 - **The catalogues need `index.json`, whose hashes must fit the files.** The repositories build it with a script. Download numbers come from GitHub
   releases, the app does not count anything.
 - **The language model stays optional.** No model in the APK, no download without the sheet that explains size and phone. `MODEL_OFFERS` has fixed versions

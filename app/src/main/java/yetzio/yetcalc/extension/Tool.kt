@@ -28,7 +28,7 @@ data class ToolOption(val label: String, val value: String)
 data class ToolResult(val label: String, val expression: String, val decimals: Int? = null, val unit: String = "", val name: String = "")
 
 /** A small calculation with fields, which can be used again and again. */
-data class Tool(val id: String, val name: String, val description: String, val fields: List<ToolField>, val results: List<ToolResult>)
+data class Tool(val id: String, val name: String, val description: String, val fields: List<ToolField>, val results: List<ToolResult>, val icon: String = "")
 
 /** A value of a [ToolResult], or why there is none. */
 class ToolValue(val result: ToolResult, val text: String?, val error: MathError.Reason?)
@@ -89,6 +89,7 @@ internal fun Tool.toJson() = JsonObject().apply {
     addProperty("id", id)
     addProperty("name", name)
     if (description.isNotEmpty()) addProperty("description", description)
+    if (icon.isNotEmpty()) addProperty("icon", icon)
     add("fields", JsonArray().also { list ->
         for (field in fields) list.add(JsonObject().apply {
             addProperty("name", field.name)
@@ -133,7 +134,7 @@ internal fun readTool(json: JsonObject, definitions: Definitions, where: String)
         result
     }
     if (results.isEmpty()) wrong("$where: results")
-    return Tool(json.text("id", 60), json.text("name", 60).ifEmpty { wrong("$where: name") }, json.text("description", 300), fields, results)
+    return Tool(json.text("id", 60), json.text("name", 60).ifEmpty { wrong("$where: name") }, json.text("description", 300), fields, results, json.text("icon", 20))
 }
 
 internal fun readField(json: JsonObject, where: String): ToolField {

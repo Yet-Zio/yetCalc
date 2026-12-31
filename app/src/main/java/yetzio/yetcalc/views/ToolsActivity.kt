@@ -41,6 +41,7 @@ import yetzio.yetcalc.extension.FieldType
 import yetzio.yetcalc.extension.Tool
 import yetzio.yetcalc.extension.ToolField
 import yetzio.yetcalc.extension.calculate
+import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.extension.fieldNumber
 import yetzio.yetcalc.models.ToolsViewModel
 import yetzio.yetcalc.tools.Ask
@@ -149,7 +150,7 @@ class ToolsActivity : CalcBaseActivity() {
 
     private fun showList() {
         val mode = extensionMode
-        if (mode != null) return cards(mode.tools.map { Card(it.name, it.description, R.drawable.ic_extension_24) { open(it) } })
+        if (mode != null) return cards(mode.tools.map { Card(it.name, it.description, extensionIcon(it.icon)) { open(it) } })
 
         val own = saved.all
         if (own.isNotEmpty()) {
@@ -157,12 +158,12 @@ class ToolsActivity : CalcBaseActivity() {
             cards(own.map { item ->
                 val first = item.tool.calculate(item.values, extensions.definitions).firstOrNull()
                 val text = first?.text?.let { "${first.result.label}: ${withUnit(it, first.result.unit)}" } ?: item.tool.description
-                Card(item.tool.name, text, R.drawable.ic_bookmark_24) { open(item.tool, item.values, true) }
+                Card(item.tool.name, text, extensionIcon(item.tool.icon, R.drawable.ic_bookmark_24)) { open(item.tool, item.values, true) }
             })
         }
         if (extensions.tools.isNotEmpty()) {
             title(R.string.tool_from_extensions)
-            cards(extensions.tools.map { Card(it.name, it.description, R.drawable.ic_extension_24) { open(it) } })
+            cards(extensions.tools.map { Card(it.name, it.description, extensionIcon(it.icon)) { open(it) } })
         }
         title(R.string.tool_templates)
         val usesMiles = Locale.getDefault().country in listOf("US", "GB", "LR", "MM")

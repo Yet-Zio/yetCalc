@@ -55,6 +55,7 @@ import yetzio.yetcalc.dialogs.showAnalysis
 import yetzio.yetcalc.dialogs.showSliderSettings
 import yetzio.yetcalc.dialogs.showTable
 import yetzio.yetcalc.extension.ExtensionStore
+import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.graph.Analyzer
 import yetzio.yetcalc.graph.Fit
 import yetzio.yetcalc.graph.GRAPH_EXAMPLES
@@ -689,7 +690,7 @@ class GraphActivity : CalcBaseActivity() {
             load(example.toGraph(before.options.copy(degrees = false)), true)
             if (!before.isEmpty) message(getString(R.string.graph_replaced)) { load(before, false) }
         }
-        for (example in ExtensionStore.get(this).graphs) sheet.action(example.name, R.drawable.ic_extension_24) {
+        for (example in ExtensionStore.get(this).graphs) sheet.action(example.name, extensionIcon(example.icon)) {
             val before = graph
             load(example.graph, true)
             if (!before.isEmpty) message(getString(R.string.graph_replaced)) { load(before, false) }

@@ -2,6 +2,20 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Icons for extensions
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Extensions, their tools and their modes can name an `icon` from a fixed list (`extension/Icons.kt`). It appears in the catalogue, the settings, the list of
+  modes, Tools and graph examples. The new `ic_ext_*` drawings were made for the app.
+- The search in the catalogues ignores accents.
+
+**Checks**
+
+- Unit tests, debug and release builds, and the catalogues of a local server on an Android 15 emulator.
+
 ## 2026-12-31: Community themes, extensions, tools and an optional language model
 
 **Model:** Claude Opus 5.6

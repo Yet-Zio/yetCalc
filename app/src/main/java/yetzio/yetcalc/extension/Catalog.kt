@@ -5,6 +5,7 @@ import com.google.gson.JsonParser
 import yetzio.yetcalc.component.ColorTheme
 import yetzio.yetcalc.component.ThemeFileException
 import yetzio.yetcalc.component.parseThemeFile
+import yetzio.yetcalc.component.plain
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.ProtocolException
@@ -21,7 +22,7 @@ private const val TIMEOUT_MS = 15_000
 /** A theme or extension that others made. The [theme] is only there for themes, so that its colors can be shown before it is installed. */
 class CatalogEntry(
     val id: String, val file: String, val sha256: String, val name: String, val author: String, val contact: String, val description: String,
-    val license: String, val version: String, val added: String, val downloads: Int, val adds: String, val theme: ColorTheme?
+    val license: String, val version: String, val added: String, val downloads: Int, val adds: String, val icon: String, val theme: ColorTheme?
 )
 
 /** The index.json of a catalog. Files are first looked for at [download], where they are counted. */
@@ -45,7 +46,7 @@ private fun readEntry(json: JsonObject): CatalogEntry? = try {
     val name = json.text("name", 60)
     CatalogEntry(
         json.text("id", 40), json.text("file", 200), json.text("sha256", 64).lowercase(), name, json.text("author", 60), json.text("contact", 200), json.text("description", 1000),
-        json.text("license", 40), json.text("version", 20), json.text("added", 10), json["downloads"]?.asInt?.coerceAtLeast(0) ?: 0, json.text("adds", 200),
+        json.text("license", 40), json.text("version", 20), json.text("added", 10), json["downloads"]?.asInt?.coerceAtLeast(0) ?: 0, json.text("adds", 200), json.text("icon", 20),
         colors?.let { parseThemeFile(it.deepCopy().apply { addProperty("name", name) }.toString()) }
     ).takeIf {
         Regex("[a-z0-9][a-z0-9-]{1,39}").matches(it.id) && it.name.isNotEmpty() && Regex("[0-9a-f]{64}").matches(it.sha256) &&
@@ -60,8 +61,8 @@ private fun readEntry(json: JsonObject): CatalogEntry? = try {
 enum class CatalogOrder { POPULAR, NEW, NAME }
 
 fun List<CatalogEntry>.search(words: String, order: CatalogOrder): List<CatalogEntry> {
-    val parts = words.lowercase().split(" ").filter { it.isNotEmpty() }
-    val found = filter { entry -> "${entry.name} ${entry.author} ${entry.description} ${entry.adds}".lowercase().let { text -> parts.all { it in text } } }
+    val parts = plain(words).split(" ").filter { it.isNotEmpty() }
+    val found = filter { entry -> plain("${entry.name} ${entry.author} ${entry.description} ${entry.adds}").let { text -> parts.all { it in text } } }
     return when (order) {
         CatalogOrder.POPULAR -> found.sortedWith(compareByDescending<CatalogEntry> { it.downloads }.thenBy { it.name.lowercase() })
         CatalogOrder.NEW -> found.sortedWith(compareByDescending<CatalogEntry> { it.added }.thenBy { it.name.lowercase() })
