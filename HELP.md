@@ -69,20 +69,20 @@
 
 ## Converter
 
-2. Does the converter remember the last group and units I used?
+1. Does the converter remember the last group and units I used?
 
     Yes. You can enable or disable this in Settings > Unit Converter > Recently Used Group and Recently Used Units.
 
-3. Can I add my own units?
+2. Can I add my own units?
 
     Yes. Open a unit picker and tap Add your own unit. Enter a name and its size in an existing unit, for example 1 smoot = 1.7018 metres.
     Your own units appear at the top of the list, where you can edit or delete them.
 
-4. Can I convert cups of flour to grams?
+3. Can I convert cups of flour to grams?
 
     Yes. Use the Ingredients group, choose an ingredient, and enter a volume or weight. Ingredient densities are averages and can be edited.
 
-5. Why is one month 30.42 days in the Time group?
+4. Why is one month 30.42 days in the Time group?
 
     Months have different lengths, so the converter uses the average of 365 days divided by 12. Use Date & time mode for the exact duration between two dates.
 
@@ -106,7 +106,7 @@
 
 ## Other
 
-2. How do I open the app from Quick Settings?
+1. How do I open the app from Quick Settings?
 
     Edit Quick Settings and add the yeetCalc tile. It opens the app in your preferred mode.
 
