@@ -1,24 +1,46 @@
 package yetzio.yetcalc.component
 
+import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.Period
 import java.time.temporal.ChronoUnit
 
-data class DateDifference(val period: Period, val totalDays: Long) {
+data class DateDifference(
+    val period: Period,
+    val totalDays: Long,
+    val hours: Long = 0,
+    val minutes: Long = 0
+) {
     val weeks: Long get() = totalDays / 7
     val daysAfterWeeks: Long get() = totalDays % 7
 }
 
 object DateCalculator {
-    /** The time between two dates, in any order. */
-    fun difference(first: LocalDate, second: LocalDate): DateDifference {
+    fun difference(first: LocalDate, second: LocalDate): DateDifference =
+        difference(first.atStartOfDay(), second.atStartOfDay())
+
+    /** Calendar-aware difference between two date/time values, in either order. */
+    fun difference(first: LocalDateTime, second: LocalDateTime): DateDifference {
         val from = minOf(first, second)
         val to = maxOf(first, second)
-        return DateDifference(Period.between(from, to), ChronoUnit.DAYS.between(from, to))
+        val years = ChronoUnit.YEARS.between(from, to).toInt()
+        val afterYears = from.plusYears(years.toLong())
+        val months = ChronoUnit.MONTHS.between(afterYears, to).toInt()
+        val afterMonths = afterYears.plusMonths(months.toLong())
+        val days = ChronoUnit.DAYS.between(afterMonths, to).toInt()
+        val afterDays = afterMonths.plusDays(days.toLong())
+        val remainder = Duration.between(afterDays, to)
+        val hours = remainder.toHours()
+        val minutes = remainder.minusHours(hours).toMinutes()
+        return DateDifference(
+            Period.of(years, months, days),
+            ChronoUnit.DAYS.between(from.toLocalDate(), to.toLocalDate()),
+            hours,
+            minutes
+        )
     }
 
-    /** Null if the result is outside of the years 1 to 9999. */
     fun add(date: LocalDate, years: Long, months: Long, days: Long, subtract: Boolean): LocalDate? {
         val sign = if (subtract) -1 else 1
         return try {
@@ -28,9 +50,19 @@ object DateCalculator {
         }
     }
 
-    /** Adds calendar units and clock units to the start date. Returns null outside years 1–9999. */
     fun addDateTime(
         date: LocalDate,
+        years: Long,
+        months: Long,
+        days: Long,
+        hours: Long,
+        minutes: Long,
+        subtract: Boolean
+    ): LocalDateTime? = addDateTime(date.atStartOfDay(), years, months, days, hours, minutes, subtract)
+
+    /** Adds calendar and clock units to a selected start date/time. */
+    fun addDateTime(
+        date: LocalDateTime,
         years: Long,
         months: Long,
         days: Long,
@@ -40,8 +72,7 @@ object DateCalculator {
     ): LocalDateTime? {
         val sign = if (subtract) -1L else 1L
         return try {
-            date.atStartOfDay()
-                .plusYears(sign * years)
+            date.plusYears(sign * years)
                 .plusMonths(sign * months)
                 .plusDays(sign * days)
                 .plusHours(sign * hours)

@@ -1,15 +1,15 @@
 <resources>
 
     <string-array name="calcmode_array">
-        <item>1ST</item>
-        <item>2ND</item>
-        <item>3RD</item>
-        <item>4TH</item>
-        <item>5TH</item>
-        <item>6TH</item>
-        <item>7TH</item>
-        <item>8TH</item>
-        <item>9TH</item>
+        <item>Basic</item>
+        <item>Powers</item>
+        <item>Inverse</item>
+        <item>Hyperbolic</item>
+        <item>Inv. hyperbolic</item>
+        <item>Calculus</item>
+        <item>Discrete</item>
+        <item>Statistics</item>
+        <item>Special</item>
     </string-array>
 
 

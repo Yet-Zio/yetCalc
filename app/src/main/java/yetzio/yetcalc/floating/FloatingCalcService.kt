@@ -18,9 +18,11 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import kotlin.math.abs
 import android.widget.TextView
+import android.widget.SeekBar
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.view.children
@@ -63,7 +65,9 @@ class FloatingCalcService : Service() {
 
     private lateinit var windowManager: WindowManager
     private var window: View? = null
+    private var headerWindow: View? = null
     private lateinit var params: WindowManager.LayoutParams
+    private lateinit var headerParams: WindowManager.LayoutParams
     private lateinit var expressionText: TextView
     private lateinit var resultText: TextView
     private var opacity = 0.92f
@@ -141,50 +145,111 @@ class FloatingCalcService : Service() {
         resultText = view.findViewById(R.id.floatingResult)
         val screen = resources.displayMetrics
 
+        // A separate header lets the calculator body pass touches through while inactive.
+        val header = view.findViewById<View>(R.id.floatingHeader)
+        (view as ViewGroup).removeView(header)
+        header.setBackgroundResource(R.drawable.floating_bg)
+        header.clipToOutline = true
+        header.setOnClickListener { setActive(!isActive) }
+        header.setOnTouchListener { _, event ->
+            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
+                setActive(false)
+                true
+            } else false
+        }
+        header.findViewById<View>(R.id.floatingDragHandle).setOnTouchListener(::headerTouch)
+
         val keypad: KeypadLayout = view.findViewById(R.id.floatingKeypad)
         keypad.updateLayoutParams { height = dp(KEYPAD_DP).coerceAtMost(screen.heightPixels - dp(OTHER_DP)) }
         for (key in keypad.children) key.setOnClickListener { onKey(key as MaterialButton) }
 
-        view.findViewById<View>(R.id.floatingCopy).setOnClickListener { copyToClipboard(resultText.text.toString().ifEmpty { input.text }) }
-        view.findViewById<View>(R.id.floatingClose).setOnClickListener { stopSelf() }
-        view.findViewById<View>(R.id.floatingHeader).setOnTouchListener(::headerTouch)
+        header.findViewById<View>(R.id.floatingCopy).setOnClickListener {
+            copyToClipboard(resultText.text.toString().ifEmpty { input.text })
+        }
+        header.findViewById<View>(R.id.floatingClose).setOnClickListener { stopSelf() }
+
+        val opacitySlider = view.findViewById<SeekBar>(R.id.floatingOpacity)
+        opacitySlider.progress = (((opacity - 0.35f) / 0.65f) * 100f).toInt().coerceIn(0, 100)
+        opacitySlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (!fromUser) return
+                opacity = 0.35f + (progress / 100f) * 0.65f
+                updateWindowAppearance()
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                getDefSharedPrefs().edit { putFloat(SharedPrefs.FLOATING_OPACITY_KEY, opacity) }
+            }
+        })
+
         view.setOnTouchListener { _, event ->
-            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) setActive(false)
-            event.actionMasked == MotionEvent.ACTION_OUTSIDE
+            if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) {
+                setActive(false)
+                true
+            } else false
         }
 
-        // Not focusable, so the keyboard and the back gesture still belong to the app below
+        val baseFlags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH
+        val initialX = savedX ?: ((screen.widthPixels - dp(WIDTH_DP)) / 2)
+        val initialY = savedY ?: (screen.heightPixels / 5)
+        val width = dp(WIDTH_DP).coerceAtMost(screen.widthPixels)
+
         params = WindowManager.LayoutParams(
-            dp(WIDTH_DP).coerceAtMost(screen.widthPixels), WindowManager.LayoutParams.WRAP_CONTENT,
+            width,
+            WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+            baseFlags or (if (isActive) 0 else WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE),
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
             alpha = if (isActive) opacity else opacity * 0.35f
-            x = savedX ?: ((screen.widthPixels - width) / 2)
-            y = savedY ?: (screen.heightPixels / 5)
+            x = initialX
+            y = initialY + dp(44)
+        }
+
+        headerParams = WindowManager.LayoutParams(
+            width,
+            dp(44),
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            baseFlags,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            alpha = if (isActive) opacity else opacity * 0.8f
+            x = initialX
+            y = initialY
         }
 
         try {
             windowManager.addView(view, params)
+            window = view
+            windowManager.addView(header, headerParams)
+            headerWindow = header
         } catch (e: RuntimeException) {
-            // The permission was taken away
+            try { windowManager.removeView(header) } catch (_: RuntimeException) { }
+            try { windowManager.removeView(view) } catch (_: RuntimeException) { }
+            window = null
+            headerWindow = null
             Log.w("yetCalc", "Floating calculator could not be shown", e)
             stopSelf()
             return
         }
-        window = view
-        view.findViewById<KeypadLayout>(R.id.floatingKeypad).children.forEach { it.isEnabled = isActive }
-        view.findViewById<View>(R.id.floatingCopy).isEnabled = isActive
-        view.post { moveTo(params.x, params.y) }
+
+        keypad.children.forEach { it.isEnabled = isActive }
+        view.post { moveTo(initialX, initialY) }
         showInput()
     }
 
     private fun removeWindow() {
-        window?.let(windowManager::removeView)
+        headerWindow?.let {
+            try { windowManager.removeView(it) } catch (_: IllegalArgumentException) { }
+        }
+        headerWindow = null
+        window?.let {
+            try { windowManager.removeView(it) } catch (_: IllegalArgumentException) { }
+        }
         window = null
     }
 
@@ -192,7 +257,6 @@ class FloatingCalcService : Service() {
     private var downY = 0f
     private var downWindowX = 0
     private var downWindowY = 0
-    private var downOpacity = 0.92f
     private var headerMoved = false
 
     @SuppressLint("ClickableViewAccessibility")
@@ -201,9 +265,8 @@ class FloatingCalcService : Service() {
             MotionEvent.ACTION_DOWN -> {
                 downX = event.rawX
                 downY = event.rawY
-                downWindowX = params.x
-                downWindowY = params.y
-                downOpacity = opacity
+                downWindowX = headerParams.x
+                downWindowY = headerParams.y
                 headerMoved = false
                 return true
             }
@@ -212,23 +275,11 @@ class FloatingCalcService : Service() {
                 val dy = event.rawY - downY
                 if (abs(dx) < dp(8) && abs(dy) < dp(8)) return true
                 headerMoved = true
-                if (abs(dy) > abs(dx)) {
-                    // A vertical header drag is an opacity control.
-                    opacity = (downOpacity - dy / resources.displayMetrics.heightPixels.toFloat()).coerceIn(0.35f, 1f)
-                    updateWindowAppearance()
-                } else {
-                    // A horizontal drag moves the window; the smaller vertical component is preserved.
-                    moveTo(downWindowX + dx.toInt(), downWindowY + dy.toInt())
-                }
+                moveTo(downWindowX + dx.toInt(), downWindowY + dy.toInt())
                 return true
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                if (headerMoved) {
-                    // Persist once per completed gesture, not on every move event.
-                    getDefSharedPrefs().edit { putFloat(SharedPrefs.FLOATING_OPACITY_KEY, opacity) }
-                } else if (event.actionMasked == MotionEvent.ACTION_UP) {
-                    setActive(!isActive)
-                }
+                if (!headerMoved && event.actionMasked == MotionEvent.ACTION_UP) setActive(!isActive)
                 return true
             }
         }
@@ -236,12 +287,19 @@ class FloatingCalcService : Service() {
     }
 
     private fun updateWindowAppearance() {
-        val view = window ?: return
+        val body = window
+        val header = headerWindow
         params.alpha = if (isActive) opacity else (opacity * 0.35f).coerceIn(0.12f, 0.35f)
+        params.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
+            (if (isActive) 0 else WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE)
+        headerParams.alpha = if (isActive) opacity else opacity * 0.8f
         try {
-            windowManager.updateViewLayout(view, params)
+            if (body != null) windowManager.updateViewLayout(body, params)
+            if (header != null) windowManager.updateViewLayout(header, headerParams)
         } catch (_: IllegalArgumentException) {
-            // The window may have been removed during a configuration change.
+            // The overlay may have been removed during a configuration change.
         }
     }
 
@@ -251,18 +309,26 @@ class FloatingCalcService : Service() {
         window?.findViewById<KeypadLayout>(R.id.floatingKeypad)?.let { keypad ->
             keypad.children.forEach { it.isEnabled = active }
         }
-        window?.findViewById<View>(R.id.floatingCopy)?.isEnabled = active
         updateWindowAppearance()
     }
 
-    /** Keeps the whole window on the screen. */
+    /** Move the header and calculator body together, preserving their shared position. */
     private fun moveTo(x: Int, y: Int) {
-        val view = window ?: return
-        params.x = x.coerceIn(0, (resources.displayMetrics.widthPixels - view.width).coerceAtLeast(0))
-        params.y = y.coerceIn(0, (resources.displayMetrics.heightPixels - view.height).coerceAtLeast(0))
-        savedX = params.x
-        savedY = params.y
-        windowManager.updateViewLayout(view, params)
+        val body = window ?: return
+        val header = headerWindow ?: return
+        val totalHeight = dp(44) + body.height
+        val maxX = (resources.displayMetrics.widthPixels - body.width).coerceAtLeast(0)
+        val maxY = (resources.displayMetrics.heightPixels - totalHeight).coerceAtLeast(0)
+        val left = x.coerceIn(0, maxX)
+        val top = y.coerceIn(0, maxY)
+        savedX = left
+        savedY = top
+        headerParams.x = left
+        headerParams.y = top
+        params.x = left
+        params.y = top + dp(44)
+        windowManager.updateViewLayout(header, headerParams)
+        windowManager.updateViewLayout(body, params)
     }
 
     private fun onKey(key: MaterialButton) {

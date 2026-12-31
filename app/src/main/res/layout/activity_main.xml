@@ -49,7 +49,7 @@
             <FrameLayout
                 android:id="@+id/historyResizeHandle"
                 android:layout_width="match_parent"
-                android:layout_height="20dp"
+                android:layout_height="26dp"
                 android:contentDescription="@string/history_resize"
                 android:clickable="true"
                 android:focusable="true">
@@ -62,10 +62,10 @@
                     android:textColor="?attr/calcTextDefaultColor"
                     android:textSize="12sp" />
                 <View
-                    android:layout_width="42dp"
-                    android:layout_height="4dp"
+                    android:layout_width="56dp"
+                    android:layout_height="5dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/drop_container_lines" />
+                    android:background="@drawable/history_handle_pill" />
             </FrameLayout>
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/inlineHistoryList"

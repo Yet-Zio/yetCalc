@@ -35,6 +35,21 @@
         android:textColor="?attr/altButtonTextColor"/>
 
     <com.google.android.material.button.MaterialButton
+            android:id="@+id/floatingWindowButton"
+            android:layout_width="44dp"
+            android:layout_height="50dp"
+            android:layout_gravity="end"
+            style="@style/CircularButton"
+            android:backgroundTint="?attr/altButtonBgColor"
+            android:contentDescription="@string/floating_title"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="5dp"
+            app:icon="@drawable/round_picture_in_picture_24"
+            app:iconSize="22dp"
+            app:iconGravity="textStart"
+            app:iconTint="?attr/altButtonTextColor"
+            app:rippleColor="?attr/altButtonClickedColor" />
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/settingsButton"
         android:layout_width="50dp"
         android:layout_height="50dp"

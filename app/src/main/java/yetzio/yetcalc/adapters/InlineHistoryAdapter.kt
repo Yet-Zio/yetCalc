@@ -26,6 +26,8 @@ class InlineHistoryAdapter(private val onUseExpression: (String) -> Unit) :
             .getInt(SharedPrefs.DISPLAY_PRECISION_KEY, 6).coerceIn(3, 15)
         holder.result.text = displayNumber(item.result, places)
         holder.itemView.setOnClickListener { onUseExpression(item.expression) }
+        holder.expression.setOnClickListener { onUseExpression(item.expression) }
+        holder.result.setOnClickListener { onUseExpression(item.result) }
     }
     class HistoryViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val expression: TextView = view.findViewById(R.id.inlineHistoryExpression)

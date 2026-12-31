@@ -39,7 +39,7 @@
             app:layout_constraintTop_toTopOf="@id/modeselector"
             app:layout_constraintBottom_toBottomOf="@id/modeselector"
             app:layout_constraintStart_toEndOf="@id/modeselector"
-            app:layout_constraintEnd_toStartOf="@id/settingsButton"
+            app:layout_constraintEnd_toStartOf="@id/floatingWindowButton"
             android:layout_height="50dp"
             android:text="@string/degreetext"
             android:backgroundTint="?attr/altButtonBgColor"
@@ -48,6 +48,23 @@
             app:rippleColor="?attr/altButtonClickedColor"
             android:textColor="?attr/altButtonTextColor"/>
 
+        <com.google.android.material.button.MaterialButton
+                    android:id="@+id/floatingWindowButton"
+                    android:layout_width="44dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="4dp"
+                    app:layout_constraintTop_toTopOf="@id/modeselector"
+                    app:layout_constraintBottom_toBottomOf="@id/modeselector"
+                    app:layout_constraintStart_toEndOf="@id/currentAngleView"
+                    app:layout_constraintEnd_toStartOf="@id/settingsButton"
+                    style="@style/CircularButton"
+                    android:backgroundTint="?attr/altButtonBgColor"
+                    android:contentDescription="@string/floating_title"
+                    app:icon="@drawable/round_picture_in_picture_24"
+                    app:iconSize="22dp"
+                    app:iconGravity="textStart"
+                    app:iconTint="?attr/altButtonTextColor"
+                    app:rippleColor="?attr/altButtonClickedColor" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/settingsButton"
             android:layout_width="50dp"

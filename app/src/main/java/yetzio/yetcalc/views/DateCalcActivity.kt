@@ -1,7 +1,9 @@
 package yetzio.yetcalc.views
 
+import android.app.TimePickerDialog
 import android.content.Intent
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.View
 import android.widget.EditText
 import android.widget.HorizontalScrollView
@@ -27,7 +29,8 @@ import yetzio.yetcalc.models.DateCalcViewModel
 import yetzio.yetcalc.views.fragments.TimeZonesFragment
 import java.text.NumberFormat
 import java.time.Instant
-import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.Period
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
@@ -84,11 +87,11 @@ class DateCalcActivity : CalcBaseActivity() {
         findViewById<MaterialButton>(R.id.shareButton).setOnClickListener { share() }
 
         findViewById<View>(R.id.firstDateRow).setOnClickListener {
-            if(tabs.checkedChipId == R.id.addChip) pickDate(viewModel.start){ viewModel.start = it }
-            else pickDate(viewModel.from){ viewModel.from = it }
+            if(tabs.checkedChipId == R.id.addChip) pickDateTime(viewModel.start){ viewModel.start = it }
+            else pickDateTime(viewModel.from){ viewModel.from = it }
         }
         findViewById<View>(R.id.secondDateRow).setOnClickListener {
-            pickDate(viewModel.to){ viewModel.to = it }
+            pickDateTime(viewModel.to){ viewModel.to = it }
         }
 
         tabs.setOnCheckedStateChangeListener { _, _ ->
@@ -117,16 +120,26 @@ class DateCalcActivity : CalcBaseActivity() {
         tabs.doOnLayout { showSelectedTab() }
     }
 
-    private fun pickDate(current: LocalDate?, onPicked: (LocalDate) -> Unit){
-        val selection = (current ?: LocalDate.now()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+    private fun pickDateTime(current: LocalDateTime?, onPicked: (LocalDateTime) -> Unit){
+        val initial = current ?: LocalDateTime.now()
+        val selection = initial.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
         val picker = MaterialDatePicker.Builder.datePicker()
             .setTheme(R.style.DatePickerTheme)
             .setSelection(selection)
             .build()
 
-        picker.addOnPositiveButtonClickListener {
-            onPicked(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate())
-            update()
+        picker.addOnPositiveButtonClickListener { selected ->
+            val selectedDate = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
+            TimePickerDialog(
+                this,
+                { _, hour, minute ->
+                    onPicked(LocalDateTime.of(selectedDate, LocalTime.of(hour, minute)))
+                    update()
+                },
+                initial.hour,
+                initial.minute,
+                DateFormat.is24HourFormat(this)
+            ).show()
         }
         picker.show(supportFragmentManager, "DATE_CALC_PICKER")
     }
@@ -205,7 +218,12 @@ class DateCalcActivity : CalcBaseActivity() {
             if(difference.weeks > 0) joinAmounts(
                 R.plurals.date_weeks to difference.weeks, R.plurals.date_days to difference.daysAfterWeeks
             ) else null,
-            totalDays(difference)
+            totalDays(difference),
+            if(difference.hours > 0 || difference.minutes > 0) joinAmounts(
+                R.plurals.date_hours to difference.hours,
+                R.plurals.date_minutes to difference.minutes,
+                zero = R.plurals.date_minutes
+            ) else null
         ).joinToString("\n")
         showPeriod(R.string.date_difference, difference.period, detail)
         shareText = "${firstDate.text} – ${secondDate.text}\n${format(difference.period)}\n$detail".trim()
@@ -232,8 +250,8 @@ class DateCalcActivity : CalcBaseActivity() {
 
     private fun number(field: EditText): Long = field.text.toString().toLongOrNull() ?: 0
 
-    private fun format(date: LocalDate, style: FormatStyle = FormatStyle.LONG): String {
-        return date.format(DateTimeFormatter.ofLocalizedDate(style))
+    private fun format(date: LocalDateTime): String {
+        return date.format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM))
     }
 
     private fun format(period: Period): String = joinAmounts(

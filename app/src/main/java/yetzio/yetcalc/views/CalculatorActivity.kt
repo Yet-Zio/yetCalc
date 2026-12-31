@@ -44,6 +44,7 @@ import yetzio.yetcalc.enums.AngleMode
 import yetzio.yetcalc.enums.CalcMode
 import yetzio.yetcalc.models.CalcViewModel
 import yetzio.yetcalc.adapters.InlineHistoryAdapter
+import yetzio.yetcalc.floating.FloatingCalcActivity
 import yetzio.yetcalc.utils.getScreenOrientation
 import yetzio.yetcalc.utils.hideLayoutWithAnimationF
 import yetzio.yetcalc.utils.setVibOnClick
@@ -58,6 +59,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private var variable_charlist = ArrayList<String>()
 
     private lateinit var settingsButton: MaterialButton
+    private lateinit var floatingWindowButton: MaterialButton
 
     private lateinit var histLauncher: ActivityResultLauncher<Intent>
     private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
@@ -150,6 +152,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         angleViewbt = findViewById(R.id.currentAngleView)
         settingsButton = findViewById(R.id.settingsButton)
+        floatingWindowButton = findViewById(R.id.floatingWindowButton)
 
         textexpression = findViewById(R.id.textexpression)
         textexpression.showSoftInputOnFocus = false
@@ -281,7 +284,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             num9bt, num4bt, num5bt,
             num6bt, num1bt, num2bt,
             num3bt, num0bt, pointbt,
-            angleViewbt, settingsButton, commabt, spacebt,
+            angleViewbt, settingsButton, floatingWindowButton, commabt, spacebt,
             varBt, anglebt, gradbt,
             lambertW0bt, angleconvbt, factbt,
             sinbt, cosbt, tanbt,
@@ -1240,6 +1243,9 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             R.id.settingsButton -> {
                 val settingsIntent = Intent(this, SettingsActivity::class.java)
                 settingsLauncher.launch(settingsIntent)
+            }
+            R.id.floatingWindowButton -> {
+                startActivity(Intent(this, FloatingCalcActivity::class.java))
             }
             R.id.leftbracbutton -> {
                 addExpression(getString(R.string.leftbracket))

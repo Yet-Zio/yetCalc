@@ -1,54 +1,20 @@
-package yetzio.yetcalc.enums
+enum class CalcMode(val str: String?, val label: String){
+    FIRSTMODE("1ST", "Basic"),
+    SECONDMODE("2ND", "Powers"),
+    THIRDMODE("3RD", "Inverse"),
+    FOURTHMODE("4TH", "Hyperbolic"),
+    FIFTHMODE("5TH", "Inv. hyperbolic"),
+    SIXTHMODE("6TH", "Calculus"),
+    SEVENTHMODE("7TH", "Discrete"),
+    EIGHTMODE("8TH", "Statistics"),
+    NINTHMODE("9TH", "Special");
 
-enum class CalcMode(val str: String?){
-    FIRSTMODE("1ST"),
-    SECONDMODE("2ND"),
-    THIRDMODE("3RD"),
-    FOURTHMODE("4TH"),
-    FIFTHMODE("5TH"),
-    SIXTHMODE("6TH"),
-    SEVENTHMODE("7TH"),
-    EIGHTMODE("8TH"),
-    NINTHMODE("9TH");
-
-    companion object{
-        fun getMode(modestr: String?): CalcMode{
-            when(modestr){
-                FIRSTMODE.str -> {
-                    return FIRSTMODE
-                }
-                SECONDMODE.str -> {
-                    return SECONDMODE
-                }
-                THIRDMODE.str -> {
-                    return THIRDMODE
-                }
-                FOURTHMODE.str -> {
-                    return FOURTHMODE
-                }
-                FIFTHMODE.str -> {
-                    return FIFTHMODE
-                }
-                SIXTHMODE.str -> {
-                    return SIXTHMODE
-                }
-                SEVENTHMODE.str -> {
-                    return SEVENTHMODE
-                }
-                EIGHTMODE.str -> {
-                    return EIGHTMODE
-                }
-                NINTHMODE.str -> {
-                    return NINTHMODE
-                }
-                else -> {
-                    return FIRSTMODE
-                }
-            }
-        }
+    companion object {
+        fun getMode(modestr: String?): CalcMode =
+            values().firstOrNull { it.str == modestr || it.label.equals(modestr, ignoreCase = true) }
+                ?: FIRSTMODE
     }
 }
-
 enum class AngleMode(val str: String?){
     DEGREE("DEG"),
     RADIAN("RAD");

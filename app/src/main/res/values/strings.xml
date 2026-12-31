@@ -582,6 +582,14 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
+    <plurals name="date_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="date_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
     <string name="more_currencies">More currencies</string>
     <string name="more_currencies_hint">Add currencies to see an amount in all of them at once</string>
     <string name="undo">Undo</string>
@@ -614,6 +622,7 @@
     <string name="floating_copy">Copy the result</string>
     <string name="floating_close">Close</string>
     <string name="floating_delete">Delete</string>
+    <string name="floating_opacity">Opacity</string>
     <string name="ingredient">Ingredient</string>
     <string name="density">Density</string>
     <string name="density_reset">Reset</string>

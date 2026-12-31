@@ -1,6 +1,7 @@
 package yetzio.yetcalc.views
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -11,11 +12,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputLayout
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.enabledUnitGroups
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
+import yetzio.yetcalc.adapters.ModeSelectAdapter
+import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.dialogs.showGlobalUnitPicker
 import yetzio.yetcalc.dialogs.GlobalUnitSelection
 import yetzio.yetcalc.enums.UnitType
@@ -43,6 +47,7 @@ class UnitConvActivity : CalcBaseActivity() {
     lateinit var lastTab: UnitConvRecentTab
     lateinit var mViewModel: UnitConvViewModel
     private lateinit var groupDropdown: AutoCompleteTextView
+    private lateinit var groupDropdownContainer: TextInputLayout
     private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
     private lateinit var settingsBt: MaterialButton
     private var orderChanged: Boolean = false
@@ -71,6 +76,7 @@ class UnitConvActivity : CalcBaseActivity() {
         recentTab = preferences.getBoolean(SharedPrefs.SAVE_RECENT_TABKEY, true)
         lastTab = UnitConvRecentTab(preferences.getInt(SharedPrefs.RECENT_TAB_VALUEKEY, 0))
         groupDropdown = findViewById(R.id.unitGroupDropdownField)
+        groupDropdownContainer = findViewById(R.id.unitGroupDropdownContainer)
 
         loadUnitGroups()
         setupGroupDropdown()
@@ -113,7 +119,7 @@ class UnitConvActivity : CalcBaseActivity() {
     }
 
     private fun setupGroupDropdown() {
-        groupDropdown.setAdapter(ArrayAdapter(this, R.layout.list_item_unitconv, enabledGroups.map { it.name }))
+        groupDropdown.setAdapter(ModeSelectAdapter(this, enabledGroups.map { it.name to groupIconForName(it.name) }))
         groupDropdown.setOnClickListener { groupDropdown.showDropDown() }
         groupDropdown.setOnItemClickListener { _, _, position, _ ->
             getChipIdForGroup(enabledGroups[position].name)?.let(::selectGroup)
@@ -130,8 +136,30 @@ class UnitConvActivity : CalcBaseActivity() {
 
     private fun selectGroup(groupId: Int) {
         currentTabId = groupId
-        groupDropdown.setText(groupNameForChip(groupId), false)
+        val name = groupNameForChip(groupId)
+        groupDropdown.setText(name, false)
+        groupDropdownContainer.setStartIconDrawable(groupIconForName(name))
+        groupDropdownContainer.setStartIconTintList(
+            ColorStateList.valueOf(getThemeColor(R.attr.calcTextDefaultColor))
+        )
         loadCheckedChip(groupId)
+    }
+
+    private fun groupIconForName(name: String): Int = when (name) {
+        "Length" -> R.drawable.ic_straighten_24
+        "Volume" -> R.drawable.ic_local_drink_24
+        "Area" -> R.drawable.ic_area_chart_24
+        "Weight/Mass" -> R.drawable.ic_monitor_weight_24
+        "Ingredients" -> R.drawable.ic_ingredients_24
+        "Temperature" -> R.drawable.ic_thermostat_24
+        "Speed" -> R.drawable.ic_speed_24
+        "Power" -> R.drawable.ic_bolt_24
+        "Energy" -> R.drawable.ic_energy_24
+        "Pressure" -> R.drawable.ic_pressure_24
+        "Time" -> R.drawable.ic_time_24
+        "Angle" -> R.drawable.math_compass
+        "Data" -> R.drawable.ic_text_snippet_24
+        else -> R.drawable.ic_baseline_calculate_24
     }
 
     private fun saveTabPrefs() {
