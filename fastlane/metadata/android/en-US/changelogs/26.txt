@@ -11,5 +11,3 @@ New:
 Better:
 - New calculation engine with up to 300 digits
 - Much smaller app
-
-Changed: -2^2 is now -4, as in written maths
