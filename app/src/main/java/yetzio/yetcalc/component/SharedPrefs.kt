@@ -17,6 +17,8 @@ object SharedPrefs {
     const val TEXTSIZEKEY = "textsizekey"
     const val SHOWFRACTIONKEY = "showfractionkey"
     const val PRECKEY = "precisionkey"
+    const val DISPLAY_PRECISION_KEY = "displayprecisionkey"
+    const val FLOATING_OPACITY_KEY = "floatingopacity"
     const val HAPTICKEY = "hapticfdkey"
     const val LEFTJUSTRES = "leftjustifyres"
     const val DATEFMTKEY = "dateFormatKey"

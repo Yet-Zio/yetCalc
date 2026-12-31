@@ -6,6 +6,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
@@ -48,9 +50,18 @@ class ResultLoader(
 
     fun cancel() {
         delivery?.cancel()
+        delivery = null
+        running?.second?.cancel()
+        running = null
+    }
+
+    fun dispose() {
+        cancel()
+        calcScope.cancel()
     }
 
     private fun start(expression: String): Deferred<CalcResult> {
+        running?.second?.takeIf { it.isActive }?.cancel()
         val calculation = calcScope.async {
             try {
                 evaluate(expression)

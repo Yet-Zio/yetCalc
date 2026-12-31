@@ -2,6 +2,7 @@ package yetzio.yetcalc.component
 
 import java.math.BigDecimal
 import java.math.MathContext
+import java.math.RoundingMode
 
 private const val MAX_PLAIN_DIGITS = 15
 private const val MAX_EXACT_DIGITS = 25
@@ -9,11 +10,13 @@ internal const val ROUNDED_DIGITS = 16
 
 private val PLAIN_MIN = BigDecimal("0.000001")
 
-internal fun formatResult(value: Double, disableScientificNotation: Boolean): String {
+internal fun formatResult(value: Double, disableScientificNotation: Boolean, decimalPlaces: Int? = null): String {
     // invalid expression or result too big, cannot be converted into BigDecimal
     if(value.isNaN() || value.isInfinite()) return value.toString()
 
-    return formatDecimal(removeRoundingError(BigDecimal(value.toString())), disableScientificNotation)
+    val decimal = removeRoundingError(BigDecimal(value.toString()))
+    val rounded = decimalPlaces?.let { roundDecimal(decimal, it) } ?: decimal
+    return formatDecimal(rounded, disableScientificNotation)
 }
 
 /** The value to show for an exact result. Only very long and never ending ones are rounded. */
@@ -55,4 +58,22 @@ internal fun formatDecimal(value: BigDecimal, disableScientificNotation: Boolean
 internal fun formatFraction(value: Rational): String? {
     if(value.isWhole || value.den.bitLength() > 13 || value.num.bitLength() > 20) return null
     return "${value.num}/${value.den}"
+}
+
+
+internal fun roundDecimal(value: BigDecimal, decimalPlaces: Int): BigDecimal =
+    value.setScale(decimalPlaces.coerceIn(0, 15), RoundingMode.HALF_UP).stripTrailingZeros()
+
+/** Adds space group separators to numeric display labels, never to expression input. */
+fun groupThousands(text: String): String {
+    val exponentAt = text.indexOfFirst { it == 'E' || it == 'e' }
+    val mantissa = if (exponentAt >= 0) text.substring(0, exponentAt) else text
+    val exponent = if (exponentAt >= 0) text.substring(exponentAt) else ""
+    val sign = if (mantissa.startsWith("-") || mantissa.startsWith("+")) mantissa.take(1) else ""
+    val unsigned = mantissa.removePrefix(sign)
+    val decimalAt = unsigned.indexOf('.')
+    val integer = if (decimalAt >= 0) unsigned.substring(0, decimalAt) else unsigned
+    val fraction = if (decimalAt >= 0) unsigned.substring(decimalAt) else ""
+    if (integer.isEmpty() || !integer.all(Char::isDigit)) return text
+    return sign + integer.reversed().chunked(3).joinToString(" ").reversed() + fraction + exponent
 }

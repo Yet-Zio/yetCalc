@@ -13,6 +13,7 @@ class Calculator{
     var disableScientificNotation =  false
     var strictPercentages = false
     var precision = "Default precision"
+    var displayDecimalPlaces = 6
     val m_history = History()
     private val exactCalculator = ExactCalculator()
 
@@ -30,9 +31,11 @@ class Calculator{
         if(value.round(ROUNDED_DIGITS).toDouble().isInfinite()) return null
 
         val shown = toDisplayDecimal(value, disableScientificNotation)
-        val text = formatDecimal(shown, disableScientificNotation)
+        val displayValue = roundDecimal(shown, displayDecimalPlaces)
+        val preciseText = formatDecimal(shown, disableScientificNotation)
+        val text = formatDecimal(displayValue, disableScientificNotation)
         if(shown.precision() == ROUNDED_DIGITS && Rational.of(shown).let { it.num != value.num || it.den != value.den }){
-            exactCalculator.remember(text, value)
+            exactCalculator.remember(preciseText, value)
         }
         return CalcResult.Value(text, formatFraction(value))
     }
@@ -73,7 +76,7 @@ class Calculator{
 
         return when {
             value.isInfinite() -> CalcResult.Error.TOO_LARGE
-            !value.isNaN() -> CalcResult.Value(formatResult(value, disableScientificNotation))
+            !value.isNaN() -> CalcResult.Value(formatResult(value, disableScientificNotation, displayDecimalPlaces))
             !e.checkSyntax() -> CalcResult.Error.INVALID
             dividesByZero(prepared) { Expression(it, grad, npr, ncr).calculate() } -> CalcResult.Error.DIVIDE_BY_ZERO
             else -> CalcResult.Error.UNDEFINED
@@ -91,4 +94,5 @@ fun Calculator.loadSettings(preferences: SharedPreferences) {
     disableScientificNotation = preferences.getBoolean(SharedPrefs.DISABLESCINOTATIONKEY, false)
     strictPercentages = preferences.getBoolean(SharedPrefs.STRICTPERCENTKEY, false)
     precision = preferences.getString(SharedPrefs.PRECKEY, null) ?: "Default precision"
+    displayDecimalPlaces = preferences.getInt(SharedPrefs.DISPLAY_PRECISION_KEY, 6).coerceIn(3, 15)
 }
