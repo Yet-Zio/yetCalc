@@ -2,6 +2,21 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2027-01-01: Picture for the thinking AI model
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- While the AI model works, a drawn calculator thinks along in a ring that shows the progress (`ThinkingView`, `ThinkingDialog`). The progress is measured
+  while the model reads (`LanguageModel.onRead`), and estimated while it writes.
+- In landscape the text is next to the picture, so `dialog_thinking.xml` exists twice.
+- The picture draws 25 times a second at most, because the model needs the processor. It stands still if animations are turned off.
+
+**Checks**
+
+- Unit tests, debug and release builds, and questions to a real model on an Android 15 emulator, in dark and light themes and in landscape.
+
 ## 2027-01-01: Mode list, tool search and dark theme
 
 **Model:** Claude Opus 5.6

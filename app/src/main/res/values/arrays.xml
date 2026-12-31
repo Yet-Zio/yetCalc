@@ -1,5 +1,21 @@
 <resources>
 
+    <!-- Shown one after the other while the AI model is thinking. Translations can be other jokes about maths, and more or fewer lines. -->
+    <string-array name="thinking_lines">
+        <item>Counting on my fingers…</item>
+        <item>Carrying the one…</item>
+        <item>Looking for x…</item>
+        <item>Asking Pythagoras for advice…</item>
+        <item>Sharpening the pencil…</item>
+        <item>Trying not to divide by zero…</item>
+        <item>Waking up the neurons…</item>
+        <item>Making the numbers play nicely…</item>
+        <item>Eating a slice of pi…</item>
+        <item>Showing my work…</item>
+        <item>Going off on a tangent…</item>
+        <item>Rounding up the usual digits…</item>
+    </string-array>
+
     <string-array name="date_array">
         <item>YYYY-MM-DD</item>
         <item>DD-MM-YYYY</item>

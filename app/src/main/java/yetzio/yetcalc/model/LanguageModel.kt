@@ -95,6 +95,9 @@ class LanguageModel(file: File) : Closeable {
 
     private var read = IntArray(0)
 
+    /** Is told after every token how much of a longer text was read, from 0 to 1. */
+    var onRead: ((Float) -> Unit)? = null
+
     /** Reads [tokens] and returns how likely every token is to come next. What was read before and is the same is not read again. */
     fun next(tokens: IntArray): FloatArray {
         if (tokens.isEmpty() || tokens.size > MAX_TOKENS) throw ModelException("too long")
@@ -106,6 +109,8 @@ class LanguageModel(file: File) : Closeable {
             if (Thread.currentThread().isInterrupted) throw CancellationException()
             val state = step(tokens[place], place)
             read = tokens.copyOf(place + 1)
+            // While writing, there is only one new token at a time
+            if (tokens.size - known > 1) onRead?.invoke((place - known + 1f) / (tokens.size - known))
             if (place == tokens.size - 1) {
                 normalize(state, 0, width, outputNorm)
                 chances = FloatArray(output.rows).also { multiply(output, state, it) }

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp">
+
+        <yetzio.yetcalc.widget.ThinkingView
+            android:id="@+id/thinkingPicture"
+            android:layout_width="184dp"
+            android:layout_height="184dp"
+            android:contentDescription="@string/ask_thinking" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/thinkingPercent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunitosans"
+            android:textColor="?attr/calcTextDefaultColor"
+            android:textSize="15sp"
+            android:visibility="invisible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/thinkingLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/nunitosans"
+            android:gravity="center"
+            android:minLines="2"
+            android:textColor="?attr/textExpressionColor"
+            android:textSize="19sp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/thinkingFormula"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/number_box_bg"
+            android:fontFamily="@font/nunitosans"
+            android:gravity="center"
+            android:padding="12dp"
+            android:textColor="?attr/calcTextDefaultColor"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/thinkingNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/nunitosans"
+            android:gravity="center"
+            android:text="@string/ask_thinking_note"
+            android:textColor="?attr/textResultColor"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

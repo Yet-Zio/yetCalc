@@ -1496,7 +1496,7 @@
     <string name="ask_hint">Jacket for $80, now 25% off</string>
     <string name="ask_button">Make a tool from this sentence</string>
     <string name="ask_thinking">Thinking…</string>
-    <string name="ask_thinking_note">The AI model is reading your question on this phone. The first time takes longer.</string>
+    <string name="ask_thinking_note">The model is getting ready on this phone. This takes longer only the first time.</string>
     <string name="ask_model_note">Made by the AI model on this phone. It can be wrong, so check the formula above.</string>
     <string name="ask_model_instead">Ask the AI model instead</string>
     <string name="ask_model_unknown">The AI model found no formula that uses all your numbers. Try other words.</string>

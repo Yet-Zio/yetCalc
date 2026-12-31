@@ -17,13 +17,11 @@ import android.widget.TextView
 import androidx.activity.addCallback
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.core.widget.NestedScrollView
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import java.text.DecimalFormatSymbols
@@ -33,7 +31,7 @@ import yetzio.yetcalc.R
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
 import yetzio.yetcalc.dialogs.ListSheet
-import yetzio.yetcalc.dialogs.colorButtons
+import yetzio.yetcalc.dialogs.ThinkingDialog
 import yetzio.yetcalc.engine.MathError
 import yetzio.yetcalc.extension.ActiveExtensions
 import yetzio.yetcalc.extension.ExtensionStore
@@ -281,7 +279,7 @@ class ToolsActivity : CalcBaseActivity() {
         }
     }
 
-    private var thinking: AlertDialog? = null
+    private var thinking: ThinkingDialog? = null
 
     private fun observeModel() {
         viewModel.writing.observe(this) { text ->
@@ -290,14 +288,11 @@ class ToolsActivity : CalcBaseActivity() {
                 thinking = null
                 return@observe
             }
-            val dialog = thinking ?: MaterialAlertDialogBuilder(this, R.style.UnitConvDialogTheme)
-                .setTitle(R.string.ask_thinking)
-                .setMessage(R.string.ask_thinking_note)
-                .setNegativeButton(android.R.string.cancel) { _, _ -> viewModel.stopThinking() }
-                .setCancelable(false)
-                .show().also { it.colorButtons(); thinking = it }
-            if (text.isNotEmpty()) dialog.setMessage(text.replace("; ", "\n"))
+            val dialog = thinking ?: ThinkingDialog(this) { viewModel.stopThinking() }.also { thinking = it }
+            dialog.showFormula(text.replace("; ", "\n"))
         }
+        viewModel.progress.observe(this) { thinking?.showProgress(it) }
+        viewModel.isPreparing.observe(this) { thinking?.showPreparing(it) }
         viewModel.outcome.observe(this) { outcome ->
             if (outcome == null) return@observe
             viewModel.outcome.value = null
