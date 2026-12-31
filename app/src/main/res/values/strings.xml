@@ -1546,8 +1546,12 @@
     <string name="model_not_usable">yetCalc cannot use this model. The file is damaged, or of a kind that is not supported.</string>
     <string name="model_no_memory">There is not enough free memory for this model. Try a smaller one.</string>
 
-    <string name="ask_related">These tools may fit. If not, ask the AI model.</string>
-    <string name="ask_unknown">I could not find a calculation in this sentence. Try other words, or pick a template below.</string>
+    <string name="ask_related">These tools may fit. If not, you can ask the AI model.</string>
+    <string name="ask_ai">Ask AI</string>
+    <string name="ask_ai_about">For questions that no tool fits</string>
+    <string name="ask_ai_optional">Optional, with a model on your phone</string>
+    <string name="ask_ai_empty">Write your question first, then tap Ask AI again</string>
+    <string name="ask_unknown">I could not find a calculation in this sentence. Try other words, or pick a tool below.</string>
     <string name="tool_all">All tools</string>
     <string name="tool_found">Matching tools</string>
     <string name="tool_show_all">Show all tools</string>

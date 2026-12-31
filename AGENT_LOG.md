@@ -10,6 +10,7 @@ Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENT
 
 - The list of modes is made again when extensions changed in the settings (`CalcBaseActivity.onResume`).
 - Words like "of" no longer find a tool. Tools that only fit a part of a question are shown together with an offer to ask the AI model.
+- The arrow in Tools only looks for calculations and tools. The AI model has its own button and card, which open the page of the models if there is none.
 - The AI model can answer questions without numbers, like the volume of a cuboid. The values are examples then, only the formula is checked.
 - With the app in a dark theme and the phone in light mode, new views had light colors after coming back from the settings. The night mode is set earlier now.
 

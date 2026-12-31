@@ -16,10 +16,11 @@ private fun startsIn(part: String, texts: List<String>) = texts.any { it.startsW
 
 /**
  * Finds tools by name, for example with "tax" or the start of a word. A tool whose name or word is part of a longer text, as in "how much is the tip",
- * is only found if nothing fits the whole text. The [common] words are too general for that.
+ * is only found if nothing fits the whole text. The [common] words are too general for that. Numbers are left out, and a text with them is a question.
  */
 fun <T> findTools(text: String, tools: List<Findable<T>>, common: List<String> = emptyList()): FoundTools<T> {
-    val query = parts(text)
+    val all = parts(text)
+    val query = all.filter { !it[0].isDigit() }
     if (query.isEmpty() || plain(text).count { it.isLetter() } < 2 && query[0][0].code <= 0x2E7F) return FoundTools(emptyList(), false)
 
     val whole = plain(text).trim()
@@ -37,11 +38,19 @@ fun <T> findTools(text: String, tools: List<Findable<T>>, common: List<String> =
         }
         tool.item to if (plain(tool.name).trim() == whole) Int.MAX_VALUE else score
     }
-    if (fitting.isNotEmpty()) return FoundTools(fitting.sortedByDescending { it.second }.map { it.first }, true)
+    if (fitting.isNotEmpty()) return FoundTools(fitting.sortedByDescending { it.second }.map { it.first }, query.size == all.size)
 
     // "% of" would be found in every text with "of"
     fun phrases(tool: Findable<T>) = tool.words.filter { it !in common && it.none { sign -> sign == '%' } } + tool.name
-    return FoundTools(tools.filter { tool -> phrases(tool).any { isIn(parts(it), query) } }.map { it.item }, false)
+    val general = common.flatMap(::parts)
+    val important = query.filter { it.length > 3 && it !in general }
+    val related = tools.mapNotNull { tool ->
+        val phrase = phrases(tool).count { isIn(parts(it), query) }
+        // "Volume of a cylinder" also fits "cylinder volume calculator"
+        val words = parts(tool.name).count { word -> word !in general && word.length > 3 && isIn(listOf(word), important) }
+        if (phrase + words == 0) null else tool.item to 2 * phrase + words
+    }
+    return FoundTools(related.sortedByDescending { it.second }.map { it.first }, false)
 }
 
 /** Whether the words of a phrase are in the text one after another. Longer words can have an ending, like "loans". */

@@ -88,6 +88,7 @@ class ToolsActivity : CalcBaseActivity() {
         scroll = findViewById(R.id.toolsScroll)
         askText = findViewById(R.id.askText)
 
+        findViewById<View>(R.id.askModel).setOnClickListener { askModel() }
         findViewById<View>(R.id.askButton).setOnClickListener { ask() }
         askText.setOnEditorActionListener { _, action, _ ->
             if (action == EditorInfo.IME_ACTION_GO || action == EditorInfo.IME_NULL) ask()
@@ -173,16 +174,16 @@ class ToolsActivity : CalcBaseActivity() {
     /** The names of the tools that the text above the list found. */
     private var shownNames = emptyList<String>()
 
-    /** Tools for the words above the list. A text with a number is a question and not a search. */
+    /** Tools for the words above the list. */
     private fun find(): FoundTools<Card> {
         val text = askText.text.toString()
-        if (text.isBlank() || text.any { it.isDigit() }) return FoundTools(emptyList(), false)
         return findTools(text, (ownCards + extensionCards + templateCards).map { Findable(it, it.name, it.text, it.words) }, commonWords)
     }
 
     /** Words like "of" and "cost" say little about what a question is about. */
     private val commonWords by lazy {
-        listOf(R.string.ask_hint_from, R.string.ask_hint_to, R.string.ask_hint_of, R.string.ask_hint_people, R.string.ask_hint_cost).flatMap { wordList(getString(it)) }
+        listOf(R.string.ask_hint_from, R.string.ask_hint_to, R.string.ask_hint_of, R.string.ask_hint_people, R.string.ask_hint_cost).flatMap { wordList(getString(it)) } +
+            askWords().math.filterValues { it.isEmpty() }.keys
     }
 
     private fun showList() {
@@ -205,8 +206,10 @@ class ToolsActivity : CalcBaseActivity() {
             cards(extensionCards)
         }
         title(R.string.tool_templates)
-        cards(listOf(Card(getString(R.string.tool_own), getString(R.string.tool_own_about), R.drawable.ic_plus_24) { edit(null) }) + templateCards)
+        cards(listOf(Card(getString(R.string.tool_own), getString(R.string.tool_own_about), R.drawable.ic_plus_24) { edit(null) }, aiCard) + templateCards)
     }
+
+    private val aiCard get() = Card(getString(R.string.ask_ai), getString(if (viewModel.hasModel) R.string.ask_ai_about else R.string.ask_ai_optional), R.drawable.ic_spark_24) { askModel() }
 
     private class Card(val name: String, val text: String, @DrawableRes val icon: Int, val words: List<String> = emptyList(), val onClick: () -> Unit)
 
@@ -240,6 +243,7 @@ class ToolsActivity : CalcBaseActivity() {
 
     private val currency get() = currencySymbol(this)
 
+    /** Looks for a calculation or a tool. The model is only asked when the user wants it. */
     private fun ask() {
         val sentence = askText.text.toString().trim()
         if (sentence.isEmpty()) return
@@ -252,18 +256,29 @@ class ToolsActivity : CalcBaseActivity() {
             found.tools.isNotEmpty() -> {
                 hideKeyboard()
                 scroll.scrollTo(0, 0)
-                if (!found.isSure) offerModel(R.string.ask_related, sentence)
+                if (!found.isSure) offerModel(R.string.ask_related)
             }
-            viewModel.hasModel -> { hideKeyboard(); viewModel.think(sentence) }
-            else -> offerModel(R.string.ask_unknown, sentence)
+            else -> { hideKeyboard(); offerModel(R.string.ask_unknown) }
         }
     }
 
-    private fun offerModel(@StringRes text: Int, sentence: String) {
-        Snackbar.make(content, text, 8000).setTextMaxLines(5).setAction(R.string.model) {
-            if (viewModel.hasModel) viewModel.think(sentence)
-            else startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.OPEN_MODEL, true))
-        }.show()
+    private fun offerModel(@StringRes text: Int) {
+        Snackbar.make(content, text, 8000).setTextMaxLines(5).setAction(R.string.ask_ai) { askModel() }.show()
+    }
+
+    /** Gives the text to the model, or opens the page where one can be added. The text is still there after coming back. */
+    private fun askModel() {
+        val sentence = askText.text.toString().trim()
+        when {
+            !viewModel.hasModel -> startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.OPEN_MODEL, true))
+            sentence.isEmpty() -> {
+                scroll.scrollTo(0, 0)
+                askText.requestFocus()
+                (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(askText, 0)
+                Snackbar.make(content, R.string.ask_ai_empty, 5000).show()
+            }
+            else -> { hideKeyboard(); viewModel.think(sentence) }
+        }
     }
 
     private var thinking: AlertDialog? = null

@@ -45,6 +45,16 @@
             android:textSize="17sp" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/askModel"
+            style="@style/GraphPlainButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/ask_ai"
+            android:tooltipText="@string/ask_ai"
+            app:icon="@drawable/ic_spark_24"
+            app:iconSize="24dp" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/askButton"
             style="@style/GraphPlainButton"
             android:layout_width="48dp"

@@ -314,7 +314,7 @@
 1. What are tools?
 
     Small calculators with fields, for example for a tip, a loan or fuel. Open Tools from the list of modes and choose a template, or write what you want
-    to know, like Jacket for $80, now 25% off. A single word like tax shows the tools it fits. Tap Save to keep a tool with your numbers.
+    to know, like Jacket for $80, now 25% off. While you type, the tools that fit your words are shown. Tap Save to keep a tool with your numbers.
 
 2. How does yetCalc understand my sentence?
 
@@ -327,7 +327,7 @@
 
 4. What is the AI model for?
 
-    It is optional and not part of the app. When the rules do not understand a question, a model can write a formula for it, and the calculator does the
+    It is optional and not part of the app. When no tool fits your question, tap the sparkle next to it. A model can then write a formula for it, and the calculator does the
     maths. Questions without numbers work as well, like volume of a cuboid. Go to Settings > AI model to download one, or to use your own file. Everything runs on your phone, your questions never leave it.
 
 5. Do I need a good phone for the AI model?

@@ -43,7 +43,8 @@ class ToolsTest {
     @Test
     fun findsToolsByName() {
         val tools = TEMPLATES.map { Findable(it.id, text(it.name), text(it.description), wordList(text(it.words))) }
-        val common = listOf(R.string.ask_hint_from, R.string.ask_hint_to, R.string.ask_hint_of, R.string.ask_hint_people, R.string.ask_hint_cost).flatMap { wordList(text(it)) }
+        val common = listOf(R.string.ask_hint_from, R.string.ask_hint_to, R.string.ask_hint_of, R.string.ask_hint_people, R.string.ask_hint_cost).flatMap { wordList(text(it)) } +
+            askWords(text).math.filterValues { it.isEmpty() }.keys
         fun found(sentence: String) = findTools(sentence, tools, common)
         fun find(sentence: String) = found(sentence).tools
         // Every name finds its own tool, also in capital letters
@@ -60,6 +61,14 @@ class ToolsTest {
             assertEquals(other, emptyList<String>(), find(other))
         assertEquals(emptyList<String>(), find(""))
         assertEquals(emptyList<String>(), find("?!"))
+        // Single words of a name, and questions with numbers
+        assertEquals("fuel", find("fuel costs calculator for my holiday").first())
+        assertEquals("energy", find("what does electricity cost me").first())
+        assertTrue("discount" in find("Jacket for \$80, now 25% off"))
+        assertEquals(false, found("tax 50").isSure)
+        assertEquals(emptyList<String>(), find("12*7"))
+        val more = tools + Findable("cylinder", "Volume of a cylinder")
+        assertEquals("cylinder", findTools("cylinder volume calculator", more, common).tools.first())
         // A name of the user, with accents, and one in a language without spaces
         val own = listOf(Findable(1, "Café à deux"), Findable(2, "消費税の計算"))
         assertEquals(listOf(1), findTools("cafe", own).tools)

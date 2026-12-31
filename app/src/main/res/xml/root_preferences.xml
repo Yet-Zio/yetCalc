@@ -41,7 +41,7 @@
         android:key="model"
         app:title="@string/model"
         android:summary="@string/model_summary"
-        app:icon="@drawable/ic_tools_24" />
+        app:icon="@drawable/ic_spark_24" />
 
     <PreferenceCategory
         app:allowDividerAbove="false"
