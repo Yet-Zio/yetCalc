@@ -11,6 +11,7 @@ import yetzio.yetcalc.component.BackupFormat
 import yetzio.yetcalc.component.CustomUnit
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.writeCustomUnits
+import yetzio.yetcalc.enums.NumberSystem
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.models.HistoryItem
 
@@ -32,6 +33,18 @@ class BackupTest {
         assertEquals(settings, backup.settings)
         assertEquals(listOf("10"), backup.pins[UnitType.LENGTH])
         assertEquals(history, backup.history)
+    }
+
+    @Test
+    fun keepsProgrammerHistory() {
+        val entry = HistoryItem("2026-01-02T03:04:05Z", "FF AND F", "F", NumberSystem.HEX)
+        val text = english.write(Backup(mapOf(SharedPrefs.TEXTSIZEPGKEY to "small"), emptyMap(), emptyList(), listOf(entry)))
+        val backup = english.read(text)!!
+        assertEquals(listOf(entry), backup.programmerHistory)
+        assertEquals("small", backup.settings[SharedPrefs.TEXTSIZEPGKEY])
+
+        assertEquals(emptyList<HistoryItem>(), english.read(text.replace("\"base\": 16", "\"base\": 7"))!!.programmerHistory)
+        assertNull(english.read(text.replace("programmerHistory", "other"))!!.programmerHistory)
     }
 
     @Test

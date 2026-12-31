@@ -3,6 +3,7 @@ package yetzio.yetcalc.component
 import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import yetzio.yetcalc.enums.NumberSystem
 import yetzio.yetcalc.models.HistoryItem
 import yetzio.yetcalc.models.HistoryViewModel
 import java.io.File
@@ -12,8 +13,7 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-class History {
-    private val mdbName = "calchistory.json"
+class History(private val mdbName: String = "calchistory.json") {
     var ctx: Context? = null
     var histViewModel: HistoryViewModel? = null
     val type = object : TypeToken<ArrayList<HistoryItem>>() {}.type
@@ -26,10 +26,10 @@ class History {
     )
 
     @Synchronized
-    fun addToDb(ex: String, res: String) {
+    fun addToDb(ex: String, res: String, numberSystem: NumberSystem? = null) {
         println("DEBUG: Starting write operation for $ex = $res")
         try {
-            val histOut = HistoryItem(Instant.now().toString(), ex, res)
+            val histOut = HistoryItem(Instant.now().toString(), ex, res, numberSystem)
             val dbFile = File(ctx?.filesDir, mdbName)
 
             // Read existing items

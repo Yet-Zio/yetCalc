@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
+import yetzio.yetcalc.enums.NumberSystem
 import yetzio.yetcalc.models.HistoryItem
 import yetzio.yetcalc.utils.setVibOnClick
 
@@ -70,8 +71,11 @@ class HistoryAdapter(
             }
         }
 
+        private var numberSystem: NumberSystem? = null
+
         fun bind(historyItem: HistoryItem, isSelected: Boolean) {
-            timestampView.text = historyItem.timestamp
+            numberSystem = historyItem.numberSystem
+            timestampView.text = listOfNotNull(historyItem.timestamp, numberSystem?.name).joinToString("  ·  ")
             expView.text = historyItem.expression
             resView.text = historyItem.result
             itemView.isSelected = isSelected
@@ -89,7 +93,7 @@ class HistoryAdapter(
                 return
             }
             setVibOnClick(context.applicationContext)
-            context.setResult(Activity.RESULT_OK, Intent().putExtra(key, view.text.toString()))
+            context.setResult(Activity.RESULT_OK, Intent().putExtra(key, view.text.toString()).putExtra("numberSystem", numberSystem?.name))
             context.finish()
         }
     }

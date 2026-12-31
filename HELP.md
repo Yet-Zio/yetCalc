@@ -54,8 +54,8 @@
 
 6. Can I change the size of the text?
 
-   Yes, go to Settings > Calculator > Text Size. It changes the calculation and the result, also in Programmer mode. The keys always
-   fill the screen, and long calculations get smaller to fit.
+   Yes, go to Settings > Calculator > Text Size. It changes the calculation and the result. Programmer mode has its own
+   setting in Settings > Programmer > Text Size. The keys always fill the screen, and long calculations get smaller to fit.
 
 7. How do I stop results from showing up like 1.0E20 or 1.0E-7?
 
@@ -84,6 +84,11 @@
 12. Do I have to type × in 4(5) or 2pi?
 
     No, 4(5), (2)(3), 2pi and 2sin(30) work without it. It counts as a normal ×, so 6/2(3) is 9.
+
+13. What does the ± key do?
+
+    It changes the sign of the number before the cursor, or of the result after =. 5 becomes -5, 3+5 becomes 3-5 and 3*5 becomes 3*-5.
+    Press it again to change it back. It also works for brackets and functions, like -(1+2) or -sin(30).
 
 ## Converter
 
@@ -151,7 +156,14 @@
 
 ## Programmer
 
-(no issue encountered thus far)
+1. Does Programmer mode have a history?
+
+    Yes, tap the clock next to the settings button. It is separate from the history of the calculator, and every entry shows its number system.
+
+2. What happens when I tap an entry of another number system?
+
+    If nothing is typed yet, the app switches to the number system of the entry. If you already started a calculation, the numbers of the
+    entry are converted to the number system you are using: FF from HEX is added as 255 in DEC.
 
 ## Date & time
 

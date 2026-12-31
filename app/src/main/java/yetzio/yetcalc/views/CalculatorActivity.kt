@@ -32,6 +32,7 @@ import yetzio.yetcalc.component.CalcResult
 import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.loadSettings
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.changeSign
 import yetzio.yetcalc.component.startsNewCalculation
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.enums.AngleMode
@@ -276,7 +277,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             lambertW0bt, angleconvbt, factbt,
             sinbt, cosbt, tanbt,
             ebt, othconstbt, lnbt,
-            logbt, histOthBt))
+            logbt, histOthBt, findViewById(R.id.signbutton)))
 
         setupCalcModeSelector()
 
@@ -693,6 +694,26 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 && textexpression.selectionStart == expression.length
                 && startsNewCalculation(ex)
                 && !preferences.getBoolean(SharedPrefs.APPENDTORESULTKEY, false)
+    }
+
+    private fun switchSign(){
+        val expression = textexpression.text.toString()
+        val isResult = expression.isNotEmpty() && expression == mviewModel.lastResult
+        val changed = changeSign(expression, if(isResult) expression.length else textexpression.selectionEnd)
+
+        textexpression.setText(changed.text)
+        textexpression.setSelection(changed.cursor)
+
+        if(isResult){
+            // Still a result, so a number typed next starts a new calculation
+            mviewModel.lastResult = changed.text
+            result = changed.text
+            textres.text = textres.text.toString().let { if(it.isEmpty()) it else changeSign(it, 1).text }
+        }
+        else{
+            mviewModel.lastResult = null
+            evaluate_expr()
+        }
     }
 
     private fun setResult(){
@@ -1165,6 +1186,9 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             R.id.rightbracbutton -> {
                 addExpression(getString(R.string.rightbracket))
                 evaluate_expr()
+            }
+            R.id.signbutton -> {
+                switchSign()
             }
             R.id.pibutton -> {
                 addExpression(getString(R.string.pi_text))

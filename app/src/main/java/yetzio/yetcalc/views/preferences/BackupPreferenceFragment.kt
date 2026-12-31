@@ -43,6 +43,7 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
     }
 
     private val history: History get() = (requireActivity() as SettingsActivity).Calc.m_history
+    private val programmerHistory: History get() = (requireActivity() as SettingsActivity).PGHistory
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME
@@ -62,12 +63,14 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
 
     private fun save(uri: Uri) {
         val context = requireContext().applicationContext
-        val included = history.takeIf { findPreference<SwitchPreferenceCompat>("backuphistory")?.isChecked == true }
+        val withHistory = findPreference<SwitchPreferenceCompat>("backuphistory")?.isChecked == true
+        val included = history.takeIf { withHistory }
+        val includedProgrammer = programmerHistory.takeIf { withHistory }
 
         lifecycleScope.launch {
             val saved = withContext(Dispatchers.IO) {
                 runCatching {
-                    val content = context.createBackup(included).toByteArray()
+                    val content = context.createBackup(included, includedProgrammer).toByteArray()
                     context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(content) }
                 }.isSuccess
             }
@@ -91,7 +94,7 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
     }
 
     private fun confirm(backup: Backup) {
-        val entries = backup.history?.size ?: 0
+        val entries = backup.history.orEmpty().size + backup.programmerHistory.orEmpty().size
         val message = StringBuilder(getString(R.string.backup_confirm))
         if (entries > 0) message.append("\n\n").append(resources.getQuantityString(R.plurals.backup_confirm_history, entries, entries))
 
@@ -107,9 +110,10 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
     private fun restore(backup: Backup, withHistory: Boolean) {
         val activity = requireActivity()
         val target = history.takeIf { withHistory }
+        val programmerTarget = programmerHistory.takeIf { withHistory }
 
         lifecycleScope.launch {
-            withContext(Dispatchers.IO) { activity.applicationContext.restoreBackup(backup, target) }
+            withContext(Dispatchers.IO) { activity.applicationContext.restoreBackup(backup, target, programmerTarget) }
             Toast.makeText(activity, R.string.backup_restored, Toast.LENGTH_SHORT).show()
 
             val systemTheme = getString(R.string.system_theme)

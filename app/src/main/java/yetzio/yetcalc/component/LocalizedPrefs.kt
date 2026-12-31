@@ -37,6 +37,13 @@ fun Context.migrateLocalizedPrefs() {
     migrateLocalizedPref(SharedPrefs.PREFMODEKEY, MODE_NAMES.values)
 }
 
+/** Programmer mode used the text size of the calculator before it got its own setting. */
+fun Context.migrateTextSize() {
+    val prefs = getDefSharedPrefs()
+    val calculatorSize = prefs.getString(SharedPrefs.TEXTSIZEKEY, null) ?: return
+    if (!prefs.contains(SharedPrefs.TEXTSIZEPGKEY)) prefs.edit { putString(SharedPrefs.TEXTSIZEPGKEY, calculatorSize) }
+}
+
 private fun Context.migrateLocalizedPref(key: String, names: Collection<Int>) {
     val prefs = getDefSharedPrefs()
     val saved = prefs.getString(key, null) ?: return

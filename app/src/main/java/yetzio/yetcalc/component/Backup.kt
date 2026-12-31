@@ -7,6 +7,7 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import yetzio.yetcalc.enums.NumberSystem
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.models.HistoryItem
 import yetzio.yetcalc.utils.getUnitsList
@@ -23,6 +24,7 @@ private val SWITCHES = listOf(
 
 private val CHOICES = mapOf(
     SharedPrefs.TEXTSIZEKEY to listOf("small", "normal", "large"),
+    SharedPrefs.TEXTSIZEPGKEY to listOf("small", "normal", "large"),
     SharedPrefs.PRECKEY to listOf("Default precision", "1e-60", "1e-99", "1e-323"),
     SharedPrefs.DATEHISTKEY to listOf("Default format", "dd, MMMM yyyy HH:mm:ss", "yyyy, MMMM dd HH:mm:ss"),
     SharedPrefs.DATEFMTKEY to listOf("YYYY-MM-DD", "DD-MM-YYYY", "DD-YYYY-MM", "YYYY-DD-MM", "MM-DD-YYYY", "MM-YYYY-DD"),
@@ -33,8 +35,13 @@ private val CHOICES = mapOf(
 private val UNIT_POSITIONS = UNIT_POSITION_KEYS.flatMap { (type, keys) -> keys.toList().map { it to type } }.toMap() +
     mapOf(SharedPrefs.INGREDIENT_VOLUME to UnitType.VOLUME, SharedPrefs.INGREDIENT_WEIGHT to UnitType.WEIGHT)
 
-/** The [history] is null if the backup has none. */
-class Backup(val settings: Map<String, Any>, val pins: Map<UnitType, List<String>>, val history: List<HistoryItem>?)
+/** The [history] and the [programmerHistory] are null if the backup has none. */
+class Backup(
+    val settings: Map<String, Any>,
+    val pins: Map<UnitType, List<String>>,
+    val history: List<HistoryItem>?,
+    val programmerHistory: List<HistoryItem>? = null
+)
 
 /**
  * Writes and reads backup files. Everything that is read is checked, because a file can be edited or
@@ -72,16 +79,18 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
         root.addProperty("format", FORMAT)
         root.add("settings", settings)
         root.add("pins", pins)
-        backup.history?.let { items ->
-            root.add("history", JsonArray().apply {
-                for (item in items) add(JsonObject().apply {
-                    addProperty("time", item.timestamp)
-                    addProperty("expression", item.expression)
-                    addProperty("result", item.result)
-                })
-            })
-        }
+        backup.history?.let { root.add("history", writeHistory(it)) }
+        backup.programmerHistory?.let { root.add("programmerHistory", writeHistory(it)) }
         return GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(root)
+    }
+
+    private fun writeHistory(items: List<HistoryItem>) = JsonArray().apply {
+        for (item in items) add(JsonObject().apply {
+            addProperty("time", item.timestamp)
+            addProperty("expression", item.expression)
+            addProperty("result", item.result)
+            item.numberSystem?.let { addProperty("base", it.radix) }
+        })
     }
 
     /** Returns null if [text] is not a backup this version can read. */
@@ -90,7 +99,11 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
         if (root["app"].asString != APP || root["format"].asInt != FORMAT) null
         else {
             val settings = readSettings(root["settings"].asJsonObject)
-            Backup(settings, readPins(root["pins"], customUnits(settings)), root["history"]?.let(::readHistory))
+            Backup(
+                settings, readPins(root["pins"], customUnits(settings)), root["history"]?.let(::readHistory),
+                // The numbers of an entry mean nothing without their number system
+                root["programmerHistory"]?.let(::readHistory)?.filter { it.numberSystem != null }
+            )
         }
     } catch (_: Exception) {
         // Gson reports broken files and unexpected types with different exceptions
@@ -153,22 +166,25 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
     }
 
     private fun readHistory(json: JsonElement) = json.asJsonArray.map { it.asJsonObject }.map {
-        HistoryItem(it["time"].asString, it["expression"].asString, it["result"].asString)
+        val base = it["base"]?.asInt
+        HistoryItem(
+            it["time"].asString, it["expression"].asString, it["result"].asString, NumberSystem.entries.find { it.radix == base }
+        )
     }
 }
 
 private fun Context.backupFormat() = BackupFormat(getUnitsList(UnitType.CURRENCY), localizedPrefNames())
 
-fun Context.createBackup(history: History?): String {
+fun Context.createBackup(history: History?, programmerHistory: History?): String {
     val settings = getDefSharedPrefs().all.mapNotNull { (key, value) -> value?.let { key to it } }.toMap()
     val pins = UnitType.entries.associateWith { getPins(it) }
-    return backupFormat().write(Backup(settings, pins, history?.exportItems()))
+    return backupFormat().write(Backup(settings, pins, history?.exportItems(), programmerHistory?.exportItems()))
 }
 
 fun Context.readBackup(text: String): Backup? = backupFormat().read(text)
 
-/** Replaces the settings. Entries are added to the [history], if there is one, and nothing is removed from it. */
-fun Context.restoreBackup(backup: Backup, history: History?) {
+/** Replaces the settings. Entries are added to the histories, if they are not null, and nothing is removed from them. */
+fun Context.restoreBackup(backup: Backup, history: History?, programmerHistory: History?) {
     getDefSharedPrefs().edit(commit = true) {
         // A setting that is missing in the file was at its default
         backupFormat().keys.forEach { remove(it) }
@@ -180,6 +196,8 @@ fun Context.restoreBackup(backup: Backup, history: History?) {
             }
         }
     }
+    migrateTextSize()
     for ((type, pinned) in backup.pins) savePins(type, pinned)
     backup.history?.let { history?.importItems(it) }
+    backup.programmerHistory?.let { programmerHistory?.importItems(it) }
 }

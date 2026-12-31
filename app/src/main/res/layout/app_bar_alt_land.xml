@@ -60,4 +60,21 @@
         app:rippleColor="?attr/altButtonClickedColor"
         />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/histOthBt"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:backgroundTint="?attr/altButtonBgColor"
+        android:layout_gravity="end"
+        style="@style/CircularButton"
+        android:contentDescription="@string/history_name"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="5dp"
+        app:icon="@drawable/round_access_time_filled_24"
+        app:iconSize="24dp"
+        app:iconGravity="textStart"
+        app:iconTint="?attr/altButtonTextColor"
+        app:rippleColor="?attr/altButtonClickedColor"
+        />
+
 </com.google.android.material.appbar.MaterialToolbar>

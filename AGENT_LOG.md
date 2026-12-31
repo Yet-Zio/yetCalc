@@ -2,6 +2,23 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Sign key, programmer history and text size
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The calculator has a ± key in the row with the brackets (issue #239). `component/SignChange.kt` finds the value before the cursor and changes its
+  sign. The floating calculator and programmer mode do not have the key.
+- Programmer mode has its own history in `pghistory.json`. It uses `HistoryActivity` with an extra, entries keep their number system, and backups
+  include them as `programmerHistory`. Older backup files can still be read.
+- Settings > Programmer has its own text size. `migrateTextSize()` copies the size of the calculator once, so nothing changes after the update.
+- The example in Date History Format failed in languages and regions that write AM and PM differently. It no longer reads the date from English text.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator: both orientations, a small screen with a large font, and four languages.
+
 ## 2026-12-25: Icons for the calculator settings
 
 **Model:** Claude Opus 5.6

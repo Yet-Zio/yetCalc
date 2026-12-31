@@ -2,6 +2,16 @@
 <androidx.preference.PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <ListPreference
+        app:key="textsizepgkey"
+        app:icon="@drawable/ic_text_size_24"
+        app:title="@string/textsizetitle"
+        app:entries="@array/text_sizes"
+        app:entryValues="@array/text_size_values"
+        app:defaultValue="normal"
+        app:negativeButtonText=""
+        app:useSimpleSummaryProvider="true"/>
+
     <SwitchPreferenceCompat
         app:key="usesystemfontpgcalc"
         app:icon="@drawable/systemfont"

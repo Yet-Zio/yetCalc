@@ -21,6 +21,7 @@ import yetzio.yetcalc.views.CalculatorActivity
 import yetzio.yetcalc.R
 import yetzio.yetcalc.adapters.ModeSelectAdapter
 import yetzio.yetcalc.component.Calculator
+import yetzio.yetcalc.component.History
 import yetzio.yetcalc.component.ProgrammerCalculator
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.extraTheme
@@ -53,6 +54,7 @@ open class CalcBaseActivity : AppCompatActivity() {
 
     val Calc = Calculator()
     val PGCalc = ProgrammerCalculator()
+    val PGHistory = History("pghistory.json")
     lateinit var historyViewModel: HistoryViewModel
 
     lateinit var modeSelector: TextInputLayout
@@ -62,6 +64,8 @@ open class CalcBaseActivity : AppCompatActivity() {
         Calc.m_history.ctx = applicationContext
         historyViewModel = HistoryViewModel.getInstance()
         Calc.m_history.histViewModel = historyViewModel
+        PGHistory.ctx = applicationContext
+        PGHistory.histViewModel = HistoryViewModel.programmer
 
         preferences = getDefSharedPrefs()
         editor = preferences.edit()
@@ -174,7 +178,8 @@ open class CalcBaseActivity : AppCompatActivity() {
     // The heights follow from the text size, so large system fonts are not cut off
     protected fun setupDisplay(expression: CalcText, result: TextView){
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        val factor = when(getDefSharedPrefs().getString(SharedPrefs.TEXTSIZEKEY, "normal")){
+        val sizeKey = if(currentView == CalcView.PROGRAMMER) SharedPrefs.TEXTSIZEPGKEY else SharedPrefs.TEXTSIZEKEY
+        val factor = when(getDefSharedPrefs().getString(sizeKey, "normal")){
             "small" -> 0.75f
             "large" -> 1.3f
             else -> 1f
