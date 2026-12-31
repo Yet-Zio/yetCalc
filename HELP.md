@@ -69,10 +69,6 @@
 
 ## Converter
 
-1. Does the converter work offline?
-
-    Yes. All retained unit groups use local conversion factors and do not need a network connection.
-
 2. Does the converter remember the last group and units I used?
 
     Yes. You can enable or disable this in Settings > Unit Converter > Recently Used Group and Recently Used Units.
@@ -110,19 +106,12 @@
 
 ## Other
 
-1. Which Android versions are supported?
-
-    Android 9.0 and newer.
-
 2. How do I open the app from Quick Settings?
 
     Edit Quick Settings and add the yeetCalc tile. It opens the app in your preferred mode.
 
-3. How do I use the calculator above another app?
+2. How do I use the calculator above another app?
 
     Add the Floating calculator tile to Quick Settings, or open it from Settings > General. Android requires the Display over other apps permission for this feature.
     yeetCalc asks for that permission when you first open the floating calculator and uses it only for the floating window.
 
-4. Where is the source code?
-
-    The source is available at https://github.com/Yet-Zio/yetCalc. You can also open Settings > About > View Source Code.

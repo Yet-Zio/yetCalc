@@ -604,6 +604,13 @@
         <item quantity="one">%d entry deleted</item>
         <item quantity="other">%d entries deleted</item>
     </plurals>
+    <string name="history_delete_confirm_title">Delete history?</string>
+    <string name="history_delete_all_confirm">Delete all calculations from history? This cannot be undone.</string>
+    <plurals name="history_delete_selected_confirm">
+        <item quantity="one">Delete %d selected calculation?</item>
+        <item quantity="other">Delete %d selected calculations?</item>
+    </plurals>
+    <string name="history_delete_confirm_action">Delete</string>
     <string name="datehisttitle">Date History Format</string>
     <string name="datehistrsubtext">Select your desired date format for history</string>
     <string name="prefmodetitle">Preferred Mode</string>

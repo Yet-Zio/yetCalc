@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
@@ -60,14 +61,9 @@ class HistoryActivity : CalcBaseActivity() {
 
         clearBt = findViewById(R.id.histdelbutton)
         clearBt.setOnClickListener {
+            if (adapter.itemCount == 0) return@setOnClickListener
             setVibOnClick(applicationContext)
-            val selected = adapter.selectedPositions
-            if(selected.isEmpty()){
-                Calc.m_history.emptyDB()
-            }
-            else{
-                deleteItems(selected)
-            }
+            confirmDelete()
         }
 
         onBackPressedDispatcher.addCallback(this, selectionBackCallback)
@@ -85,6 +81,29 @@ class HistoryActivity : CalcBaseActivity() {
         findViewById<MaterialTextView>(R.id.histbartitle).text =
             if(count > 0) resources.getQuantityString(R.plurals.history_selected, count, count)
             else getString(R.string.historybartext)
+    }
+
+    private fun confirmDelete() {
+        val selected = adapter.selectedPositions
+        val message = if (selected.isEmpty()) {
+            getString(R.string.history_delete_all_confirm)
+        } else {
+            resources.getQuantityString(
+                R.plurals.history_delete_selected_confirm,
+                selected.size,
+                selected.size
+            )
+        }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.history_delete_confirm_title)
+            .setMessage(message)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.history_delete_confirm_action) { _, _ ->
+                if (selected.isEmpty()) Calc.m_history.emptyDB()
+                else deleteItems(selected)
+            }
+            .show()
     }
 
     private fun deleteItems(positions: Set<Int>){
