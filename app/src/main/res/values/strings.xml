@@ -183,6 +183,7 @@
     <string name="commachar" translatable="false">,</string>
     <string name="precision_decimal_places">%1$d decimal places</string>
     <string name="precision_example">π ≈ %1$s</string>
+    <string name="search_all_units">Search all units</string>
     <string name="date_hours_hint">hours</string>
     <string name="date_minutes_hint">minutes</string>
     <string name="history_resize">Drag to adjust visible history height</string>

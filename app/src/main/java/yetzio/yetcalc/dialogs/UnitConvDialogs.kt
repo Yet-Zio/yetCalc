@@ -122,6 +122,68 @@ fun showUnitPicker(context: Context, type: UnitType, onUnitsChanged: () -> Unit 
     return dialog
 }
 
+
+/** Searches every unit group from one list, including user-defined units. */
+fun showGlobalUnitPicker(context: Context, onPicked: (UnitType, Int) -> Unit) {
+    val view = LayoutInflater.from(context).inflate(R.layout.uc_dropsearchdialog, null)
+    val searchField: CalcText = view.findViewById(R.id.unitSearchField)
+    val searchContainer: TextInputLayout = view.findViewById(R.id.unitSearchFieldContainer)
+    val pinList: RecyclerView = view.findViewById(R.id.unitPinsContainer)
+    val unitList: RecyclerView = view.findViewById(R.id.unitsContainer)
+    val emptyText: MaterialTextView = view.findViewById(R.id.noUnitsFound)
+    val addButton: MaterialButton = view.findViewById(R.id.addUnitButton)
+
+    pinList.isVisible = false
+    addButton.isVisible = false
+    emptyText.setText(R.string.no_units_found)
+
+    fun groupName(type: UnitType) = when (type) {
+        UnitType.LENGTH -> "Length"
+        UnitType.VOLUME -> "Volume"
+        UnitType.AREA -> "Area"
+        UnitType.WEIGHT -> "Weight/Mass"
+        UnitType.TEMPERATURE -> "Temperature"
+        UnitType.SPEED -> "Speed"
+        UnitType.POWER -> "Power"
+        UnitType.ENERGY -> "Energy"
+        UnitType.PRESSURE -> "Pressure"
+        UnitType.TIME -> "Time"
+        UnitType.ANGLE -> "Angle"
+        UnitType.DATA -> "Data"
+    }
+
+    val items = UnitType.values().flatMap { type ->
+        context.unitsOf(type).map { unit ->
+            PickerItem("${type.name}:${unit.id}", unit.name, groupName(type))
+        }
+    }.sortedWith(compareBy<PickerItem> { it.subtitle.orEmpty() }.thenBy { it.title.lowercase(Locale.getDefault()) })
+
+    val dialog = createPicker(context, view)
+    val adapter = UnitPickerAdapter({ item ->
+        val parts = item.key.split(':', limit = 2)
+        val type = UnitType.valueOf(parts[0])
+        val unitId = parts.getOrNull(1)?.toIntOrNull() ?: return@UnitPickerAdapter
+        dialog.dismiss()
+        onPicked(type, unitId)
+    })
+
+    fun refresh(query: String = searchField.text.toString()) {
+        val term = query.trim()
+        val found = items.filter {
+            term.isEmpty() || it.title.contains(term, true) || it.subtitle?.contains(term, true) == true
+        }
+        adapter.show(found)
+        emptyText.isVisible = found.isEmpty()
+    }
+
+    unitList.layoutManager = LinearLayoutManager(context)
+    unitList.adapter = adapter
+    searchField.doAfterTextChanged { refresh(it?.toString().orEmpty()) }
+    setupSearchIcon(searchField, searchContainer)
+    refresh()
+    dialog.show()
+}
+
 private fun createPicker(context: Context, view: View) = MaterialAlertDialogBuilder(context, R.style.UnitConvDialogTheme)
     .setView(view)
     .setBackgroundInsetStart(24)

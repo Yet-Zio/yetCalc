@@ -80,6 +80,13 @@ abstract class UnitFragment(private val type: UnitType) : Fragment() {
         return view
     }
 
+    /** Selects a unit from the converter-wide search. */
+    fun selectFirstUnit(id: Int) {
+        if (this::units.isInitialized && id in units) {
+            viewModel.position(type, true).value = id
+        }
+    }
+
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
         super.onViewStateRestored(savedInstanceState)
         val (text, isSecond) = viewModel.typed[type] ?: Pair("", false)
