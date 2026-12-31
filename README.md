@@ -75,35 +75,6 @@ We’d love your help translating **yetCalc** into more languages!
 - [Community themes and extensions](#community-themes-and-extensions), installed with one tap
 - Optional AI model for questions in Tools, which runs only on your phone
 
-## What's new in 2.1.0
-
-- New look: colored keys that react to touch, and cards in the converter, history and settings
-- Date & time mode: days between dates, time zones on a world clock, age, adding time and playback length
-- Floating calculator that stays above other apps, and tiles for Quick Settings
-- Festive themes, starting with Christmas, and your own themes from a file
-- Help inside the app, also without internet
-- Backup and restore for settings, themes and history
-- Converter: several currencies at once, your own units, cooking ingredients and exact unit sizes
-- Calculator: exact results, fractions, relative percentages (200-10% is 180) and input like 2pi or 4(5)
-- French and Turkish translations
-- Support for Android 17
-
-## Major Version Upgrade
-
-yetCalc v2.0.0 came with the following features:
-
-- Redesigned Calculator with scientific mode in both Portrait and Landscape mode
-- Customizable Unit Converter with selectable unit groups, unit pins, search and much more...
-- Fully Redesigned Programmer mode with new operators and functions.
-- Selectable starting mode.
-- Shortcuts for home screen with themed icons support.
-- New and Improved Settings providing endless customizability.
-
-Theme Changes
-
-- New Abyss mode (AMOLED Dark) for those wanting to preserve battery life.
-- Material You Support or Dynamic Colors, with 4 unique styles to serve your needs.
-
 ## Requirements
 
 - Android 9.0 or above.
