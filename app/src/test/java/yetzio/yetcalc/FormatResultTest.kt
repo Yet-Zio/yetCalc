@@ -5,6 +5,7 @@ import org.junit.Test
 import yetzio.yetcalc.component.formatResult
 import yetzio.yetcalc.component.displayNumber
 import yetzio.yetcalc.component.groupThousands
+import yetzio.yetcalc.component.removeThousandsSeparators
 
 class FormatResultTest {
     @Test
@@ -35,6 +36,13 @@ class FormatResultTest {
         assertEquals("-1 234 567.9", displayNumber("-1234567.8999", 1))
         assertEquals("1 234 567.89E8", groupThousands("1234567.89E8"))
         assertEquals("1.23E-7", displayNumber("1.234E-7", 2))
+    }
+
+    @Test
+    fun groupedNumbersAreNormalizedBeforeParsing() {
+        assertEquals("1234567.89 + 20", removeThousandsSeparators("1 234 567.89 + 20"))
+        assertEquals("1, 234", removeThousandsSeparators("1, 234"))
+        assertEquals("-12345", removeThousandsSeparators("-12 345"))
     }
 
     @Test

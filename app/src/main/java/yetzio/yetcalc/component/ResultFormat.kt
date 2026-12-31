@@ -90,3 +90,8 @@ fun displayNumber(text: String, decimalPlaces: Int): String {
     val value = text.toBigDecimalOrNull() ?: return groupThousands(text)
     return groupThousands(roundDecimal(value, decimalPlaces).toPlainString())
 }
+
+
+/** Removes only correctly grouped thousands spaces before expression parsing. */
+internal fun removeThousandsSeparators(expression: String): String =
+    expression.replace(Regex("(?<=\\d)\\s+(?=\\d{3}(?:\\D|$))"), "")
