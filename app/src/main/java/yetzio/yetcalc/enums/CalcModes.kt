@@ -1,3 +1,5 @@
+package yetzio.yetcalc.enums
+
 enum class CalcMode(val str: String?, val label: String){
     FIRSTMODE("1ST", "Basic"),
     SECONDMODE("2ND", "Powers"),
