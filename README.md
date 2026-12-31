@@ -110,13 +110,13 @@ Theme Changes
 
 ## Modes
 
-- (🔢)Basic Calculator
-- (🧑‍🔬)Scientific Calculator
-- (📏)Unit Converter
-- (👨‍💻)Programmer
-- (📅)Date & time
-- (📈)Graphing
-- (🧰)Tools
+- (🔢) Basic Calculator
+- (🧑‍🔬) Scientific Calculator
+- (📏) Unit Converter
+- (👨‍💻) Programmer
+- (📅) Date & time
+- (📈) Graphing
+- (🧰) Tools
 
 ## Features
 
