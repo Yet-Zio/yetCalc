@@ -2,6 +2,20 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Code name Full Bloom
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The code name of 2.2.0 is Full Bloom, translated in all languages. The hidden version screen shows a meadow at dusk (`BloomView`), whose flowers are the
+  rose curves of the graphing mode. It is drawn by code and replaces the northern lights and their picture.
+- The front phone of the feature graphic uses the default dark theme.
+
+**Checks**
+
+- Unit tests, debug and release builds, and the version screen of both on an Android 15 emulator, also in landscape.
+
 ## 2026-12-31: New store pictures
 
 **Model:** Claude Opus 5.6
@@ -26,7 +40,7 @@ Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENT
 
 **Changes**
 
-- Version code 26, version name 2.2.0, changelog and store text. The code name stays Northern Lights.
+- Version code 26, version name 2.2.0, changelog and store text. The code name changed later, see above.
 
 **Checks**
 

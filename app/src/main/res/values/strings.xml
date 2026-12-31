@@ -2,7 +2,7 @@
     <string name="author_name" translatable="false">Yet Zio</string>
     <string name="app_name" translatable="false">yetCalc</string>
     <string name="VERSION_NUM" translatable="false">2.2.0</string>
-    <string name="VERSION_NAMEANDNUM">Northern Lights (2.2.0)</string>
+    <string name="VERSION_NAMEANDNUM">Full Bloom (2.2.0)</string>
     <string name="eastereggtoast">Congratulations, Now you are a Gigachad!</string>
     <string name="app_descrp">Yet another calculator by Yet Zio</string>
     <string name="ghbtext">View on GitHub</string>
@@ -966,7 +966,7 @@
     <string name="calculator">Calculator</string>
     <string name="programmer">Programmer</string>
 
-    <string name="back_nin_naction">Northern\nLights</string>
+    <string name="back_nin_naction">Full\nBloom</string>
 
     <!-- prefs -->
     <string name="viewsourcetitle">View Source Code</string>
