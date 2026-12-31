@@ -79,6 +79,14 @@ fun groupThousands(text: String): String {
 
 /** Rounds a numeric result for display without changing the underlying calculation value. */
 fun displayNumber(text: String, decimalPlaces: Int): String {
+    val exponentIndex = text.indexOfFirst { it == 'E' || it == 'e' }
+    if (exponentIndex >= 0) {
+        val mantissa = text.substring(0, exponentIndex).toBigDecimalOrNull() ?: return text
+        val exponent = text.substring(exponentIndex)
+        val roundedMantissa = formatDecimal(roundDecimal(mantissa, decimalPlaces), false)
+        return groupThousands(roundedMantissa + exponent)
+    }
+
     val value = text.toBigDecimalOrNull() ?: return groupThousands(text)
     return groupThousands(roundDecimal(value, decimalPlaces).toPlainString())
 }

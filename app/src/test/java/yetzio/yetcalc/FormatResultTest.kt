@@ -34,6 +34,7 @@ class FormatResultTest {
         assertEquals("1 234 567.891", displayNumber("1234567.891234", 3))
         assertEquals("-1 234 567.9", displayNumber("-1234567.8999", 1))
         assertEquals("1 234 567.89E8", groupThousands("1234567.89E8"))
+        assertEquals("1.23E-7", displayNumber("1.234E-7", 2))
     }
 
     @Test
