@@ -93,5 +93,9 @@ fun displayNumber(text: String, decimalPlaces: Int): String {
 
 
 /** Removes only correctly grouped thousands spaces before expression parsing. */
-internal fun removeThousandsSeparators(expression: String): String =
-    expression.replace(Regex("(?<=\\d)\\s+(?=\\d{3}(?:\\D|$))"), "")
+internal fun removeThousandsSeparators(expression: String): String {
+    val groupedNumber = Regex("(?<![A-Za-z0-9_.])[-+]?\\d{1,3}(?:\\s+\\d{3})+(?:\\.\\d+)?(?:[Ee][+-]?\\d+)?")
+    return groupedNumber.replace(expression) { match ->
+        match.value.replace(Regex("\\s+"), "")
+    }
+}
