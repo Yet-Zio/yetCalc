@@ -124,6 +124,10 @@ object SharedPrefs {
     const val TIME_PLACES = "timePlaces"
     const val TIME_HOME = "timeHome"
 
+    // GRAPHING
+    const val GRAPH = "graph"
+    const val SAVED_GRAPHS = "savedGraphs"
+
     // PREFERRED MODE
     const val PREFMODEKEY = "prefmodekey"
 

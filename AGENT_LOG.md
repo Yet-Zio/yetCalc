@@ -2,6 +2,25 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Graphing mode
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- New mode after Date & time (`views/GraphActivity.kt`, `widget/GraphView.kt`, `graph/`). It draws functions, equations, inequalities, polar and
+  parametric curves and points, with sliders, a movable point on curves, analysis, tables, curve fitting and saved graphs.
+- `dialogs/Sheet.kt` builds bottom sheets with rows, switches and fields. Use it for new sheets.
+- A `FileProvider` shares pictures of graphs. It only gives access to `cache/shared`.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator: both orientations, light and dark, a small screen with a large font.
+
+**Good to know**
+
+- Rows in the list share their ids, so saving their view state is turned off. Everything is in the view model.
+
 ## 2026-12-31: New calculation engine and equations
 
 **Model:** Claude Opus 5.6

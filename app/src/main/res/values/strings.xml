@@ -1297,4 +1297,101 @@
     <string name="help_closed">Closed</string>
     <string name="plusminus" translatable="false">±</string>
     <string name="change_sign">Change sign</string>
+    <string name="graph_mode">Graphing</string>
+    <string name="graph_view">Graph</string>
+    <string name="graph_hint">Type an expression</string>
+    <string name="graph_zoom_in">Zoom in</string>
+    <string name="graph_zoom_out">Zoom out</string>
+    <string name="graph_fit">Fit the graph to the screen</string>
+    <string name="graph_add">Add a line</string>
+    <string name="graph_options">Options of the graph</string>
+    <string name="graph_list_size">Show or hide the list</string>
+    <string name="graph_show_hide">Show or hide</string>
+    <string name="graph_line_menu">Options of this line</string>
+    <string name="graph_play">Move %1$s</string>
+    <string name="graph_pause">Stop %1$s</string>
+    <string name="graph_equals" translatable="false">%1$s = %2$s</string>
+    <string name="graph_backspace">Delete</string>
+    <string name="graph_left">Cursor to the left</string>
+    <string name="graph_right">Cursor to the right</string>
+    <string name="graph_next_line">Next line</string>
+    <string name="graph_more_keys">Functions</string>
+    <string name="graph_number_keys">Numbers</string>
+    <string name="graph_keys_trigonometry">Trigonometry</string>
+    <string name="graph_keys_inequalities">Inequalities</string>
+    <string name="graph_keys_functions">Functions</string>
+    <string name="graph_keys_calculus">Calculus, curves</string>
+    <string name="graph_keys_letters">Letters</string>
+    <string name="graph_zero">Zero</string>
+    <string name="graph_intercept">Crosses the y axis</string>
+    <string name="graph_minimum">Minimum</string>
+    <string name="graph_maximum">Maximum</string>
+    <string name="graph_inflection">Inflection point</string>
+    <string name="graph_intersection">Intersection</string>
+    <string name="graph_slope">Slope %1$s</string>
+    <string name="graph_more_points">%1$d more</string>
+    <string name="graph_range">Range</string>
+    <string name="graph_vertical_asymptotes">Vertical asymptotes</string>
+    <string name="graph_horizontal_asymptotes">Horizontal asymptotes</string>
+    <string name="graph_symmetry">Symmetry</string>
+    <string name="graph_even">Even, mirrored at the y axis</string>
+    <string name="graph_odd">Odd, turned around the origin</string>
+    <string name="graph_period">Period</string>
+    <string name="graph_derivative">Derivative</string>
+    <string name="graph_antiderivative">Antiderivative</string>
+    <string name="graph_analysis_note">Points are searched in and next to the visible part. Tap one to see it on the graph.</string>
+    <string name="graph_table_start">First x</string>
+    <string name="graph_table_step">Step</string>
+    <string name="graph_slider_value">Value</string>
+    <string name="graph_slider_min">Smallest value</string>
+    <string name="graph_slider_max">Largest value</string>
+    <string name="graph_slider_step">Step</string>
+    <string name="graph_slider_wrong">These numbers do not fit together.</string>
+    <string name="graph_save">Save</string>
+    <string name="graph_solid">Solid</string>
+    <string name="graph_dashed">Dashed</string>
+    <string name="graph_dotted">Dotted</string>
+    <string name="graph_too_many">A graph can have up to %1$d lines.</string>
+    <string name="graph_deleted">Deleted</string>
+    <string name="graph_replaced">The graph was replaced</string>
+    <string name="graph_undo">Undo</string>
+    <string name="graph_degrees">Angles in degrees</string>
+    <string name="graph_pi_labels">Label the x axis with π</string>
+    <string name="graph_grid">Grid</string>
+    <string name="graph_axes">Axes</string>
+    <string name="graph_labels">Numbers on the axes</string>
+    <string name="graph_points">Zeros, turning points and intersections</string>
+    <string name="graph_keep_ratio">Same scale for both axes</string>
+    <string name="graph_my_graphs">My graphs</string>
+    <string name="graph_save_this">Save this graph</string>
+    <string name="graph_none_saved">No saved graphs yet. The current graph is always kept.</string>
+    <string name="graph_name">Name</string>
+    <string name="graph_name_note">A graph with the same name is replaced.</string>
+    <string name="graph_examples">Examples</string>
+    <string name="graph_share">Share as a picture</string>
+    <string name="graph_clear">Start a new graph</string>
+    <string name="graph_delete">Delete</string>
+    <string name="graph_analyze">Analyze</string>
+    <string name="graph_table">Table</string>
+    <string name="graph_add_derivative">Add the derivative</string>
+    <string name="graph_add_antiderivative">Add an antiderivative</string>
+    <string name="graph_duplicate">Duplicate</string>
+    <string name="graph_fit_curve">Find a curve for the points</string>
+    <string name="graph_fit_note">Tap a curve to add it. 1 means that it goes through all points.</string>
+    <string name="graph_fit_quality">%1$s, R² = %2$s</string>
+    <string name="graph_fit_line">Line</string>
+    <string name="graph_fit_parabola">Parabola</string>
+    <string name="graph_fit_cubic">Cubic curve</string>
+    <string name="graph_fit_exponential">Exponential growth</string>
+    <string name="graph_fit_power">Power function</string>
+    <string-array name="graph_colors">
+        <item>Blue</item>
+        <item>Orange</item>
+        <item>Green</item>
+        <item>Pink</item>
+        <item>Yellow</item>
+        <item>Light blue</item>
+        <item>Purple</item>
+        <item>Red</item>
+    </string-array>
 </resources>

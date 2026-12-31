@@ -29,6 +29,7 @@ import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.DateCalcActivity
+import yetzio.yetcalc.views.GraphActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import kotlin.properties.Delegates
@@ -209,7 +210,8 @@ open class CalcBaseActivity : AppCompatActivity() {
         Mode(CalcView.CALCULATOR, R.string.calculator, R.drawable.ic_baseline_calculate_24, CalculatorActivity::class.java),
         Mode(CalcView.CONVERTER, R.string.converter, R.drawable.ic_baseline_cyclone_24, UnitConvActivity::class.java),
         Mode(CalcView.PROGRAMMER, R.string.programmer, R.drawable.ic_baseline_code_24, ProgramCalcActivity::class.java),
-        Mode(CalcView.DATE, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java)
+        Mode(CalcView.DATE, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java),
+        Mode(CalcView.GRAPH, R.string.graph_mode, R.drawable.ic_graph_24, GraphActivity::class.java)
     )
 
     fun setupModeSelector(){

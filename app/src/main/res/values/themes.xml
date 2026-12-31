@@ -400,6 +400,26 @@
         <item name="shapeAppearanceOverlay">@style/CircularButtonOverlay</item>
     </style>
 
+    <!-- Buttons on the graph -->
+    <style name="GraphButton" parent="CircularButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_margin">3dp</item>
+        <item name="backgroundTint">?attr/boxBackgroundColor</item>
+        <item name="rippleColor">?attr/altButtonClickedColor</item>
+        <item name="iconTint">?attr/calcTextDefaultColor</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="GraphPlainButton" parent="CircularButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="rippleColor">?attr/altButtonClickedColor</item>
+        <item name="iconTint">?attr/calcTextDefaultColor</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
     <style name="PinButton" parent="Widget.Material3.Button.IconButton">
         <item name="android:background">@drawable/pinbg</item>
         <item name="backgroundTint">@null</item>

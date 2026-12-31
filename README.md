@@ -31,6 +31,7 @@ We’d love your help translating **yetCalc** into more languages!
 
 - New calculation engine, written for yetCalc: more functions, up to 300 digits and an app of about a quarter of the size
 - Equations, inequalities and formulas with several variables
+- Graphing mode: functions, equations, inequalities, polar and parametric curves, sliders, analysis and tables
 
 ## What's new in 2.1.0
 
@@ -72,6 +73,7 @@ Theme Changes
 - (📏)Unit Converter
 - (👨‍💻)Programmer
 - (📅)Date & time
+- (📈)Graphing
 
 ## Features
 
@@ -134,6 +136,13 @@ Theme Changes
     - Age calculator with the days until the next birthday
     - Add or subtract years, months and days
     - Length of a video or audio at another playback speed
+
+- Graphing
+    - Functions, equations, inequalities, polar and parametric curves, points and restricted curves
+    - Letters become sliders that can move on their own
+    - Zeros, turning points, intersections, asymptotes, symmetry and period
+    - Derivatives, antiderivatives, tables and curves that fit points
+    - Save graphs and share them as pictures
 
 ## Install
 

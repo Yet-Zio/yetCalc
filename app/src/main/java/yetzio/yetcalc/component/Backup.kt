@@ -9,6 +9,9 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import yetzio.yetcalc.enums.NumberSystem
 import yetzio.yetcalc.enums.UnitType
+import yetzio.yetcalc.graph.Graph
+import yetzio.yetcalc.graph.parseGraphs
+import yetzio.yetcalc.graph.writeGraphs
 import yetzio.yetcalc.models.HistoryItem
 import yetzio.yetcalc.utils.getUnitsList
 
@@ -54,7 +57,8 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
         SharedPrefs.KEY_ENABLED_GROUPS, SharedPrefs.KEY_DISABLED_GROUPS, SharedPrefs.CUSTOM_UNITS,
         SharedPrefs.INGREDIENT, SharedPrefs.INGREDIENT_DENSITIES,
         SharedPrefs.FESTIVE_CHOICE, SharedPrefs.CUSTOM_CHOICE, SharedPrefs.CUSTOM_THEMES,
-        SharedPrefs.TIME_PLACES, SharedPrefs.TIME_HOME
+        SharedPrefs.TIME_PLACES, SharedPrefs.TIME_HOME,
+        SharedPrefs.GRAPH, SharedPrefs.SAVED_GRAPHS
     )
 
     fun write(backup: Backup): String {
@@ -144,6 +148,8 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
             SharedPrefs.INGREDIENT_DENSITIES -> writeDensities(parseDensities(value))
             SharedPrefs.CUSTOM_THEMES -> writeThemes(parseThemes(value))
             SharedPrefs.TIME_PLACES, SharedPrefs.TIME_HOME -> cleanPlaces(value)
+            SharedPrefs.GRAPH -> Graph.fromText(value)?.toJson()?.toString()
+            SharedPrefs.SAVED_GRAPHS -> writeGraphs(parseGraphs(value))
             SharedPrefs.CUSTOM_UNITS -> writeCustomUnits(parseCustomUnits(value))
             else -> value
         }

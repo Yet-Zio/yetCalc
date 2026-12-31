@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="36dp"
+    android:paddingHorizontal="20dp">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tableX"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="center_vertical"
+        android:textColor="?attr/textResultColor"
+        android:textSize="16sp" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tableY"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="center_vertical"
+        android:textColor="?attr/textExpressionColor"
+        android:textIsSelectable="true"
+        android:textSize="16sp" />
+</LinearLayout>

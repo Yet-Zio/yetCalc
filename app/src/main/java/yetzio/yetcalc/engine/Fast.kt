@@ -247,7 +247,8 @@ class FastCompiler(private val variables: List<String>, private val degrees: Boo
     private fun fallback(node: Node): Fast = Fast { x ->
         try {
             val values = variables.indices.associate { variables[it] to toNum(x[it]) }
-            slow.dec(slow.evaluate(node, values)).toDouble()
+            // Graphs ask for values on two threads
+            synchronized(slow) { slow.dec(slow.evaluate(node, values)).toDouble() }
         } catch (e: MathError) {
             if (e.reason == MathError.Reason.INVALID) throw e
             Double.NaN

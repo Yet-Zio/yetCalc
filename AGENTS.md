@@ -18,6 +18,7 @@ Single module, `:app`, package `yetzio.yetcalc`. Under `app/src/main/java/yetzio
 | --- | --- |
 | `engine/` | The calculation engine, plain Kotlin without Android: parser, evaluator, equations, derivatives and integrals |
 | `component/` | `Calculator` (uses the engine), `ProgrammerCalculator` (EvalEx), `UnitConv`, history, preference keys (`SharedPrefs.kt`) |
+| `graph/` | Graphing mode without Android: reading lines, sampling curves, analysis. `widget/GraphView` draws it |
 | `views/` | Activities; `views/fragments/` has one fragment per converter group, `views/preferences/` the settings screens |
 | `config/` | `CalcBaseActivity` (theme setup), shortcuts, activity tracking |
 | `widget/` | Custom views and preferences |
@@ -76,6 +77,9 @@ Nothing is pinned.
 - **The licence notes and `dependenciesInfo`/`vcsInfo` settings exist for F-Droid.** Leave them in place.
 - **Themes made of a few colors** use the style `ColorTheme`. A new festive theme needs its colors, a style, an icon and an entry in `FestiveTheme`; the unit
   test checks that it is readable. Do not use fixed colors in layouts, they ignore the theme.
+- **Graphs are prepared on one background thread** by `SceneMaker`, and only the newest request waits. `GraphView` moves the finished drawing until
+  the next one is there, so do not calculate curves in `onDraw`.
+- **A new mode** has to be added to `CalcBaseActivity.modes`, `HomeActivity`, `LocalizedPrefs`, `ShortcutManager`, `HomePreference` and its layout.
 - **Imported themes replace the `custom_*` colors at runtime** with `ColorResourcesOverride`, a restricted class of the Material library. Check that they
   still work after every update of that library. The keys in theme files (`ColorRole.key`) must not change.
 - **The floating calculator is optional.** Only ask for its permission when someone opens it, and do not use that permission elsewhere.

@@ -49,6 +49,11 @@
             android:label="@string/date_mode"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".views.GraphActivity"
+            android:exported="false"
+            android:label="@string/graph_mode"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity
             android:name=".views.UnitConvActivity"
             android:exported="false"
             android:label="@string/converter" />
@@ -92,6 +97,16 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+        <!-- Passes the picture of a graph to the app that the user chose -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
     </application>
 
 </manifest>

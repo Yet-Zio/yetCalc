@@ -20,6 +20,7 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
     private lateinit var unitRadioBt: MaterialRadioButton
     private lateinit var pgRadioBt: MaterialRadioButton
     private lateinit var dateRadioBt: MaterialRadioButton
+    private lateinit var graphRadioBt: MaterialRadioButton
     private val sharedPrefs = context.getDefSharedPrefs()
     private val shortcutManager = ShortcutManager(context)
 
@@ -30,6 +31,7 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
     private lateinit var addUnitHome: MaterialButton
     private lateinit var addPGHome: MaterialButton
     private lateinit var addDateHome: MaterialButton
+    private lateinit var addGraphHome: MaterialButton
 
     private lateinit var refreshShortcutSwitch: MaterialSwitch
 
@@ -40,11 +42,13 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
         unitRadioBt = holder.findViewById(R.id.converterRadio) as MaterialRadioButton
         pgRadioBt = holder.findViewById(R.id.programmerRadio) as MaterialRadioButton
         dateRadioBt = holder.findViewById(R.id.dateRadio) as MaterialRadioButton
+        graphRadioBt = holder.findViewById(R.id.graphRadio) as MaterialRadioButton
 
         addCalcHome = holder.findViewById(R.id.addCalcHome) as MaterialButton
         addUnitHome = holder.findViewById(R.id.addUnitHome) as MaterialButton
         addPGHome = holder.findViewById(R.id.addPGHome) as MaterialButton
         addDateHome = holder.findViewById(R.id.addDateHome) as MaterialButton
+        addGraphHome = holder.findViewById(R.id.addGraphHome) as MaterialButton
 
         refreshShortcutSwitch = holder.findViewById(R.id.refreshShortcutSwitch) as MaterialSwitch
 
@@ -61,7 +65,8 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
             R.string.calculator to calcRadioBt,
             R.string.converter to unitRadioBt,
             R.string.programmer to pgRadioBt,
-            R.string.date_mode to dateRadioBt
+            R.string.date_mode to dateRadioBt,
+            R.string.graph_mode to graphRadioBt
         )
 
         for((name, radio) in radios){
@@ -97,6 +102,10 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
 
         addDateHome.setOnClickListener {
             shortcutManager.createShortcut(CalcView.DATE)
+        }
+
+        addGraphHome.setOnClickListener {
+            shortcutManager.createShortcut(CalcView.GRAPH)
         }
     }
 

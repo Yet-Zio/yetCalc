@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".views.GraphActivity">
+
+    <include
+        android:id="@+id/app_bar"
+        layout="@layout/app_bar_alt" />
+
+    <!-- The activity puts the two parts next to each other in landscape -->
+    <LinearLayout
+        android:id="@+id/graphSplit"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/graphArea"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <yetzio.yetcalc.widget.GraphView
+                android:id="@+id/graphView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="6dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/graphZoomIn"
+                    style="@style/GraphButton"
+                    android:contentDescription="@string/graph_zoom_in"
+                    app:icon="@drawable/ic_plus_24" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/graphZoomOut"
+                    style="@style/GraphButton"
+                    android:contentDescription="@string/graph_zoom_out"
+                    app:icon="@drawable/ic_minus_24" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/graphFit"
+                    style="@style/GraphButton"
+                    android:contentDescription="@string/graph_fit"
+                    app:icon="@drawable/ic_fit_24" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/graphPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/graph_panel_bg"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/graphHandle"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:contentDescription="@string/graph_list_size"
+                android:paddingHorizontal="8dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/graphAdd"
+                    style="@style/GraphPlainButton"
+                    android:layout_gravity="start|center_vertical"
+                    android:contentDescription="@string/graph_add"
+                    app:icon="@drawable/ic_plus_24" />
+
+                <View
+                    android:id="@+id/graphGrip"
+                    android:layout_width="36dp"
+                    android:layout_height="5dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/graph_grip"
+                    android:importantForAccessibility="no" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/graphMenu"
+                    style="@style/GraphPlainButton"
+                    android:layout_gravity="end|center_vertical"
+                    android:contentDescription="@string/graph_options"
+                    app:icon="@drawable/round_tune_24" />
+            </FrameLayout>
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/graphScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/graphList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="8dp" />
+            </androidx.core.widget.NestedScrollView>
+
+            <LinearLayout
+                android:id="@+id/graphKeys"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="4dp"
+                android:paddingBottom="4dp"
+                android:visibility="gone">
+
+                <yetzio.yetcalc.widget.KeypadLayout
+                    android:id="@+id/graphNumbers"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:keypadColumns="7"
+                    app:keypadPill="true" />
+
+                <LinearLayout
+                    android:id="@+id/graphFunctions"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none">
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/graphGroups"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="8dp"
+                            app:selectionRequired="true"
+                            app:singleLine="true"
+                            app:singleSelection="true" />
+                    </HorizontalScrollView>
+
+                    <yetzio.yetcalc.widget.KeypadLayout
+                        android:id="@+id/graphFunctionKeys"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        app:keypadColumns="6"
+                        app:keypadPill="true" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

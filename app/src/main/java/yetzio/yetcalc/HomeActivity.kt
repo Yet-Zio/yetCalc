@@ -8,6 +8,7 @@ import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.config.ShortcutManager
 import yetzio.yetcalc.views.CalculatorActivity
 import yetzio.yetcalc.views.DateCalcActivity
+import yetzio.yetcalc.views.GraphActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
 import yetzio.yetcalc.views.UnitConvActivity
 
@@ -29,6 +30,7 @@ class HomeActivity : AppCompatActivity() {
             getString(R.string.converter) -> UnitConvActivity::class.java
             getString(R.string.programmer) -> ProgramCalcActivity::class.java
             getString(R.string.date_mode) -> DateCalcActivity::class.java
+            getString(R.string.graph_mode) -> GraphActivity::class.java
             else -> CalculatorActivity::class.java
         }
 

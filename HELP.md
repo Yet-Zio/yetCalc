@@ -198,6 +198,38 @@
     The rules, for example for daylight saving time, come from your device and are updated with it. Names and coordinates are from
     [Natural Earth](https://www.naturalearthdata.com/), and which zone a city is in from the [tz database](https://www.iana.org/time-zones).
 
+## Graphing
+
+1. What can I draw?
+
+    Type an expression into a line and it is drawn at once. The options (the button with the sliders) > Examples have one of each kind.
+
+    1. Functions: x^2-4, y=sin(x) or f(x)=x^3, which can be used in other lines, like f(x+1)
+    2. Equations: x^2+y^2=25 or x=y^2
+    3. Inequalities: y>x or x^2+y^2<9
+    4. Polar and parametric curves: r=3cos(5θ) and (3cos(t),2sin(t))
+    5. Points: (1,2),(2,3),(3,5)
+    6. Only a part of a curve: x^2{x>0}
+
+2. How do I get sliders?
+
+    Use a letter that has no value, like a*x^2. A slider for a appears below the line. Tap its number to change the limits, or the arrow to
+    let it move on its own. A line like a=5 gives the letter a fixed value.
+
+3. How do I read values from a curve?
+
+    Tap the curve and drag the point along it. It shows the coordinates and the slope, and stops at zeros, turning points and intersections.
+    The three dots next to a line have more: Analyze, Table, the derivative and an antiderivative. For points, the app can find a curve that fits.
+
+4. How do I zoom?
+
+    With two fingers, a double tap or the buttons + and -. The third button shows the interesting part of all curves. To stretch only one axis,
+    turn off Same scale for both axes in the options.
+
+5. Are my graphs saved?
+
+    The current graph is still there when you come back. You can keep more of them in the options > My graphs. They are part of a backup.
+
 ## Other
 
 1. Is this app free? like really? and open source too?
