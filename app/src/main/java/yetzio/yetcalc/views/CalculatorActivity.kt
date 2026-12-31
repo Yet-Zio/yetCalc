@@ -1361,7 +1361,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     override fun onDestroy() {
         resultLoader.dispose()
         mCoroutineScope.cancel()
-        IOCoroutineScope.cancel()
         super.onDestroy()
     }
 }

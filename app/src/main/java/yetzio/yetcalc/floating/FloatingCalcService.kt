@@ -98,7 +98,6 @@ class FloatingCalcService : Service() {
         removeWindow()
         resultLoader.dispose()
         mainScope.cancel()
-        ioScope.cancel()
         super.onDestroy()
     }
 
