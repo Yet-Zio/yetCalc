@@ -211,6 +211,26 @@
                             android:labelFor="@id/daysField"
                             android:text="@string/date_days_hint" />
                     </LinearLayout>
+
+                    <LinearLayout style="@style/NumberBox">
+                        <EditText
+                            android:id="@+id/hoursField"
+                            style="@style/NumberBoxField" />
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/hoursField"
+                            android:text="@string/date_hours_hint" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/NumberBox">
+                        <EditText
+                            android:id="@+id/minutesField"
+                            style="@style/NumberBoxField" />
+                        <com.google.android.material.textview.MaterialTextView
+                            style="@style/NumberBoxLabel"
+                            android:labelFor="@id/minutesField"
+                            android:text="@string/date_minutes_hint" />
+                    </LinearLayout>
                 </LinearLayout>
 
                 

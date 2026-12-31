@@ -45,6 +45,8 @@ class DateCalcActivity : CalcBaseActivity() {
     private lateinit var yearsField: EditText
     private lateinit var monthsField: EditText
     private lateinit var daysField: EditText
+    private lateinit var hoursField: EditText
+    private lateinit var minutesField: EditText
     private lateinit var resultTitle: MaterialTextView
     private lateinit var resultText: MaterialTextView
     private lateinit var detailText: MaterialTextView
@@ -73,6 +75,8 @@ class DateCalcActivity : CalcBaseActivity() {
         yearsField = findViewById(R.id.yearsField)
         monthsField = findViewById(R.id.monthsField)
         daysField = findViewById(R.id.daysField)
+        hoursField = findViewById(R.id.hoursField)
+        minutesField = findViewById(R.id.minutesField)
         resultTitle = findViewById(R.id.resultTitle)
         resultText = findViewById(R.id.dateResult)
         detailText = findViewById(R.id.dateDetail)
@@ -92,7 +96,7 @@ class DateCalcActivity : CalcBaseActivity() {
             findViewById<View>(R.id.dateScroll).scrollTo(0, 0)
         }
         signChips.setOnCheckedStateChangeListener { _, _ -> update() }
-        for(field in listOf(yearsField, monthsField, daysField)){
+        for(field in listOf(yearsField, monthsField, daysField, hoursField, minutesField)){
             field.doAfterTextChanged { update() }
         }
 
@@ -211,11 +215,13 @@ class DateCalcActivity : CalcBaseActivity() {
         firstLabel.setText(R.string.date_start)
         firstDate.text = format(viewModel.start)
 
-        val result = DateCalculator.add(
+        val result = DateCalculator.addDateTime(
             viewModel.start, number(yearsField), number(monthsField), number(daysField),
+            number(hoursField), number(minutesField),
             subtract = signChips.checkedChipId == R.id.subtractTimeChip
         )
-        showText(R.string.date_result, result?.let { format(it, FormatStyle.FULL) } ?: getString(R.string.error_too_large))
+        val formatted = result?.format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM))
+        showText(R.string.date_result, formatted ?: getString(R.string.error_too_large))
         shareText = resultText.text.toString()
     }
 
