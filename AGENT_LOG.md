@@ -9,7 +9,8 @@ Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENT
 **Changes**
 
 - New phone screenshots 1 to 8 (1080 x 1920) and a new feature graphic (1024 x 500) with the modes, themes and extensions of 2.2.0. The README describes
-  each picture in its alt text. Every screenshot has its own arrangement of phones.
+  each picture in its alt text. Every screenshot has its own arrangement of phones and background.
+- README: a section about community themes and extensions.
 
 **Checks**
 

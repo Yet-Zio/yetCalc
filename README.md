@@ -18,8 +18,46 @@
     <img alt="Converter with several currencies" src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%"/>
     <img alt="Programmer mode and world clock" src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%"/>
     <img alt="Five of the color themes" src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="24%"/>
-    <img alt="Extensions" src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="24%"/>
+    <img alt="The list of extensions" src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="24%"/>
 </div>
+
+## Community themes and extensions
+
+yetCalc grows with its community. You can change how it looks and what it can do from inside the app, and share what you made with everyone.
+
+### 🎨 Community themes
+
+Open **Settings > Appearance > Community themes**, choose one and install it with one tap. You can search the list, sort it and show only dark or light
+themes.
+
+- 25 themes to start with, such as Harbor Night, Neon Alley, Lemon Soda, Aubergine & Orange, Solarized, Dracula, Nord, Gruvbox and Catppuccin
+- **Make your own:** choose *Save a template* in the same place, change the colors in the file and load it with *Import a theme*. Colors that would be hard to
+  read are adjusted for you.
+- **Share it:** add your file to [yetCalc-themes](https://github.com/Yet-Zio/yetCalc-themes) with a pull request, right in the browser
+
+Community and imported themes need Android 11 or newer.
+
+### 🧩 Extensions
+
+Open **Settings > Extensions > Browse extensions**. An extension can add functions, constants and function keys to the calculator, tools, whole new modes, units
+for the converter and examples for graphs.
+
+| Extension | What it adds |
+| --- | --- |
+| Beautiful curves | Curves for the graphing mode that are nice to look at and to play with |
+| Electronics | Resistors, LEDs, filters and batteries, with a mode of its own |
+| Fitness | Running pace, heart rate and energy use (estimates, no medical advice) |
+| Geometry | Areas and volumes of common shapes, and triangles |
+| Money plus | Which pack is cheaper, effective interest, break-even and doubling time |
+| Old units | Historic units for the converter |
+| Physics | Motion, energy and waves, also with the gravity of other planets |
+
+- **Safe:** extensions contain only formulas, texts and numbers, no program code. They cannot read your files, use the internet or see what you calculate.
+- **Make your own:** an extension is one text file. The [format](https://github.com/Yet-Zio/yetCalc-extensions/blob/main/FORMAT.md) is explained with examples, and
+  *Add from a file* loads yours into the app.
+- **Share it:** add it to [yetCalc-extensions](https://github.com/Yet-Zio/yetCalc-extensions) with a pull request
+
+Both lists are only loaded from GitHub when you open them. The app does not report what you install.
 
 ## Translations
 
@@ -33,7 +71,7 @@ We’d love your help translating **yetCalc** into more languages!
 - Equations, inequalities and formulas with several variables
 - Graphing mode: functions, equations, inequalities, polar and parametric curves, sliders, analysis and tables
 - Tools: write what you want to know, or use templates for tips, loans, fuel and more, and save your own
-- Community themes and extensions, installed with one tap
+- [Community themes and extensions](#community-themes-and-extensions), installed with one tap
 - Optional AI model for questions in Tools, which runs only on your phone
 
 ## What's new in 2.1.0
@@ -88,8 +126,11 @@ Theme Changes
     - Abyss mode (AMOLED Dark)
     - Material You (Dynamic Colors)
     - Festive themes 🎄
+    - [Community themes](#-community-themes), installed with one tap (Android 11 or newer)
     - Your own themes: save a template, change its colors and import it (Android 11 or newer)
 
+
+- [Extensions](#-extensions) with more functions, tools, modes, units and graphs
 
 - Calculator
 
