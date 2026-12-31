@@ -56,6 +56,17 @@ class BackupTest {
     }
 
     @Test
+    fun keepsModesOfExtensions() {
+        val format = BackupFormat(emptyList(), mapOf(SharedPrefs.PREFMODEKEY to mapOf("tools" to "Tools")))
+        for (mode in listOf("Tools", "fitness/training")) {
+            val text = format.write(Backup(mapOf(SharedPrefs.PREFMODEKEY to mode), emptyMap(), null))
+            assertEquals(mode, format.read(text)!!.settings[SharedPrefs.PREFMODEKEY])
+        }
+        val wrong = format.write(Backup(mapOf(SharedPrefs.PREFMODEKEY to "Outils"), emptyMap(), null))
+        assertNull(format.read(wrong)!!.settings[SharedPrefs.PREFMODEKEY])
+    }
+
+    @Test
     fun leavesOutPrivateAndUnknownValues() {
         val text = english.write(Backup(mapOf(SharedPrefs.CALCEXPR to "1+1", "other" to 1), emptyMap(), null))
         assertEquals(emptyMap<String, Any>(), english.read(text)!!.settings)

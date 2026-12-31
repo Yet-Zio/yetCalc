@@ -67,8 +67,8 @@ Nothing is pinned.
 - **Do not give calculator keys fixed sizes.** `KeypadLayout` sizes them for every screen. Check a small phone, a large system font and
   a tablet after layout changes.
 - **Theme and start mode are saved as translated text.** `chosenTheme` and `prefmodekey` hold the value of a string
-  resource such as `R.string.dark_theme`. `component/LocalizedPrefs.kt` converts values saved in another language at
-  startup. When adding a language, add its tag to the list there.
+  resource such as `R.string.dark_theme`. Only modes of extensions are saved with their id.
+  `component/LocalizedPrefs.kt` converts values saved in another language at startup. When adding a language, add its tag to the list there.
 - **Backups only contain known settings.** Add every new preference key to `component/Backup.kt`.
 - **= must finish before the next key is handled.** Fast typing breaks otherwise. Use `ResultLoader` for calculations
   instead of starting coroutines directly.

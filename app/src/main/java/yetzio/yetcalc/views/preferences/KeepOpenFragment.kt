@@ -24,6 +24,7 @@ class KeepOpenFragment : PreferenceFragmentCompat() {
         preferenceScreen = preferenceManager.createPreferenceScreen(preferenceManager.context)
         row(group(R.string.keep_open_what), getString(R.string.keep_open_what_text))
         row(group(R.string.keep_open_why), getString(R.string.keep_open_why_text))
+        row(group(R.string.keep_open_choice), getString(R.string.keep_open_choice_text))
         val help = group(R.string.keep_open_help)
         for (text in listOf(R.string.keep_open_help_store, R.string.keep_open_help_sign, R.string.keep_open_help_write)) row(help, getString(text))
         val more = group(R.string.keep_open_more)

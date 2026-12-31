@@ -231,6 +231,13 @@ steps. Google says that this protects people from scams and harmful apps.
 **Why does it matter?** Many free and open source apps are made in spare time and shared outside of Google Play. F-Droid, where you can get yetCalc, calls the
 plan a threat to its existence. The campaign warns that one company would decide which apps can easily be installed on your own phone.
 
+**Your device, your choice.** Think of a computer: one company makes it, and the system can come from another, like Windows or Linux. You install programs
+from a store or from a website. There may be a warning, but you decide. On phones, the same thing is called sideloading, as if it was something strange.
+[F-Droid says](https://f-droid.org/en/2025/10/28/sideloading.html) that putting software on your computer is simply called installing, whether it is in your
+pocket or on your desk. This freedom is also what made Android different from the iPhone. A store alone does not make apps safe: in September 2025, Google
+[removed 224 malicious apps](https://www.malwarebytes.com/blog/news/2025/09/224-malicious-apps-removed-from-the-google-play-store-after-ad-fraud-campaign-discovered)
+from Google Play, with more than 38 million downloads. Warnings are good. But you bought the phone, so the last word should be yours.
+
 **How can you help?** Use [F-Droid](https://f-droid.org/) and tell others about it, sign the petition, share the open letter, or write to the consumer or
 competition authority of your country. The [website of the campaign](https://keepandroidopen.org/) has all links.
 

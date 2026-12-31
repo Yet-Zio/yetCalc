@@ -340,7 +340,7 @@
 1. What can extensions do?
 
     Add functions, constants and function keys to the calculator, tools, whole modes, units and examples for graphs. Some have their own settings.
-    Go to Settings > Extensions > Browse extensions.
+    Go to Settings > Extensions > Browse extensions. To start the app with a mode of an extension, choose it in Settings > General > Preferred Mode.
 
 2. Are extensions safe?
 

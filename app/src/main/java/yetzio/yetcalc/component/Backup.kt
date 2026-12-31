@@ -40,6 +40,9 @@ private val CHOICES = mapOf(
 private val UNIT_POSITIONS = UNIT_POSITION_KEYS.flatMap { (type, keys) -> keys.toList().map { it to type } }.toMap() +
     mapOf(SharedPrefs.INGREDIENT_VOLUME to UnitType.VOLUME, SharedPrefs.INGREDIENT_WEIGHT to UnitType.WEIGHT)
 
+// The start mode can also be one of an extension: the id of the extension and of its mode
+private val EXTENSION_MODE = Regex("[\\w.-]{1,80}/[\\w.-]{1,80}")
+
 /** The [history] and the [programmerHistory] are null if the backup has none. */
 class Backup(
     val settings: Map<String, Any>,
@@ -145,7 +148,7 @@ class BackupFormat(private val currencies: List<String>, private val names: Map<
 
     private fun readText(key: String, value: String): String? {
         return when (key) {
-            in names -> names.getValue(key)[value]
+            in names -> names.getValue(key)[value] ?: value.takeIf { key == SharedPrefs.PREFMODEKEY && EXTENSION_MODE.matches(it) }
             in CHOICES -> value.takeIf { it in CHOICES.getValue(key) }
             SharedPrefs.CURRENCY_FIRST, SharedPrefs.CURRENCY_SECOND -> value.takeIf { it in currencies }
             SharedPrefs.CURRENCY_LIST -> value.split(",").filter { it in currencies }.distinct().joinToString(",")

@@ -3,6 +3,9 @@ package yetzio.yetcalc.widget
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.AttributeSet
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.google.android.material.button.MaterialButton
@@ -13,6 +16,7 @@ import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.config.CalcView
 import yetzio.yetcalc.config.ShortcutManager
+import yetzio.yetcalc.extension.ExtensionStore
 
 class HomePreference(context: Context, attrs: AttributeSet) : Preference(context, attrs) {
 
@@ -59,12 +63,12 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
         prefMode = sharedPrefs.getString(SharedPrefs.PREFMODEKEY, context.getString(R.string.calculator)).toString()
         editor = sharedPrefs.edit()
 
-        setupPrefRadios()
+        setupPrefRadios(holder.findViewById(R.id.extensionModes) as ViewGroup)
         setupAddToHomeButtons()
         setupRefreshShortcut()
     }
 
-    private fun setupPrefRadios(){
+    private fun setupPrefRadios(extensionModes: ViewGroup){
         val radios = mapOf(
             R.string.calculator to calcRadioBt,
             R.string.converter to unitRadioBt,
@@ -72,11 +76,24 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
             R.string.date_mode to dateRadioBt,
             R.string.graph_mode to graphRadioBt,
             R.string.tools_mode to toolsRadioBt
-        )
+        ).mapKeys { context.getString(it.key) }.toMutableMap()
 
+        // Modes of extensions are saved with their id, because their names can be the same
+        extensionModes.removeAllViews()
+        for(mode in ExtensionStore.get(context).modes){
+            val radio = LayoutInflater.from(context).inflate(R.layout.item_mode_radio, extensionModes, false) as MaterialRadioButton
+            radio.id = View.generateViewId()
+            radio.isSaveEnabled = false
+            radio.text = mode.name
+            extensionModes.addView(radio)
+            radios[mode.id] = radio
+        }
+
+        // Without its extension, a mode cannot be opened and the app starts with the calculator
+        if(prefMode !in radios) prefMode = context.getString(R.string.calculator)
         for((name, radio) in radios){
             radio.setOnCheckedChangeListener(null)
-            radio.isChecked = prefMode == context.getString(name)
+            radio.isChecked = prefMode == name
         }
 
         for((name, radio) in radios){
@@ -84,7 +101,7 @@ class HomePreference(context: Context, attrs: AttributeSet) : Preference(context
                 if(isChecked){
                     radios.values.filter { it != radio }.forEach { it.isChecked = false }
 
-                    prefMode = context.getString(name)
+                    prefMode = name
                     editor.putString(SharedPrefs.PREFMODEKEY, prefMode)
                     editor.apply()
                 }

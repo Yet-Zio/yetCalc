@@ -2,6 +2,20 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2026-12-31: Modes of extensions as start mode
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Preferred Mode also lists the modes of extensions. They are saved with their id in `prefmodekey`, not as translated text like the other modes. The
+  calculator starts if the extension is gone or turned off. Backups keep the choice.
+- The page about Keep Android Open and the README compare installing apps on phones and computers.
+
+**Checks**
+
+- Unit tests, debug and release builds, and starting with a mode of an extension, also after turning the extension off, on an Android 15 emulator.
+
 ## 2026-12-31: Fixes after trying 2.2.0 on a phone
 
 **Model:** Claude Opus 5.6
