@@ -11,7 +11,7 @@
 <div>
     <img alt="All modes of the calculator in one menu" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%"/>
     <img alt="An equation with its solutions" src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%"/>
-    <img alt="Graphs with zeros, slopes and sliders" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%"/>
+    <img alt="A graph with its zeros, crossings and slope" src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%"/>
     <img alt="Tools for discounts, loans and more" src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%"/>
 </div>
 <div>
