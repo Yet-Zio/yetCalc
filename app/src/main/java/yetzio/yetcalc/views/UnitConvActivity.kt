@@ -17,6 +17,7 @@ import yetzio.yetcalc.component.enabledUnitGroups
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
 import yetzio.yetcalc.dialogs.showGlobalUnitPicker
+import yetzio.yetcalc.dialogs.GlobalUnitSelection
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.models.UnitConvRecentTab
 import yetzio.yetcalc.models.UnitConvViewModel
@@ -75,10 +76,19 @@ class UnitConvActivity : CalcBaseActivity() {
         setupGroupDropdown()
 
         findViewById<MaterialButton>(R.id.globalUnitSearchButton).setOnClickListener {
-            showGlobalUnitPicker(this) { type, unitId ->
-                selectGroup(chipIdForType(type))
-                (supportFragmentManager.findFragmentById(R.id.unitFragmentContainer) as? UnitFragment)
-                    ?.selectFirstUnit(unitId)
+            showGlobalUnitPicker(this) { selection ->
+                when (selection) {
+                    is GlobalUnitSelection.UnitItem -> {
+                        selectGroup(chipIdForType(selection.type))
+                        (supportFragmentManager.findFragmentById(R.id.unitFragmentContainer) as? UnitFragment)
+                            ?.selectFirstUnit(selection.id)
+                    }
+                    is GlobalUnitSelection.IngredientItem -> {
+                        selectGroup(R.id.ingredientsChip)
+                        (supportFragmentManager.findFragmentById(R.id.unitFragmentContainer) as? IngredientsFragment)
+                            ?.selectIngredient(selection.id)
+                    }
+                }
             }
         }
 

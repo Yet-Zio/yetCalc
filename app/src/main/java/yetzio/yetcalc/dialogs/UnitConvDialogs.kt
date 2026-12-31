@@ -124,7 +124,12 @@ fun showUnitPicker(context: Context, type: UnitType, onUnitsChanged: () -> Unit 
 
 
 /** Searches every unit group from one list, including user-defined units. */
-fun showGlobalUnitPicker(context: Context, onPicked: (UnitType, Int) -> Unit) {
+sealed class GlobalUnitSelection {
+    data class UnitItem(val type: UnitType, val id: Int) : GlobalUnitSelection()
+    data class IngredientItem(val id: Int) : GlobalUnitSelection()
+}
+
+fun showGlobalUnitPicker(context: Context, onPicked: (GlobalUnitSelection) -> Unit) {
     val view = LayoutInflater.from(context).inflate(R.layout.uc_dropsearchdialog, null)
     val searchField: CalcText = view.findViewById(R.id.unitSearchField)
     val searchContainer: TextInputLayout = view.findViewById(R.id.unitSearchFieldContainer)
@@ -152,19 +157,27 @@ fun showGlobalUnitPicker(context: Context, onPicked: (UnitType, Int) -> Unit) {
         UnitType.DATA -> "Data"
     }
 
-    val items = UnitType.values().flatMap { type ->
+    val unitItems = UnitType.values().flatMap { type ->
         context.unitsOf(type).map { unit ->
             PickerItem("${type.name}:${unit.id}", unit.name, groupName(type))
         }
-    }.sortedWith(compareBy<PickerItem> { it.subtitle.orEmpty() }.thenBy { it.title.lowercase(Locale.getDefault()) })
+    }
+    val ingredientItems = context.resources.getStringArray(R.array.ingredients).mapIndexed { index, name ->
+        PickerItem("INGREDIENT:$index", name, "Ingredients")
+    }
+    val items = (unitItems + ingredientItems)
+        .sortedWith(compareBy<PickerItem> { it.subtitle.orEmpty() }.thenBy { it.title.lowercase(Locale.getDefault()) })
 
     val dialog = createPicker(context, view)
     val adapter = UnitPickerAdapter({ item ->
         val parts = item.key.split(':', limit = 2)
-        val type = UnitType.valueOf(parts[0])
-        val unitId = parts.getOrNull(1)?.toIntOrNull() ?: return@UnitPickerAdapter
+        val id = parts.getOrNull(1)?.toIntOrNull() ?: return@UnitPickerAdapter
         dialog.dismiss()
-        onPicked(type, unitId)
+        if (parts[0] == "INGREDIENT") {
+            onPicked(GlobalUnitSelection.IngredientItem(id))
+        } else {
+            onPicked(GlobalUnitSelection.UnitItem(UnitType.valueOf(parts[0]), id))
+        }
     })
 
     fun refresh(query: String = searchField.text.toString()) {

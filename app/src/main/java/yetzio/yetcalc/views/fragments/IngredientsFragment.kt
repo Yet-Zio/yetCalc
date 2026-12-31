@@ -109,6 +109,15 @@ class IngredientsFragment : Fragment() {
         convert()
     }
 
+    /** Selects an ingredient directly from the converter-wide search. */
+    fun selectIngredient(id: Int) {
+        if (id !in INGREDIENTS.indices || !this::preferences.isInitialized) return
+        ingredient = id
+        preferences.edit { putInt(SharedPrefs.INGREDIENT, id) }
+        showIngredient()
+        convert()
+    }
+
     private fun findUnit(type: UnitType, id: Int): NamedUnit {
         val units = requireContext().unitsOf(type)
         val default = if (type == UnitType.VOLUME) DEFAULT_VOLUME else DEFAULT_WEIGHT
