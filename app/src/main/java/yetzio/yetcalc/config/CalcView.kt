@@ -4,5 +4,7 @@ enum class CalcView {
     CALCULATOR,
     CONVERTER,
     PROGRAMMER,
-    DATE
+    DATE,
+    GRAPH,
+    TOOLS
 }

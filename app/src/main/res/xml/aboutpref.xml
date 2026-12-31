@@ -30,4 +30,13 @@
         app:summary="@string/VERSION_NAMEANDNUM"
         app:icon="@drawable/round_info_24">
     </Preference>
+
+    <PreferenceCategory app:title="@string/keep_open_support">
+
+        <Preference
+            android:key="keepopenpref"
+            app:title="@string/keep_open"
+            app:summary="@string/keep_open_summary"
+            app:icon="@drawable/ic_lock_open_24" />
+    </PreferenceCategory>
 </androidx.preference.PreferenceScreen>

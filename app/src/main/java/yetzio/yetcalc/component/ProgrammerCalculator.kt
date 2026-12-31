@@ -20,6 +20,19 @@ import yetzio.yetcalc.enums.NumberSystem
 import java.util.Map
 import kotlin.math.roundToLong
 
+private val NUMBERS = mapOf(
+    NumberSystem.HEX to Regex("\\b([A-Fa-f0-9]+)\\b"),
+    NumberSystem.DEC to Regex("\\b([0-9]+)\\b"),
+    NumberSystem.OCT to Regex("\\b([0-7]+)\\b"),
+    NumberSystem.BIN to Regex("\\b([0-1]+)\\b")
+)
+
+/** Writes the numbers in [expr] in another number system. Throws a NumberFormatException if one is too large. */
+internal fun convertNumbers(expr: String, from: NumberSystem, to: NumberSystem): String {
+    if (from == to) return expr
+    return expr.replace(NUMBERS.getValue(from)) { it.value.toLong(from.radix).toString(to.radix).uppercase() }
+}
+
 class ProgrammerCalculator {
 
     val configuration: ExpressionConfiguration = ExpressionConfiguration.defaultConfiguration()
@@ -40,22 +53,7 @@ class ProgrammerCalculator {
 
     fun evaluate(expr: String, numSys: NumberSystem): CalcResult{
         try{
-            var currentexpr = expr
-            if (numSys == NumberSystem.HEX) {
-                currentexpr = currentexpr.replace(Regex("\\b([A-Fa-f0-9]+)\\b")) {
-                    it.value.toLong(16).toString()
-                }
-            } else if (numSys == NumberSystem.OCT) {
-                currentexpr = currentexpr.replace(Regex("\\b([0-7]+)\\b")) {
-                    it.value.toLong(8).toString()
-                }
-            } else if (numSys == NumberSystem.BIN) {
-                currentexpr = currentexpr.replace(Regex("\\b([0-1]+)\\b")) {
-                    it.value.toLong(2).toString()
-                }
-            }
-
-            val expression = Expression(currentexpr, configuration)
+            val expression = Expression(convertNumbers(expr, numSys, NumberSystem.DEC), configuration)
             val res = expression.evaluate().stringValue.toDouble().roundToLong()
 
             return CalcResult.Value(res.toString(numSys.radix).uppercase())

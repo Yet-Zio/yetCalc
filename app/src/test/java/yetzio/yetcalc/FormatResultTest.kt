@@ -2,9 +2,12 @@ package yetzio.yetcalc
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import yetzio.yetcalc.component.formatResult
+import yetzio.yetcalc.component.formatDecimal
+import java.math.BigDecimal
 
 class FormatResultTest {
+    private fun formatResult(value: Double, plain: Boolean) = formatDecimal(BigDecimal(value.toString()), plain)
+
     @Test
     fun wholeNumbersHaveNoDecimals() {
         assertEquals("0", formatResult(0.0, false))
@@ -28,8 +31,8 @@ class FormatResultTest {
     }
 
     @Test
-    fun invalidResultsAreNotConverted() {
-        assertEquals("NaN", formatResult(Double.NaN, true))
-        assertEquals("Infinity", formatResult(Double.POSITIVE_INFINITY, true))
+    fun hugeNumbersKeepTheirExponent() {
+        assertEquals("1.0E5000", formatDecimal(BigDecimal("1E5000"), true))
+        assertEquals("1.0E-5000", formatDecimal(BigDecimal("1E-5000"), true))
     }
 }

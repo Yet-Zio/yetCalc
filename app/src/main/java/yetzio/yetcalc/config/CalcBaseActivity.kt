@@ -21,14 +21,20 @@ import yetzio.yetcalc.views.CalculatorActivity
 import yetzio.yetcalc.R
 import yetzio.yetcalc.adapters.ModeSelectAdapter
 import yetzio.yetcalc.component.Calculator
+import yetzio.yetcalc.component.History
 import yetzio.yetcalc.component.ProgrammerCalculator
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.extraTheme
 import yetzio.yetcalc.component.getDefSharedPrefs
+import yetzio.yetcalc.extension.ActiveExtensions
+import yetzio.yetcalc.extension.ExtensionStore
+import yetzio.yetcalc.extension.extensionIcon
 import yetzio.yetcalc.models.HistoryViewModel
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.DateCalcActivity
+import yetzio.yetcalc.views.GraphActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
+import yetzio.yetcalc.views.ToolsActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import kotlin.properties.Delegates
 import android.util.TypedValue
@@ -53,6 +59,7 @@ open class CalcBaseActivity : AppCompatActivity() {
 
     val Calc = Calculator()
     val PGCalc = ProgrammerCalculator()
+    val PGHistory = History("pghistory.json")
     lateinit var historyViewModel: HistoryViewModel
 
     lateinit var modeSelector: TextInputLayout
@@ -62,6 +69,8 @@ open class CalcBaseActivity : AppCompatActivity() {
         Calc.m_history.ctx = applicationContext
         historyViewModel = HistoryViewModel.getInstance()
         Calc.m_history.histViewModel = historyViewModel
+        PGHistory.ctx = applicationContext
+        PGHistory.histViewModel = HistoryViewModel.programmer
 
         preferences = getDefSharedPrefs()
         editor = preferences.edit()
@@ -174,7 +183,8 @@ open class CalcBaseActivity : AppCompatActivity() {
     // The heights follow from the text size, so large system fonts are not cut off
     protected fun setupDisplay(expression: CalcText, result: TextView){
         val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-        val factor = when(getDefSharedPrefs().getString(SharedPrefs.TEXTSIZEKEY, "normal")){
+        val sizeKey = if(currentView == CalcView.PROGRAMMER) SharedPrefs.TEXTSIZEPGKEY else SharedPrefs.TEXTSIZEKEY
+        val factor = when(getDefSharedPrefs().getString(sizeKey, "normal")){
             "small" -> 0.75f
             "large" -> 1.3f
             else -> 1f
@@ -204,18 +214,41 @@ open class CalcBaseActivity : AppCompatActivity() {
         Mode(CalcView.CALCULATOR, R.string.calculator, R.drawable.ic_baseline_calculate_24, CalculatorActivity::class.java),
         Mode(CalcView.CONVERTER, R.string.converter, R.drawable.ic_baseline_cyclone_24, UnitConvActivity::class.java),
         Mode(CalcView.PROGRAMMER, R.string.programmer, R.drawable.ic_baseline_code_24, ProgramCalcActivity::class.java),
-        Mode(CalcView.DATE, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java)
+        Mode(CalcView.DATE, R.string.date_mode, R.drawable.ic_date_24, DateCalcActivity::class.java),
+        Mode(CalcView.GRAPH, R.string.graph_mode, R.drawable.ic_graph_24, GraphActivity::class.java),
+        Mode(CalcView.TOOLS, R.string.tools_mode, R.drawable.ic_tools_24, ToolsActivity::class.java)
     )
 
-    fun setupModeSelector(){
-        val current = modes.first { it.view == currentView }
-        val others = modes.filter { it.view != currentView }
+    /** The mode of an extension that is open, if it is one. */
+    protected var currentExtensionMode: String? = null
 
-        val adapter = ModeSelectAdapter(this, others.map { Pair(getString(it.name), it.icon) })
+    private class ModeChoice(val name: String, val icon: Int, val isCurrent: Boolean, val intent: Intent)
+
+    /** The extensions that the list of modes was made with. */
+    private var listedExtensions: ActiveExtensions? = null
+
+    override fun onResume() {
+        super.onResume()
+        // Extensions can be added, removed and turned off in the settings
+        if (listedExtensions != null && listedExtensions !== ExtensionStore.get(this)) setupModeSelector()
+    }
+
+    fun setupModeSelector(){
+        listedExtensions = ExtensionStore.get(this)
+        val choices = modes.map {
+            ModeChoice(getString(it.name), it.icon, it.view == currentView && currentExtensionMode == null, Intent(applicationContext, it.activity))
+        } + ExtensionStore.get(this).modes.map {
+            val intent = Intent(applicationContext, ToolsActivity::class.java).putExtra(ToolsActivity.EXTENSION_MODE, it.id)
+            ModeChoice(it.name, extensionIcon(it.icon), it.id == currentExtensionMode, intent)
+        }
+        val current = choices.first { it.isCurrent }
+        val others = choices - current
+
+        val adapter = ModeSelectAdapter(this, others.map { Pair(it.name, it.icon) })
         val modeTV = (modeSelector.editText as? AutoCompleteTextView)
 
         modeTV?.setAdapter(adapter)
-        modeTV?.setText(getString(current.name), false)
+        modeTV?.setText(current.name, false)
         modeSelector.setStartIconDrawable(current.icon)
 
         val colorStateList = ColorStateList.valueOf(getThemeColor(R.attr.calcTextDefaultColor))
@@ -224,9 +257,9 @@ open class CalcBaseActivity : AppCompatActivity() {
         modeTV?.setOnItemClickListener { _, _, position, _ ->
             val selected = others[position]
 
-            modeTV.setText(getString(selected.name), false)
-            modeSelector.setStartIconDrawable(selected.icon)
-            startActivity(Intent(applicationContext, selected.activity).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            // This screen can be seen again with the back gesture, so it keeps its own name
+            modeTV.setText(current.name, false)
+            startActivity(selected.intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         }
     }
 }

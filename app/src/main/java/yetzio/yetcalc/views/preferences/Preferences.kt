@@ -10,15 +10,12 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import com.mikepenz.aboutlibraries.LibsBuilder
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.dialogs.showEasterEggDialog
 import yetzio.yetcalc.floating.FloatingCalcActivity
 import yetzio.yetcalc.models.EasterEggViewModel
-import yetzio.yetcalc.utils.startYetLibIntent
 import yetzio.yetcalc.views.SettingsActivity
-import yetzio.yetcalc.views.YetLibsActivity.Companion.fixIncorrectLicenseNotes
 
 class SettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
@@ -67,6 +64,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 .replace(R.id.settingslyt, ProgrammerPreferenceFragment())
                 .addToBackStack(ProgrammerPreferenceFragment::class.java.name)
                 .commit()
+            true
+        }
+
+        findPreference<Preference>("extensions")?.setOnPreferenceClickListener {
+            parentFragmentManager.openSettings(ExtensionsFragment())
+            true
+        }
+
+        findPreference<Preference>("model")?.setOnPreferenceClickListener {
+            parentFragmentManager.openSettings(ModelFragment())
             true
         }
 
@@ -355,19 +362,12 @@ class AboutPreferenceFragment : PreferenceFragmentCompat() {
 
         mViewModel = ViewModelProvider(((activity as? SettingsActivity)!!))[EasterEggViewModel::class.java]
 
-        val libsWithFixes = context?.let { fixIncorrectLicenseNotes(it) }
-
-        val licensePreference = findPreference<Preference>("osspref")
-        licensePreference?.setOnPreferenceClickListener {
-            context?.let { it1 ->
-                LibsBuilder()
-                    .withLibs(libsWithFixes!!)
-                    .withActivityTitle("Open Source Licenses")
-                    .withAboutIconShown(true)
-                    .withAboutVersionShown(true)
-                    .withAboutAppName("yetCalc")
-                    .startYetLibIntent(it1)
-            }
+        findPreference<Preference>("osspref")?.setOnPreferenceClickListener {
+            parentFragmentManager
+                .beginTransaction()
+                .replace(R.id.settingslyt, LibrariesFragment())
+                .addToBackStack(LibrariesFragment::class.java.name)
+                .commit()
             true
         }
 
@@ -377,6 +377,11 @@ class AboutPreferenceFragment : PreferenceFragmentCompat() {
                 .replace(R.id.settingslyt, HelpFragment())
                 .addToBackStack(HelpFragment::class.java.name)
                 .commit()
+            true
+        }
+
+        findPreference<Preference>("keepopenpref")?.setOnPreferenceClickListener {
+            parentFragmentManager.openSettings(KeepOpenFragment())
             true
         }
 

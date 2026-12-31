@@ -45,7 +45,7 @@
         app:layout_constraintTop_toBottomOf="@id/textContainer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:keypadColumns="11"
+        app:keypadColumns="12"
         app:keypadPill="true">
 
         <com.google.android.material.textfield.TextInputLayout
@@ -148,6 +148,19 @@
             android:fontFamily="@font/nunitosans"
             android:backgroundTint="?attr/altButtonBgColor"
             android:text="@string/rightbracket"
+            android:textSize="28sp"
+            android:textColor="?attr/altButtonTextColor"
+            app:rippleColor="?attr/altButtonClickedColor" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/signbutton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="?attr/altButtonBgColor"
+            style="@style/CircularButton"
+            android:contentDescription="@string/change_sign"
+            android:fontFamily="@font/nunitosans"
+            android:text="@string/plusminus"
             android:textSize="28sp"
             android:textColor="?attr/altButtonTextColor"
             app:rippleColor="?attr/altButtonClickedColor" />

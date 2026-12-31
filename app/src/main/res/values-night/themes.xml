@@ -126,22 +126,10 @@
         <item name="preferenceTheme">@style/PrefTheme</item>
     </style>
 
-    <style name="MatYouAboutLibStyle">
-        <item name="aboutLibrariesCardBackground">?attr/calcBackgroundDefault</item>
-        <item name="aboutLibrariesDescriptionTitle">?android:textColorPrimary</item>
-        <item name="aboutLibrariesDescriptionText">?android:textColorSecondary</item>
-        <item name="aboutLibrariesDescriptionDivider">@color/description_divider</item>
-        <item name="aboutLibrariesOpenSourceTitle">?android:textColorPrimary</item>
-        <item name="aboutLibrariesOpenSourceText">?android:textColorSecondary</item>
-        <item name="aboutLibrariesSpecialButtonText">?android:textColorPrimary</item>
-        <item name="aboutLibrariesOpenSourceDivider">@color/opensource_divider</item>
-    </style>
-
     <style name="MaterialYouTheme" parent="Theme.Material3.DayNight.NoActionBar">
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_neutral1_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_neutral2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_neutral1_900</item>
@@ -499,7 +487,6 @@
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_accent2_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_accent2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_accent2_900</item>
@@ -562,7 +549,6 @@
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_accent1_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_accent2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_accent1_900</item>
@@ -625,7 +611,6 @@
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_accent3_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_accent2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_accent3_900</item>

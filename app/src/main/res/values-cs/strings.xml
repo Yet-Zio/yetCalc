@@ -6,7 +6,7 @@
     <string name="eastereggtoast">Gratulujeme, nyní jste Gigachad!</string>
     <string name="update_currency_rates">Aktualizovat kurzy</string>
     <string name="text_res">text</string>
-    <string name="VERSION_NAMEANDNUM">Polární záře (2.1.0)</string>
+    <string name="VERSION_NAMEANDNUM">Plný rozkvět (2.2.0)</string>
     <string name="licensesText">Licence open source</string>
     <string name="datecurrhint">Pokud chcete provést převod založený na historických datech, zadejte datum níže.\n<![CDATA[ <a href="https://data.jsdelivr.com/v1/package/npm/@fawazahmed0/currency-api">Použitelná data</a> v seznamu.]]></string>
     <string name="app_descrp">Další kalkulačka od Yet Zio</string>
@@ -59,7 +59,7 @@
     <string name="data">Data</string>
     <string name="calculator">Kalkulačka</string>
     <string name="programmer">Programátorská</string>
-    <string name="back_nin_naction">Polární\nzáře</string>
+    <string name="back_nin_naction">Plný\nrozkvět</string>
     <string name="interestedinsource">Chtěli byste přispět?</string>
     <string name="osslicenses">Licence open source</string>
     <string name="appversiontitle">Verze aplikace</string>
@@ -76,9 +76,6 @@
     <string name="leftjustifysubtext">Výsledky budou vždy zarovnány doleva, nezávisle na velikosti. Doprava budou zarovnány automaticky po stisknutí tlačítka</string>
     <string name="systemfonttitle">Použít systémové písmo</string>
     <string name="systemfontsubtext">Pro výrazy bude vždy použito systémové písmo namísto výchozího</string>
-    <string name="almostintrtitle">Zaokrouhlování téměř celých čísel</string>
-    <string name="canonicalrtitle">Kanonické zaokrouhlování</string>
-    <string name="canonicalrsubtext">Řeší problémy s přesností jako 0,1 + 0,2. Zapnutí této funkce může způsobit ztrátu přesnosti u opravdu malých čísel</string>
     <string name="datehisttitle">Formát data pro historii</string>
     <string name="prefmodetitle">Preferovaný režim</string>
     <string name="prefmodesubtext">Vyberte výchozí počáteční obrazovku</string>
@@ -107,7 +104,6 @@
     <string name="recentusedunitsubtext">Po spuštění načíst nedávno použité jednotky</string>
     <string name="dtmFormattitle">Formát data (měny)</string>
     <string name="dtmFormatsubtext">Vyberte požadovaný formát data, kterému rozumíte</string>
-    <string name="almostintrsubtext">Číslo bude zaokrouhleno na nejbližší celé číslo, pokud je mu dostatečně blízko</string>
     <string name="datehistrsubtext">Vyberte požadovaný formát data pro historii</string>
     <string name="hapticfeedbacksubtext">Všechny druhy sil a vibrací v závislosti na různých interakcích v aplikaci</string>
     <string name="calculatorsubtext">Zaokrouhlování, přesnost, formát data</string>

@@ -12,6 +12,22 @@
     Your calculations are only saved if you turn on Include history. The file is not encrypted.
     When you load a file, your settings are replaced. Its calculations are added to your history and nothing is removed.
 
+3. How do I get themes that others made?
+
+    Go to Settings > Appearance > Community themes. You can search and sort the list and install a theme with one tap. To share your own theme, export it
+    and add it to [yetCalc-themes](https://github.com/Yet-Zio/yetCalc-themes) with a pull request.
+
+4. When does yetCalc use the internet?
+
+    Only for these four things, and only when you use them:
+
+    1. Currency conversions
+    2. The list of community themes, and themes you install from it (GitHub)
+    3. The list of extensions, and extensions you install from it (GitHub)
+    4. Downloading an AI model, if you choose one (Hugging Face)
+
+    There are no accounts, no ads and no statistics about you. Like with any website, these services can see your IP address.
+
 ## Calculator
 
 1. How do I access Scientific mode?
@@ -19,30 +35,31 @@
     In Portrait mode, just toggle the arrow to view scientific mode.
     In Landscape mode, the default is scientific view.
 
-2. Some constants/values do not work or yield to 0?
+2. How many digits do results have? What does Precision do?
 
-    This happens when precision setting is low, some constants are so small that the current precision setting can't handle it. This does yield to 0.
+    Calculations with + - * / % !, brackets and whole powers are exact: 0.1+0.2 is 0.3, 70% is 0.7 and 2^64 is 18446744073709551616.
+    Results that never end, like 1/3, are shown with 16 digits, but the app keeps calculating with the exact value: 1/3 = and then *3 gives 1.
 
-    To fix this, Go to Settings -> Select Precision and change to either a higher one like 1e-60 or 1e-99.
+    Everything else, like sin, pi or roots, is calculated with as many digits as you want. Go to Settings > Calculator > Precision and choose
+    between 10 and 300 digits. More digits take longer, 16 are enough for nearly everything.
 
-3. What is Almost Int Rounding?
+3. Can yetCalc solve equations?
 
-    Actually this is a feature of mXparser library and enabled by default, as explained from its docs:
+    Yes. Type an equation like x^2-5x+6=0 and all solutions appear above it. Tap them to see one per line, to copy one or to continue with it.
+    The = for equations is in the function mode 10TH, or hold the = key. The ; between several equations is there as well, or hold the , key.
 
-        'Almost Integer Rounding – a number is rounded to the nearest integer if it is close enough to an integer. This is a fairly quick procedure, but you lose the ability to work with small numbers.'
-    
-    Normally this doesn't cause much issues for calculations, but if you are working with really small numbers you can toggle this setting from our app.
-    
-4. Are results exact? What is Canonical Rounding?
+    1. Several equations with several letters: x+y=10; x-y=2
+    2. For one letter of a formula: solve(a*x+b=c, x)
+    3. Inequalities: x^2<9
+    4. When there are too many solutions to show all, like for sin(x)=0, the app says so and shows the ones close to 0.
 
-    Since 2.1.0, calculations with + - * / % !, brackets and whole powers are exact: 0.1+0.2 is 0.3, 70% is 0.7 and 2^64 is
-    18446744073709551616. Results that never end or have more than 25 digits, like 1/3, are shown with 16 digits, but the app keeps
-    calculating with the exact value: 1/3 = and then *3 gives 1.
+    The other way around, factor(x^2-4), expand((x+1)^3) and simplify(x^2/x) change a formula, ∂(x^3, x) is its derivative and ∫(x^2, x)
+    an integral without limits.
 
-    Functions, constants and roots, like sin or pi, are calculated by mXparser with about 16 digits. The settings Precision, Almost
-    Integer Rounding and Canonical Rounding only affect these. Canonical Rounding can fix small rounding errors, but may turn very
-    small results into 0, so it is disabled by default. This is a setting taken directly from mXparser:
-    [mXparser](https://mathparser.org/)
+4. Can I use more than one variable?
+
+    Yes, all letters except e and i can be variables. Choose one from the list next to x. A calculation with letters that have no value shows
+    the shortest form: 2a+3a is 5a.
 
 5. How do percentages work?
 
@@ -54,8 +71,8 @@
 
 6. Can I change the size of the text?
 
-   Yes, go to Settings > Calculator > Text Size. It changes the calculation and the result, also in Programmer mode. The keys always
-   fill the screen, and long calculations get smaller to fit.
+   Yes, go to Settings > Calculator > Text Size. It changes the calculation and the result. Programmer mode has its own
+   setting in Settings > Programmer > Text Size. The keys always fill the screen, and long calculations get smaller to fit.
 
 7. How do I stop results from showing up like 1.0E20 or 1.0E-7?
 
@@ -84,6 +101,21 @@
 12. Do I have to type × in 4(5) or 2pi?
 
     No, 4(5), (2)(3), 2pi and 2sin(30) work without it. It counts as a normal ×, so 6/2(3) is 9.
+
+13. What are the function modes from 1ST to 17TH?
+
+    They change what the function keys do. The list tells what each mode is for, for example 6TH for derivatives and integrals, 10TH for
+    equations and 13TH for statistics. While you type a function, the line above shows which values it needs.
+
+14. Why is -2^2 now -4?
+
+    Since 2.2.0 the power comes first, as in written maths, so -2^2 means -(2^2). Type (-2)^2 for 4. When you continue a negative result with
+    ^2 or !, the app adds the brackets for you.
+
+15. What does the ± key do?
+
+    It changes the sign of the number before the cursor, or of the result after =. 5 becomes -5, 3+5 becomes 3-5 and 3*5 becomes 3*-5.
+    Press it again to change it back. It also works for brackets and functions, like -(1+2) or -sin(30).
 
 ## Converter
 
@@ -151,7 +183,14 @@
 
 ## Programmer
 
-(no issue encountered thus far)
+1. Does Programmer mode have a history?
+
+    Yes, tap the clock next to the settings button. It is separate from the history of the calculator, and every entry shows its number system.
+
+2. What happens when I tap an entry of another number system?
+
+    If nothing is typed yet, the app switches to the number system of the entry. If you already started a calculation, the numbers of the
+    entry are converted to the number system you are using: FF from HEX is added as 255 in DEC.
 
 ## Date & time
 
@@ -174,6 +213,81 @@
 
     The rules, for example for daylight saving time, come from your device and are updated with it. Names and coordinates are from
     [Natural Earth](https://www.naturalearthdata.com/), and which zone a city is in from the [tz database](https://www.iana.org/time-zones).
+
+## Graphing
+
+1. What can I draw?
+
+    Type an expression into a line and it is drawn at once. The options (the button with the sliders) > Examples have one of each kind.
+
+    1. Functions: x^2-4, y=sin(x) or f(x)=x^3, which can be used in other lines, like f(x+1)
+    2. Equations: x^2+y^2=25 or x=y^2
+    3. Inequalities: y>x or x^2+y^2<9
+    4. Polar and parametric curves: r=3cos(5θ) and (3cos(t),2sin(t))
+    5. Points: (1,2),(2,3),(3,5)
+    6. Only a part of a curve: x^2{x>0}
+
+2. How do I get sliders?
+
+    Use a letter that has no value, like a*x^2. A slider for a appears below the line. Tap its number to change the limits, or the arrow to
+    let it move on its own. A line like a=5 gives the letter a fixed value.
+
+3. How do I read values from a curve?
+
+    Tap the curve and drag the point along it. It shows the coordinates and the slope, and stops at zeros, turning points and intersections.
+    The three dots next to a line have more: Analyze, Table, the derivative and an antiderivative. For points, the app can find a curve that fits.
+
+4. How do I zoom?
+
+    With two fingers, a double tap or the buttons + and -. The third button shows the interesting part of all curves. To stretch only one axis,
+    turn off Same scale for both axes in the options.
+
+5. Are my graphs saved?
+
+    The current graph is still there when you come back. You can keep more of them in the options > My graphs. They are part of a backup.
+
+## Tools
+
+1. What are tools?
+
+    Small calculators with fields, for example for a tip, a loan or fuel. Open Tools from the list of modes and choose a template, or write what you want
+    to know, like Jacket for $80, now 25% off. While you type, the tools that fit your words are shown. Tap Save to keep a tool with your numbers.
+
+2. How does yetCalc understand my sentence?
+
+    With rules: it looks for words and units it knows and puts every number into the field that fits. This works without internet and without AI. If the
+    wrong field was filled, just change the number. English sentences work best, other languages depend on the translation.
+
+3. Can I make my own tool?
+
+    Yes, tap Make your own and write one formula per line, like Total = price*(1+tax/100). Every name that is not known becomes a field.
+
+4. What is the AI model for?
+
+    It is optional and not part of the app. When no tool fits your question, tap the sparkle next to it. A model can then write a formula for it, and the calculator does the
+    maths. Questions without numbers work as well, like volume of a cuboid. Go to Settings > AI model to download one, or to use your own file. Everything runs on your phone, your questions never leave it.
+
+5. Do I need a good phone for the AI model?
+
+    Yes. The models are 400 to 650 MB large and need 4 GB of memory or more. Preparing the model once and answering can take from some seconds to minutes.
+    Small models make mistakes, so look at the formula above the result. An answer that ignores one of your numbers is not shown at all.
+
+## Extensions
+
+1. What can extensions do?
+
+    Add functions, constants and function keys to the calculator, tools, whole modes, units and examples for graphs. Some have their own settings.
+    Go to Settings > Extensions > Browse extensions. To start the app with a mode of an extension, choose it in Settings > General > Preferred Mode.
+
+2. Are extensions safe?
+
+    They contain only formulas, texts and numbers, no program code. They cannot read your files, use the internet or see what you calculate. A wrong formula
+    can still give a wrong result, so use extensions of people you trust for important things.
+
+3. How do I make an extension?
+
+    An extension is a text file. The format and examples are in [yetCalc-extensions](https://github.com/Yet-Zio/yetCalc-extensions). You can try your file
+    with Add from a file.
 
 ## Other
 

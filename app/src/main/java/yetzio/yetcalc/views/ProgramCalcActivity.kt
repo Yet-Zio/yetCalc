@@ -21,12 +21,14 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CalcResult
 import yetzio.yetcalc.component.ResultLoader
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.convertNumbers
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.config.CalcView
 import yetzio.yetcalc.enums.NumberSystem
@@ -133,6 +135,7 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
 
     private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
     private lateinit var settingsBt: MaterialButton
+    private lateinit var histLauncher: ActivityResultLauncher<Intent>
 
     private lateinit var mviewModel: ProgramCalcViewModel
 
@@ -158,6 +161,18 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
             setupDisplay(textexpression, textres)
             mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
         }
+        histLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){ result ->
+            val data = result.data
+            val text = data?.getStringExtra("expression") ?: data?.getStringExtra("result")
+            if(result.resultCode == RESULT_OK && text != null){
+                useHistory(text, NumberSystem.entries.find { it.name == data?.getStringExtra("numberSystem") })
+            }
+        }
+        findViewById<MaterialButton>(R.id.histOthBt).setOnClickListener {
+            setVibOnClick(applicationContext)
+            histLauncher.launch(Intent(this, HistoryActivity::class.java).putExtra(HistoryActivity.PROGRAMMER, true))
+        }
+
         settingsBt = findViewById(R.id.settingsButton)
         settingsBt.setOnClickListener {
             launchSettings()
@@ -187,11 +202,7 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                     val result = withContext(Dispatchers.Default) {
                         mviewModel.numberSys.value?.let { PGCalc.evaluate(selectedText, it) }
                     }
-                    when(result){
-                        is CalcResult.Value -> result.text
-                        is CalcResult.Error -> getString(result.message)
-                        null -> ""
-                    }
+                    result?.shown ?: (result as? CalcResult.Error)?.let { getString(it.message) } ?: ""
                 }
             }
         })
@@ -717,6 +728,10 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
         resultLoader.loadNow(expression){ res ->
             when(res){
                 is CalcResult.Value -> {
+                    // = on a result would only repeat it
+                    if(expression != res.text){
+                        CoroutineScope(Dispatchers.IO).launch { PGHistory.addToDb(expression, res.text, numSys) }
+                    }
                     showBaseResults(res.text, numSys)
                     showFinalResult(res.text)
                 }
@@ -724,6 +739,8 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
                     textres.setText(res.message)
                     mviewModel.result = ""
                 }
+                // Programmer mode has no variables
+                is CalcResult.Formula, is CalcResult.Solutions -> Unit
             }
         }
     }
@@ -799,6 +816,28 @@ class ProgramCalcActivity : CalcBaseActivity(), View.OnClickListener{
             val end = Math.max(textexpression.selectionEnd, 0)
             textexpression.text?.replace(Math.min(start, end), Math.max(start, end), ex, 0, ex.length)
         }
+    }
+
+    // An entry comes back in its own number system, unless there is already a calculation it is added to
+    private fun useHistory(text: String, numSys: NumberSystem?){
+        val current = mviewModel.numberSys.value ?: NumberSystem.DEC
+        var added = text
+
+        if(numSys != null && numSys != current){
+            if(textexpression.text.isNullOrEmpty()){
+                mviewModel.numberSys.value = numSys
+                setCurrentNumberSystem()
+            }
+            else{
+                added = try {
+                    convertNumbers(text, numSys, current)
+                } catch (_: NumberFormatException) {
+                    text
+                }
+            }
+        }
+        addExpression(added)
+        evaluate_expr()
     }
 
     private fun evaluate_expr(){

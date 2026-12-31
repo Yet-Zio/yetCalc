@@ -10,6 +10,9 @@ import com.google.android.material.textview.MaterialTextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.getDefSharedPrefs
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 class DateHistoryPreference(context: Context, attrs: AttributeSet) : Preference(context, attrs)  {
 
@@ -22,7 +25,7 @@ class DateHistoryPreference(context: Context, attrs: AttributeSet) : Preference(
     private lateinit var editor: SharedPreferences.Editor
 
     private lateinit var dateHistExampleView: MaterialTextView
-    private val demoDate = "Nov 23, 2024, 1:26:07 AM"
+    private val demoDate = LocalDateTime.of(2024, 11, 23, 1, 26, 7)
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
@@ -40,30 +43,11 @@ class DateHistoryPreference(context: Context, attrs: AttributeSet) : Preference(
     }
 
     fun updateExampleView(format: String) {
-        try {
-            val formatter = when (format) {
-                "Default format" -> {
-                    java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM)
-                }
-                "dd, MMMM yyyy HH:mm:ss" -> {
-                    java.time.format.DateTimeFormatter.ofPattern("dd, MMMM yyyy HH:mm:ss")
-                }
-                "yyyy, MMMM dd HH:mm:ss" -> {
-                    java.time.format.DateTimeFormatter.ofPattern("yyyy, MMMM dd HH:mm:ss")
-                }
-                else -> throw IllegalArgumentException("Unknown format: $format")
-            }
-
-            // Updated pattern for parsing the demo date
-            val parsedDate = java.time.LocalDateTime.parse(
-                demoDate,
-                java.time.format.DateTimeFormatter.ofPattern("MMM dd, yyyy, h:mm:ss a")
-            )
-            dateHistExampleView.text = parsedDate.format(formatter)
-        } catch (e: Exception) {
-            dateHistExampleView.text = "Error formatting date"
-            e.printStackTrace() // Optional: Log the error to understand the issue
+        val formatter = when (format) {
+            "dd, MMMM yyyy HH:mm:ss", "yyyy, MMMM dd HH:mm:ss" -> DateTimeFormatter.ofPattern(format)
+            else -> DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
         }
+        dateHistExampleView.text = demoDate.format(formatter)
     }
 
     private fun setupPrefRadios(){

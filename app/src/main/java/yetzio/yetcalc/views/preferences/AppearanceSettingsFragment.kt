@@ -60,12 +60,17 @@ class AppearanceSettingsFragment : PreferenceFragmentCompat() {
 
         val importButton = findPreference<Preference>("themeimport")!!
         val exportButton = findPreference<Preference>("themeexport")!!
-        for (button in listOf(importButton, exportButton)) {
+        val catalogButton = findPreference<Preference>("themecatalog")!!
+        for (button in listOf(catalogButton, importButton, exportButton)) {
             button.icon?.mutate()?.setTint(requireContext().getThemeColor(R.attr.calcTextDefaultColor))
             button.isEnabled = canUseCustomThemes
         }
         if (!canUseCustomThemes) importButton.setSummary(R.string.theme_needs_android_11)
 
+        catalogButton.setOnPreferenceClickListener {
+            parentFragmentManager.openSettings(ThemeCatalogFragment())
+            true
+        }
         importButton.setOnPreferenceClickListener {
             // Some file managers do not know the type of json files
             openFile.launch(arrayOf("*/*"))

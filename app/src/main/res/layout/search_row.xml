@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp">
+
+    <EditText
+        android:id="@+id/searchInput"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@null"
+        android:drawablePadding="12dp"
+        android:fontFamily="@font/nunitosans"
+        android:hint="@string/search_hint"
+        android:imeOptions="actionSearch"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:textColor="?attr/textExpressionColor"
+        android:textColorHint="?attr/textResultColor"
+        android:textSize="16sp"
+        app:drawableStartCompat="@drawable/round_search_24"
+        app:drawableTint="?attr/calcTextDefaultColor" />
+</FrameLayout>

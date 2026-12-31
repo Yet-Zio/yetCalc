@@ -2,6 +2,244 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2027-01-01: Order of the help
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Tools and Extensions come before Other in `HELP.md`, so Other is the last section. The text is the same.
+
+**Checks**
+
+- Unit tests, which include the reader of the help text.
+
+## 2027-01-01: Picture for the thinking AI model
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- While the AI model works, a drawn calculator thinks along in a ring that shows the progress (`ThinkingView`, `ThinkingDialog`). The progress is measured
+  while the model reads (`LanguageModel.onRead`), and estimated while it writes.
+- In landscape the text is next to the picture, so `dialog_thinking.xml` exists twice.
+- The picture draws 25 times a second at most, because the model needs the processor. It stands still if animations are turned off.
+
+**Checks**
+
+- Unit tests, debug and release builds, and questions to a real model on an Android 15 emulator, in dark and light themes and in landscape.
+
+## 2027-01-01: Mode list, tool search and dark theme
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The list of modes is made again when extensions changed in the settings (`CalcBaseActivity.onResume`).
+- Words like "of" no longer find a tool. Tools that only fit a part of a question are shown together with an offer to ask the AI model.
+- The arrow in Tools only looks for calculations and tools. The AI model has its own button and card, which open the page of the models if there is none.
+- The AI model can answer questions without numbers, like the volume of a cuboid. The values are examples then, only the formula is checked.
+- With the app in a dark theme and the phone in light mode, new views had light colors after coming back from the settings. The night mode is set earlier now.
+
+**Checks**
+
+- Unit tests, debug and release builds, two of the offered models with questions, and the list of modes and themes on an Android 15 emulator.
+
+## 2026-12-31: Modes of extensions as start mode
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Preferred Mode also lists the modes of extensions. They are saved with their id in `prefmodekey`, not as translated text like the other modes. The
+  calculator starts if the extension is gone or turned off. Backups keep the choice.
+- The page about Keep Android Open and the README compare installing apps on phones and computers.
+
+**Checks**
+
+- Unit tests, debug and release builds, and starting with a mode of an extension, also after turning the extension off, on an Android 15 emulator.
+
+## 2026-12-31: Fixes after trying 2.2.0 on a phone
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Tools finds templates, own tools and tools of extensions by words, like tax or discount, while typing (`tools/Search.kt`). Text with digits stays a question.
+- The download of a model has its own row with a circle (`DownloadRow`). It is changed in place, because drawing the list every second flashed.
+- Equations: `;` is a key of the function mode 10TH (instead of a second x) and on a long press of the comma key.
+- The list of modes keeps the name of its own screen, so it is right after going back. Names of function modes fit on one line on small phones.
+- The buttons of the licence dialog are readable in all themes, more space above fields in sheets, clearer text about the AI model.
+- Settings > About and the README explain the campaign Keep Android Open and link to it.
+
+**Checks**
+
+- Unit tests, debug and release builds, and all changes on an Android 15 emulator at 360 dp width, including a real model download.
+
+**Notes**
+
+- The text about Google's developer verification names dates (`keep_open_what_text` and README). Check it when the plans change.
+
+## 2026-12-31: Donation links and sponsors
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- GitHub Sponsors replaces Patreon in `FUNDING.yml`, the README and `DONATE.md`.
+- A daily workflow (`sponsors.yml`) draws the public monthly sponsors from $25 as `sponsors.svg` and puts it on the branch `sponsors`. The README shows
+  that picture, so new sponsors need no commit on `main`.
+
+**Checks**
+
+- Choosing and drawing were tested with made-up sponsors. The workflow itself has not run yet.
+
+**Notes**
+
+- The workflow needs the secret `SPONSORS_TOKEN`, and runs only from the default branch.
+
+## 2026-12-31: Code name Full Bloom
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The code name of 2.2.0 is Full Bloom, translated in all languages. The hidden version screen shows a meadow at dusk (`BloomView`), whose flowers are the
+  rose curves of the graphing mode. It is drawn by code and replaces the northern lights and their picture.
+- The front phone of the feature graphic uses the default dark theme.
+
+**Checks**
+
+- Unit tests, debug and release builds, and the version screen of both on an Android 15 emulator, also in landscape.
+
+## 2026-12-31: New store pictures
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- New phone screenshots 1 to 8 (1080 x 1920) and a new feature graphic (1024 x 500) with the modes, themes and extensions of 2.2.0. The README describes
+  each picture in its alt text. Every screenshot has its own arrangement of phones and background.
+- README: a section about community themes and extensions.
+
+**Checks**
+
+- The screens in the pictures were taken from the app on an Android 15 emulator. Sizes and format were checked, all pictures are opaque PNG files.
+
+**Notes**
+
+- Exchange rates in the pictures are examples of one day. Google Play accepts at most eight phone screenshots.
+
+## 2026-12-31: Version 2.2.0
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Version code 26, version name 2.2.0, changelog and store text. The code name changed later, see above.
+
+**Checks**
+
+- Unit tests, debug and release builds.
+
+## 2026-12-31: Icons for extensions
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Extensions, their tools and their modes can name an `icon` from a fixed list (`extension/Icons.kt`). It appears in the catalogue, the settings, the list of
+  modes, Tools and graph examples. The new `ic_ext_*` drawings were made for the app.
+- The search in the catalogues ignores accents.
+
+**Checks**
+
+- Unit tests, debug and release builds, and the catalogues of a local server on an Android 15 emulator.
+
+## 2026-12-31: Community themes, extensions, tools and an optional language model
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- Community themes and extensions are lists in their own repositories (`extension/Catalog.kt`, `CatalogFragment`). The address can be changed on the screen.
+  Files are checked with a hash. Popularity comes from the download numbers of GitHub releases.
+- Extensions (`extension/`) are JSON files with functions, constants, function keys, tools, modes, units and graph examples.
+- New mode Tools (`ToolsActivity`, `tools/`): templates, a sentence reader with rules, saved tools and own tools from formulas.
+- Optional language model (`model/`): reads GGUF files of Llama, Qwen2 and Qwen3 models in plain Kotlin. The download service of Android loads the file.
+  The model writes a formula with named numbers, and the engine calculates it. What the model read before the question is saved in a file.
+- The language model is excluded from system backups.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator. The catalogues were tested with a local server, because their repositories are not public yet.
+- Model answers were compared with known results for 16 questions. Speed on real phones was not measured.
+
+**Good to know**
+
+- The loops over byte arrays in `LanguageModel` are simple on purpose: Android turns them into vector instructions on ARM64, but not on x86 emulators.
+- Models are slow in debug builds, use the release build to try them.
+- Until the two catalogue repositories are public, their screens say that the list could not be loaded.
+
+## 2026-12-31: Graphing mode
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- New mode after Date & time (`views/GraphActivity.kt`, `widget/GraphView.kt`, `graph/`). It draws functions, equations, inequalities, polar and
+  parametric curves and points, with sliders, a movable point on curves, analysis, tables, curve fitting and saved graphs.
+- `dialogs/Sheet.kt` builds bottom sheets with rows, switches and fields. Use it for new sheets.
+- A `FileProvider` shares pictures of graphs. It only gives access to `cache/shared`.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator: both orientations, light and dark, a small screen with a large font.
+
+**Good to know**
+
+- Rows in the list share their ids, so saving their view state is turned off. Everything is in the view model.
+
+## 2026-12-31: New calculation engine and equations
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The calculator uses its own engine (`engine/`) instead of a library. It keeps fractions exact, calculates everything else with 10 to 300 digits
+  (setting Precision), solves equations, systems and inequalities, and simplifies, factors, derives and integrates formulas.
+- The keys of the function modes are data now (`component/KeyMode.kt`), and there are 17 modes instead of 9. They have mathematical symbols.
+- Long press on = types an equals sign. Solutions open in a sheet (`dialogs/SolutionsSheet.kt`).
+- AboutLibraries is up to date and only used as a build plugin. `LibrariesFragment` shows its list, so `android.newDsl=false` is gone.
+- Release builds are shrunk with R8, without obfuscation: 4.4 MB instead of 17.4 MB (unsigned APK).
+- Removed the settings for rounding and strings that nothing used anymore.
+
+**Checks**
+
+- Unit tests with known values for all functions, debug and release builds. The shrunk release build ran on an Android 15 emulator.
+
+**Good to know**
+
+- -2^2 is -4 now. A negative result gets brackets when it is continued with a power.
+- EvalEx reads annotations of the programmer operators at runtime, so they need their rules in `proguard-rules.pro`.
+
+## 2026-12-31: Sign key, programmer history and text size
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The calculator has a ± key in the row with the brackets (issue #239). `component/SignChange.kt` finds the value before the cursor and changes its
+  sign. The floating calculator and programmer mode do not have the key.
+- Programmer mode has its own history in `pghistory.json`. It uses `HistoryActivity` with an extra, entries keep their number system, and backups
+  include them as `programmerHistory`. Older backup files can still be read.
+- Settings > Programmer has its own text size. `migrateTextSize()` copies the size of the calculator once, so nothing changes after the update.
+- The example in Date History Format failed in languages and regions that write AM and PM differently. It no longer reads the date from English text.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator: both orientations, a small screen with a large font, and four languages.
+
 ## 2026-12-25: Icons for the calculator settings
 
 **Model:** Claude Opus 5.6

@@ -14,10 +14,15 @@ import com.google.android.material.appbar.MaterialToolbar
 import yetzio.yetcalc.R
 import yetzio.yetcalc.config.CalcBaseActivity
 import yetzio.yetcalc.utils.getThemeColor
+import yetzio.yetcalc.views.preferences.ModelFragment
 import yetzio.yetcalc.views.preferences.SettingsFragment
 import yetzio.yetcalc.widget.SettingsCards
 
 class SettingsActivity : CalcBaseActivity() {
+    companion object {
+        /** Opens the page of the language model instead of all settings. */
+        const val OPEN_MODEL = "openModel"
+    }
 
     private lateinit var toolbar: MaterialToolbar
     private lateinit var collapseBar: CollapsingToolbarLayout
@@ -36,7 +41,7 @@ class SettingsActivity : CalcBaseActivity() {
         if (savedInstanceState == null) {
             supportFragmentManager
                 .beginTransaction()
-                .replace(R.id.settingslyt, SettingsFragment())
+                .replace(R.id.settingslyt, if (intent.getBooleanExtra(OPEN_MODEL, false)) ModelFragment() else SettingsFragment())
                 .commit()
         }
 

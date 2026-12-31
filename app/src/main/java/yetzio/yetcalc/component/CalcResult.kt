@@ -4,13 +4,31 @@ import androidx.annotation.StringRes
 import yetzio.yetcalc.R
 
 sealed interface CalcResult {
-    data class Value(val text: String, val fraction: String? = null) : CalcResult
+    /** What the display shows, null for an error. */
+    val shown: String? get() = null
+
+    data class Value(val text: String, val fraction: String? = null) : CalcResult {
+        override val shown get() = text
+    }
+
+    /** An expression with variables that was simplified, or a derivative or integral. */
+    data class Formula(val text: String) : CalcResult {
+        override val shown get() = text
+    }
+
+    /** Every line is one solution, with the value of each variable. If [mayHaveMore] is true, not all may have been found. */
+    data class Solutions(val lines: List<List<String>>, val mayHaveMore: Boolean = false) : CalcResult {
+        override val shown get() = lines.joinToString(";  ") { it.joinToString(",  ") }
+    }
 
     enum class Error(@StringRes val message: Int) : CalcResult {
         DIVIDE_BY_ZERO(R.string.error_divide_by_zero),
         TOO_LARGE(R.string.error_too_large),
         UNDEFINED(R.string.error_undefined),
-        INVALID(R.string.error_invalid_expression)
+        INVALID(R.string.error_invalid_expression),
+        TOO_SLOW(R.string.error_too_slow),
+        NO_SOLUTION(R.string.error_no_solution),
+        ALWAYS_TRUE(R.string.error_always_true)
     }
 }
 
@@ -20,33 +38,5 @@ sealed interface CalcResult {
  */
 internal fun startsNewCalculation(input: String): Boolean {
     val first = input.trimStart().firstOrNull() ?: return false
-    return first.isLetterOrDigit() || first in ".(["
-}
-
-/** True if a division or modulo in [expr] has a divisor that [evaluate] finds to be zero. */
-internal fun dividesByZero(expr: String, evaluate: (String) -> Double): Boolean {
-    return expr.indices.any { i ->
-        expr[i] in "/#" && divisorAt(expr, i + 1)?.let { evaluate(it) == 0.0 } == true
-    }
-}
-
-// The number, constant, function call or bracket group that starts at [from]
-private fun divisorAt(expr: String, from: Int): String? {
-    var start = from
-    while (start < expr.length && expr[start] in " +-") start++
-
-    var end = start
-    while (end < expr.length && (expr[end].isLetterOrDigit() || expr[end] in "._")) end++
-
-    if (end < expr.length && expr[end] == '(') {
-        var depth = 0
-        while (end < expr.length) {
-            if (expr[end] == '(') depth++
-            if (expr[end] == ')') depth--
-            end++
-            if (depth == 0) break
-        }
-        if (depth != 0) return null
-    }
-    return expr.substring(start, end).ifEmpty { null }
+    return first.isLetterOrDigit() || first in ".([√∛∜∫∂∑∏∆∇∞|"
 }

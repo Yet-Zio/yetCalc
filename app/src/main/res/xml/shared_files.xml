@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only pictures of graphs that the user shares -->
+<paths>
+    <cache-path
+        name="pictures"
+        path="shared/" />
+</paths>

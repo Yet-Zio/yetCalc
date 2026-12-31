@@ -8,7 +8,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Context.CLIPBOARD_SERVICE
-import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
@@ -26,15 +25,10 @@ import androidx.annotation.AttrRes
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import com.mikepenz.aboutlibraries.LibsBuilder
-import com.mikepenz.aboutlibraries.LibsBuilder.Companion.BUNDLE_EDGE_TO_EDGE
-import com.mikepenz.aboutlibraries.LibsBuilder.Companion.BUNDLE_SEARCH_ENABLED
-import com.mikepenz.aboutlibraries.LibsBuilder.Companion.BUNDLE_TITLE
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.getDefSharedPrefs
 import yetzio.yetcalc.enums.UnitType
-import yetzio.yetcalc.views.YetLibsActivity
 
 
 fun Context.getThemeColor(@AttrRes attributeId: Int): Int {
@@ -175,23 +169,4 @@ fun Context.getUnitsList(unitType: UnitType, language: String? = null) : ArrayLi
 
 fun doesChipGroupContain(chipGroup: ChipGroup, chipId: Int): Boolean {
     return chipGroup.findViewById<Chip>(chipId) != null
-}
-
-fun LibsBuilder.startYetLibIntent(ctx: Context){
-    val i = yetLibIntent(ctx)
-    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    ctx.startActivity(i)
-}
-
-fun LibsBuilder.yetLibIntent(ctx: Context): Intent{
-    val i = Intent(ctx, YetLibsActivity::class.java)
-    i.putExtra("data", this)
-
-    if (this.activityTitle != null) {
-        i.putExtra(BUNDLE_TITLE, this.activityTitle)
-    }
-    i.putExtra(BUNDLE_EDGE_TO_EDGE, this.edgeToEdge)
-    i.putExtra(BUNDLE_SEARCH_ENABLED, this.searchEnabled)
-
-    return i
 }

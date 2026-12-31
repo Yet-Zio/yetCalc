@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="VERSION_NAMEANDNUM">Aurores boréales (2.1.0)</string>
+    <string name="VERSION_NAMEANDNUM">En pleine floraison (2.2.0)</string>
     <string name="eastereggtoast">Bravo, vous êtes maintenant un Gigachad !</string>
     <string name="app_descrp">Encore une nouvelle calculatrice par Yet Zio</string>
     <string name="ghbtext">Voir sur GitHub</string>
@@ -52,7 +52,7 @@
     <string name="calculator">Calculatrice</string>
     <string name="programmer">Programmeur</string>
     <string name="viewsourcetitle">Voir le code source</string>
-    <string name="back_nin_naction">Aurores\nboréales</string>
+    <string name="back_nin_naction">En pleine\nfloraison</string>
     <string name="interestedinsource">Vous souhaitez contribuer ?</string>
     <string name="osslicenses">Licences open source</string>
     <string name="appversiontitle">Version de l\'application</string>
@@ -68,10 +68,6 @@
     <string name="leftjustifysubtext">Les résultats sont toujours alignés à gauche, qu\'ils soient petits ou grands. L\'alignement à droite s\'effectue automatiquement après avoir appuyé sur un bouton</string>
     <string name="systemfonttitle">Utiliser la police système</string>
     <string name="systemfontsubtext">La police système sera utilisée pour les expressions à la place de la police par défaut</string>
-    <string name="almostintrtitle">Arrondi à un nombre entier proche</string>
-    <string name="almostintrsubtext">Un nombre est arrondi à l\'entier le plus proche s\'il est suffisamment proche d\'un entier</string>
-    <string name="canonicalrtitle">Arrondi canonique</string>
-    <string name="canonicalrsubtext">Résout les problèmes de précision tels que 0,1 + 0,2. L\'activation de cette option peut entraîner une perte de précision pour les très petits nombres</string>
     <string name="datehisttitle">Format des dates historiques</string>
     <string name="datehistrsubtext">Sélectionnez le format de date souhaité pour l\'historique</string>
     <string name="prefmodetitle">Mode préféré</string>

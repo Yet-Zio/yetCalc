@@ -8,7 +8,9 @@ import android.graphics.drawable.Icon
 import yetzio.yetcalc.R
 import yetzio.yetcalc.views.CalculatorActivity
 import yetzio.yetcalc.views.DateCalcActivity
+import yetzio.yetcalc.views.GraphActivity
 import yetzio.yetcalc.views.ProgramCalcActivity
+import yetzio.yetcalc.views.ToolsActivity
 import yetzio.yetcalc.views.UnitConvActivity
 import android.app.PendingIntent
 import android.content.res.Configuration
@@ -114,10 +116,26 @@ class ShortcutManager(private val ctx: Context) {
         else -> R.drawable.ic_date_24
     }
 
+    val graphIcon = when(currentThemeConfig){
+        ctx.getString(R.string.light_theme) -> R.drawable.round_graph_24light
+        ctx.getString(R.string.abyss_theme) -> R.drawable.round_graph_24abyss
+        ctx.getString(R.string.materialyou_theme) -> R.mipmap.ic_graphshortcut_round
+        else -> R.drawable.ic_graph_24
+    }
+
+    val toolsIcon = when(currentThemeConfig){
+        ctx.getString(R.string.light_theme) -> R.drawable.round_tools_24light
+        ctx.getString(R.string.abyss_theme) -> R.drawable.round_tools_24abyss
+        ctx.getString(R.string.materialyou_theme) -> R.mipmap.ic_toolsshortcut_round
+        else -> R.drawable.ic_tools_24
+    }
+
     val calcShortId = "calculator_shortcut"
     val convShortId = "converter_shortcut"
     val pgShortId = "programmer_shortcut"
     val dateShortId = "date_shortcut"
+    val graphShortId = "graph_shortcut"
+    val toolsShortId = "tools_shortcut"
 
     fun removeAllShortcuts(){
         shortcutManager.removeAllDynamicShortcuts()
@@ -129,6 +147,8 @@ class ShortcutManager(private val ctx: Context) {
             CalcView.CONVERTER -> convShortId
             CalcView.PROGRAMMER -> pgShortId
             CalcView.DATE -> dateShortId
+            CalcView.GRAPH -> graphShortId
+            CalcView.TOOLS -> toolsShortId
         }
 
         val imgRes = when(calcView){
@@ -136,6 +156,8 @@ class ShortcutManager(private val ctx: Context) {
             CalcView.CONVERTER -> unitConvIcon
             CalcView.PROGRAMMER -> pgIcon
             CalcView.DATE -> dateIcon
+            CalcView.GRAPH -> graphIcon
+            CalcView.TOOLS -> toolsIcon
         }
 
         val shortText = when(calcView){
@@ -143,6 +165,8 @@ class ShortcutManager(private val ctx: Context) {
             CalcView.CONVERTER -> ctx.getString(R.string.converter)
             CalcView.PROGRAMMER -> ctx.getString(R.string.programmer)
             CalcView.DATE -> ctx.getString(R.string.date_mode)
+            CalcView.GRAPH -> ctx.getString(R.string.graph_mode)
+            CalcView.TOOLS -> ctx.getString(R.string.tools_mode)
         }
 
         if (shortcutManager.isRequestPinShortcutSupported) {
@@ -176,6 +200,16 @@ class ShortcutManager(private val ctx: Context) {
                         }
                         CalcView.DATE -> {
                             Intent(ctx, DateCalcActivity::class.java).apply {
+                                action = Intent.ACTION_VIEW
+                            }
+                        }
+                        CalcView.GRAPH -> {
+                            Intent(ctx, GraphActivity::class.java).apply {
+                                action = Intent.ACTION_VIEW
+                            }
+                        }
+                        CalcView.TOOLS -> {
+                            Intent(ctx, ToolsActivity::class.java).apply {
                                 action = Intent.ACTION_VIEW
                             }
                         }
@@ -239,9 +273,21 @@ class ShortcutManager(private val ctx: Context) {
             .setIntent(Intent(ctx, DateCalcActivity::class.java).setAction(Intent.ACTION_VIEW))
             .build()
 
+        val graphShortcut = ShortcutInfo.Builder(ctx, graphShortId)
+            .setShortLabel(ctx.getString(R.string.graph_mode))
+            .setIcon(Icon.createWithResource(ctx, graphIcon))
+            .setIntent(Intent(ctx, GraphActivity::class.java).setAction(Intent.ACTION_VIEW))
+            .build()
+
+        val toolsShortcut = ShortcutInfo.Builder(ctx, toolsShortId)
+            .setShortLabel(ctx.getString(R.string.tools_mode))
+            .setIcon(Icon.createWithResource(ctx, toolsIcon))
+            .setIntent(Intent(ctx, ToolsActivity::class.java).setAction(Intent.ACTION_VIEW))
+            .build()
+
         val shortcuts = listOf(
-            calcShortcut, unitShortcut, pgShortcut, dateShortcut
-        )
+            calcShortcut, unitShortcut, pgShortcut, dateShortcut, graphShortcut, toolsShortcut
+        ).take(shortcutManager.maxShortcutCountPerActivity)
 
         shortcutManager.addDynamicShortcuts(shortcuts)
     }

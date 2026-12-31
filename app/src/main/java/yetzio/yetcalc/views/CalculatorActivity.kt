@@ -6,12 +6,18 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Typeface
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.style.StyleSpan
+import android.util.TypedValue
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -29,13 +35,19 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
 import yetzio.yetcalc.component.CalcResult
+import yetzio.yetcalc.component.KEY_MODES
 import yetzio.yetcalc.component.ResultLoader
+import yetzio.yetcalc.component.argumentHint
+import yetzio.yetcalc.component.continueResult
 import yetzio.yetcalc.component.loadSettings
+import yetzio.yetcalc.extension.ActiveExtensions
+import yetzio.yetcalc.extension.ExtensionStore
 import yetzio.yetcalc.component.SharedPrefs
+import yetzio.yetcalc.component.changeSign
 import yetzio.yetcalc.component.startsNewCalculation
 import yetzio.yetcalc.config.CalcBaseActivity
+import yetzio.yetcalc.dialogs.showSolutions
 import yetzio.yetcalc.enums.AngleMode
-import yetzio.yetcalc.enums.CalcMode
 import yetzio.yetcalc.models.CalcViewModel
 import yetzio.yetcalc.utils.getScreenOrientation
 import yetzio.yetcalc.utils.hideLayoutWithAnimationF
@@ -43,9 +55,11 @@ import yetzio.yetcalc.utils.setVibOnClick
 import yetzio.yetcalc.utils.showLayoutWithAnimationF
 import yetzio.yetcalc.widget.CalcText
 import yetzio.yetcalc.widget.CalcTextListener
+import kotlin.math.abs
 
 class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var mviewModel: CalcViewModel
+    private lateinit var extensions: ActiveExtensions
     private val mCoroutineScope = CoroutineScope(Dispatchers.Main)
     private val IOCoroutineScope = CoroutineScope(Dispatchers.IO)
     private var variable_charlist = ArrayList<String>()
@@ -58,6 +72,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var textexpression: CalcText
     private lateinit var textres: MaterialTextView
     private var result: String = ""
+    private var solutions: CalcResult.Solutions? = null
     private val resultLoader = ResultLoader(mCoroutineScope){ Calc.evaluate(it) }
 
     // Buttons list
@@ -166,10 +181,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                     val result = withContext(Dispatchers.Default) {
                         Calc.evaluate(selectedText)
                     }
-                    when(result){
-                        is CalcResult.Value -> result.text
-                        is CalcResult.Error -> getString(result.message)
-                    }
+                    result.shown ?: getString((result as CalcResult.Error).message)
                 }
             }
         })
@@ -181,6 +193,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         textres = findViewById(R.id.textres)
         setupDisplay(textexpression, textres)
+        textres.setOnClickListener { solutions?.let(::openSolutions) }
 
         if(getScreenOrientation(applicationContext) == Configuration.ORIENTATION_PORTRAIT){
             dropContainer = findViewById(R.id.dropContainer)
@@ -276,9 +289,10 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             lambertW0bt, angleconvbt, factbt,
             sinbt, cosbt, tanbt,
             ebt, othconstbt, lnbt,
-            logbt, histOthBt))
+            logbt, histOthBt, findViewById(R.id.signbutton)))
 
         setupCalcModeSelector()
+        calcModeSelector.editText?.let(::fitModeName)
 
         // Set on click listener for every button
         setOnClickListeners()
@@ -316,6 +330,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
             mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
             initCalculationPrefs()
+            setupCalcModeSelector()
 
             if(textexpression.text!!.isNotEmpty())
                 evaluate_expr()
@@ -384,7 +399,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             setAngleButtonsSecondMode()
         }
 
-        calcModeSetter()
     }
 
     private fun setAngleButtonsFirstMode(){
@@ -398,6 +412,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun initCalculationPrefs(){
+        extensions = ExtensionStore.get(this)
+        Calc.library = extensions.library
         Calc.loadSettings(preferences)
     }
 
@@ -434,71 +450,43 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     private fun setupCalcModeSelector(){
         calcModeSelector = findViewById(R.id.calcmodeDropdown)
+        val calcModeTV = calcModeSelector.editText as? AutoCompleteTextView
 
-        val calcModeAdapter = ArrayAdapter.createFromResource(this,
-            R.array.calcmode_array,
-            R.layout.list_item_alt
-        )
+        // The list says what each mode is for, there is no space for that in the closed box
+        val titles = keyModes.map { "${it.name}  ${it.title ?: getString(it.titleId)}" }
+        calcModeTV?.setAdapter(ArrayAdapter(this, R.layout.list_item_alt, titles))
+        calcModeTV?.dropDownWidth = (280 * resources.displayMetrics.density).toInt()
 
-        val calcModeTV = (calcModeSelector.editText as? AutoCompleteTextView)
-
-        calcModeTV?.setAdapter(calcModeAdapter)
-
-        calcModeTV?.setOnItemClickListener { parent, view, position, id ->
-            val selectedItem = calcModeAdapter.getItem(position)
-
-            calcModeTV.setText(selectedItem, false)
-            mviewModel.calcModePos = position
-            mviewModel.calcMode = CalcMode.getMode(selectedItem.toString())
-            calcModeSetter()
+        calcModeTV?.setOnItemClickListener { _, _, position, _ ->
+            mviewModel.keyMode = position
+            calcModeTV.setText(keyModes[position].name, false)
+            setFunctionKeys()
         }
 
-        if(mviewModel.calcModePos != null){
-            calcModeTV?.setText(resources.getStringArray(R.array.calcmode_array)[mviewModel.calcModePos!!], false)
-            calcModeSetter()
-        }
-        else{
-            calcModeTV?.setText(resources.getStringArray(R.array.calcmode_array)[0], false)
-            calcModeSetter()
+        if(mviewModel.keyMode !in keyModes.indices) mviewModel.keyMode = 0
+        calcModeTV?.setText(keyModes[mviewModel.keyMode].name, false)
+        setFunctionKeys()
+    }
+
+    // Small phones have little space next to the arrow, and names like 10TH must not break
+    private fun fitModeName(name: TextView){
+        name.setSingleLine()
+        val size = name.textSize
+        name.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val space = name.width - name.compoundPaddingLeft - name.compoundPaddingRight
+            val needed = TextPaint(name.paint).apply { textSize = size }.measureText(name.text.toString())
+            val fitting = if(needed > space && space > 0) size * space / needed * 0.98f else size
+            if(abs(fitting - name.textSize) > 0.5f) name.post { name.setTextSize(TypedValue.COMPLEX_UNIT_PX, fitting) }
         }
     }
 
-    private fun calcModeSetter(){
-        if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-            mviewModel.lastSetFactBt = mviewModel.calcMode
-            setCalcButtonsFirstMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-            mviewModel.lastSetFactBt = mviewModel.calcMode
-            setCalcButtonsSecondMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-            mviewModel.lastSetFactBt = mviewModel.calcMode
-            setCalcButtonsThirdMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-            mviewModel.lastSetFactBt = mviewModel.calcMode
-            setCalcButtonsFourthMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-            mviewModel.lastSetFactBt = mviewModel.calcMode
-            setCalcButtonsFifthMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-            setCalcButtonsSixthMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-            setCalcButtonsSeventhMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-            setCalcButtonsEigthMode()
-        }
-        else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-            setCalcButtonsNinthMode()
-        }
+    // Extensions can add modes to the ones of the app
+    private val keyModes get() = KEY_MODES + extensions.keyModes
 
-        if(textexpression.text!!.isNotEmpty())
-            evaluate_expr()
+    private val functionKeys get() = listOf(sqrootbt, othconstbt, factbt, sinbt, cosbt, tanbt, ebt, lnbt, logbt)
+
+    private fun setFunctionKeys(){
+        for((button, key) in functionKeys.zip(keyModes[mviewModel.keyMode].keys)) button.text = key.label
     }
 
     fun setOnClickListeners(){
@@ -518,6 +506,22 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             clearFields()
             true
         }
+
+        // Between several equations
+        commabt.setOnLongClickListener {
+            it.isHapticFeedbackEnabled = mviewModel.hapticPref
+            addExpression(";")
+            evaluate_expr()
+            true
+        }
+
+        // = calculates, so the sign for equations needs another way
+        for(button in listOf(R.id.equalop, R.id.equalopsecond)) findViewById<View>(button)?.setOnLongClickListener {
+            it.isHapticFeedbackEnabled = mviewModel.hapticPref
+            addExpression(getString(R.string.equalop))
+            evaluate_expr()
+            true
+        }
     }
 
     private fun clearFields() {
@@ -526,13 +530,39 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         textexpression.setText("")
         textres.setText("")
         result = textres.text.toString()
+        solutions = null
     }
 
     private fun evaluate_expr(){
-        resultLoader.load(textexpression.text.toString()){ res ->
+        val expression = textexpression.text.toString()
+        resultLoader.load(expression){ res ->
             // Unfinished input is usually invalid, errors are only shown on =
-            textres.text = (res as? CalcResult.Value)?.text ?: ""
-            result = textres.text.toString()
+            val isNew = res.shown?.replace(" ", "") != expression.replace(" ", "")
+            solutions = res as? CalcResult.Solutions
+            result = if(isNew) res.shown ?: "" else ""
+            textres.text = result.ifEmpty { hint() ?: "" }
+        }
+    }
+
+    // The arguments of the function that is being typed, with the current one in bold
+    private fun hint(): CharSequence? {
+        val hint = argumentHint(textexpression.text.toString(), textexpression.selectionEnd) ?: return null
+        val text = SpannableStringBuilder("${hint.function}(")
+        for((i, argument) in hint.arguments.withIndex()){
+            if(i > 0) text.append(", ")
+            val start = text.length
+            text.append(argument)
+            if(i == hint.current) text.setSpan(StyleSpan(Typeface.BOLD), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        return text.append(")")
+    }
+
+    private fun openSolutions(solutions: CalcResult.Solutions){
+        showSolutions(this, textexpression.text.toString(), solutions){ value ->
+            textexpression.setText(value)
+            textexpression.setSelection(value.length)
+            mviewModel.lastResult = null
+            evaluate_expr()
         }
     }
 
@@ -549,110 +579,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         }
 
         setVibOnClick(applicationContext)
-    }
-
-    private fun setCalcButtonsFirstMode(){
-        sqrootbt.setText(getString(R.string.sqroot))
-        othconstbt.setText(getString(R.string.goldenratio))
-        factbt.setText(getString(R.string.factorialtext))
-        sinbt.setText(getString(R.string.sintext))
-        cosbt.setText(getString(R.string.costext))
-        tanbt.setText(getString(R.string.tantext))
-        ebt.setText(getString(R.string.eulersnumber))
-        lnbt.setText(getString(R.string.naturallogtext))
-        logbt.setText(getString(R.string.commonlogtext))
-    }
-
-    private fun setCalcButtonsSecondMode(){
-        sqrootbt.setText(getString(R.string.squaretext))
-        othconstbt.setText(getString(R.string.eulermascheroni))
-        factbt.setText(getString(R.string.modulotext))
-        sinbt.setText(getString(R.string.cosectext))
-        cosbt.setText(getString(R.string.sectext))
-        tanbt.setText(getString(R.string.cottext))
-        ebt.setText(getString(R.string.eulersnumber))
-        lnbt.setText(getString(R.string.eraisedtext))
-        logbt.setText(getString(R.string.tenraisedtext))
-    }
-
-    private fun setCalcButtonsThirdMode(){
-        sqrootbt.setText(getString(R.string.modulustext))
-        othconstbt.setText(getString(R.string.parabolicconst))
-        factbt.setText(getString(R.string.cuberoottext))
-        sinbt.setText(getString(R.string.invsintext))
-        cosbt.setText(getString(R.string.invcostext))
-        tanbt.setText(getString(R.string.invtantext))
-        ebt.setText(getString(R.string.invcosectext))
-        lnbt.setText(getString(R.string.invsectext))
-        logbt.setText(getString(R.string.invcottext))
-    }
-
-    private fun setCalcButtonsFourthMode(){
-        sqrootbt.setText(getString(R.string.signum_text))
-        othconstbt.setText(getString(R.string.speedoflight))
-        factbt.setText(getString(R.string.fourthroottext))
-        sinbt.setText(getString(R.string.sinhtext))
-        cosbt.setText(getString(R.string.coshtext))
-        tanbt.setText(getString(R.string.tanhtext))
-        ebt.setText(getString(R.string.cschtext))
-        lnbt.setText(getString(R.string.sechtext))
-        logbt.setText(getString(R.string.cothtext))
-    }
-
-    private fun setCalcButtonsFifthMode(){
-        sqrootbt.setText(getString(R.string.sinc_text))
-        othconstbt.setText(getString(R.string.plancksconst))
-        factbt.setText(getString(R.string.powertower))
-        sinbt.setText(getString(R.string.invsinhtext))
-        cosbt.setText(getString(R.string.invcoshtext))
-        tanbt.setText(getString(R.string.invtanhtext))
-        ebt.setText(getString(R.string.invcosechtext))
-        lnbt.setText(getString(R.string.invsechtext))
-        logbt.setText(getString(R.string.invcothtext))
-    }
-
-    private fun setCalcButtonsSixthMode(){
-        sqrootbt.setText(getString(R.string.npr_text))
-        othconstbt.setText(getString(R.string.boltzmannconst))
-        sinbt.setText(getString(R.string.integraltext))
-        cosbt.setText(getString(R.string.derivativetext))
-        tanbt.setText(getString(R.string.leftdertext))
-        ebt.setText(getString(R.string.nthdertext))
-        lnbt.setText(getString(R.string.fwd_difftext))
-        logbt.setText(getString(R.string.rightdertext))
-    }
-
-    private fun setCalcButtonsSeventhMode(){
-        sqrootbt.setText(getString(R.string.ncr_text))
-        othconstbt.setText(getString(R.string.viswanathconst))
-        sinbt.setText(getString(R.string.backdifftext))
-        cosbt.setText(getString(R.string.eqsolvtext))
-        tanbt.setText(getString(R.string.stirlingnumonetext))
-        ebt.setText(getString(R.string.berntext))
-        lnbt.setText(getString(R.string.worptext))
-        logbt.setText(getString(R.string.strlingnumtwotext))
-    }
-
-    private fun setCalcButtonsEigthMode(){
-        sqrootbt.setText(getString(R.string.kdelta_text))
-        othconstbt.setText(getString(R.string.plasticconst))
-        sinbt.setText(getString(R.string.sigmatext))
-        cosbt.setText(getString(R.string.prodtext))
-        tanbt.setText(getString(R.string.avgtext))
-        ebt.setText(getString(R.string.varitext))
-        lnbt.setText(getString(R.string.stditext))
-        logbt.setText(getString(R.string.meantext))
-    }
-
-    private fun setCalcButtonsNinthMode(){
-        sqrootbt.setText(getString(R.string.gamma))
-        othconstbt.setText(getString(R.string.sgngamma))
-        sinbt.setText(getString(R.string.loggamma))
-        cosbt.setText(getString(R.string.erf))
-        tanbt.setText(getString(R.string.erfc))
-        ebt.setText(getString(R.string.digamma))
-        lnbt.setText(getString(R.string.erfInv))
-        logbt.setText(getString(R.string.erfcInv))
     }
 
     private fun angleModeSetter(){
@@ -676,6 +602,15 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun addExpression(ex: String){
+        val expression = textexpression.text.toString()
+        val continued = if(isUntouchedResult()) continueResult(expression, ex) else null
+        if(continued != null){
+            mviewModel.lastResult = null
+            textexpression.setText(continued)
+            textexpression.setSelection(continued.length)
+            return
+        }
+
         if(shouldStartNewCalculation(ex)){
             textexpression.setText("")
         }
@@ -687,12 +622,34 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     }
 
     private fun shouldStartNewCalculation(ex: String): Boolean {
-        val expression = textexpression.text.toString()
-
-        return expression == mviewModel.lastResult
-                && textexpression.selectionStart == expression.length
+        return isUntouchedResult()
                 && startsNewCalculation(ex)
                 && !preferences.getBoolean(SharedPrefs.APPENDTORESULTKEY, false)
+    }
+
+    private fun isUntouchedResult(): Boolean {
+        val expression = textexpression.text.toString()
+        return expression.isNotEmpty() && expression == mviewModel.lastResult && textexpression.selectionStart == expression.length
+    }
+
+    private fun switchSign(){
+        val expression = textexpression.text.toString()
+        val isResult = expression.isNotEmpty() && expression == mviewModel.lastResult
+        val changed = changeSign(expression, if(isResult) expression.length else textexpression.selectionEnd)
+
+        textexpression.setText(changed.text)
+        textexpression.setSelection(changed.cursor)
+
+        if(isResult){
+            // Still a result, so a number typed next starts a new calculation
+            mviewModel.lastResult = changed.text
+            result = changed.text
+            textres.text = textres.text.toString().let { if(it.isEmpty()) it else changeSign(it, 1).text }
+        }
+        else{
+            mviewModel.lastResult = null
+            evaluate_expr()
+        }
     }
 
     private fun setResult(){
@@ -701,7 +658,15 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         resultLoader.loadNow(expression){ res ->
             when(res){
-                is CalcResult.Value -> commitResult(expression, res)
+                is CalcResult.Value -> commitResult(expression, res.text, res.fraction)
+                is CalcResult.Formula -> commitResult(expression, res.text, null)
+                is CalcResult.Solutions -> {
+                    IOCoroutineScope.launch { Calc.addToHistory(expression, res.shown) }
+                    solutions = res
+                    result = res.shown
+                    textres.text = result
+                    if(res.lines.sumOf { it.size } > 1) openSolutions(res)
+                }
                 is CalcResult.Error -> {
                     textres.setText(res.message)
                     result = ""
@@ -710,8 +675,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         }
     }
 
-    private fun commitResult(expression: String, res: CalcResult.Value){
-        val resultText = res.text
+    private fun commitResult(expression: String, resultText: String, fraction: String?){
         IOCoroutineScope.launch {
             Calc.addToHistory(expression, resultText)
         }
@@ -719,7 +683,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         val showFraction = preferences.getBoolean(SharedPrefs.SHOWFRACTIONKEY, true)
 
         textexpression.setText(resultText)
-        textres.text = if(showFraction) res.fraction ?: "" else ""
+        textres.text = if(showFraction) fraction ?: "" else ""
         textexpression.setSelection(textexpression.text!!.length)
 
         val leftjustres = preferences.getBoolean(SharedPrefs.LEFTJUSTRES, true)
@@ -774,43 +738,11 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 addExpression(varBt.text.toString())
                 evaluate_expr()
             }
-            R.id.sqrtbutton -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.sqrootval))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.square_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.abs_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.signum_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.sinc_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.npr_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.ncr_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.kdelta_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.gamma_func))
-                    evaluate_expr()
-                }
+            R.id.sqrtbutton, R.id.otherconstbutton, R.id.factbutton, R.id.sinbutton, R.id.cosbutton, R.id.tanbutton,
+            R.id.eulernumbutton, R.id.naturallogbt, R.id.commonlogbt -> {
+                val place = functionKeys.indexOfFirst { it.id == id }
+                addExpression(keyModes[mviewModel.keyMode].keys[place].input)
+                evaluate_expr()
             }
             R.id.angleconvbutton -> {
                 if(mviewModel.angleMode == AngleMode.DEGREE){
@@ -820,318 +752,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
                 else{
                     addExpression(getString(R.string.deg_func))
                     evaluate_expr()
-                }
-            }
-            R.id.sinbutton -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.sine_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.cosec_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.invsin_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.sinh_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.invsinh_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.integralfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.backward_difffunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.sigma_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.loggamma_func))
-                    evaluate_expr()
-                }
-            }
-            R.id.cosbutton -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.cosine_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.sec_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.invcos_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.cosh_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.invcosh_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.derfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.eqsolvefunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.prod_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.erf_func))
-                    evaluate_expr()
-                }
-            }
-            R.id.tanbutton -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.tan_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.cot_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.invtan_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.tanh_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.invtanh_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.leftderfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.stirlingnumfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.avg_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.erfc_func))
-                    evaluate_expr()
-                }
-            }
-            R.id.eulernumbutton -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE || mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.eulersnumber))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.invcsc_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.csch_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.invcsch_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.nderfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.bernfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.vari_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.digamma_func))
-                    evaluate_expr()
-                }
-            }
-            R.id.naturallogbt -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.naturallog_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.eraised_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.invsec_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.sech_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.invsech_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.fwd_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.worpfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.stdi_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.erfInv_func))
-                    evaluate_expr()
-                }
-            }
-            R.id.commonlogbt -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.commonlog_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.tenraised_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.invcot_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.coth_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.invcoth_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.rightderfunc))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.stirlingnum2func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.mean_func))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.erfcInv_func))
-                    evaluate_expr()
-                }
-            }
-            R.id.otherconstbutton -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.goldenratio_text))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.eulermascheroni_text))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.parabolicconstant))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.lightspeed))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.plancksconstant))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SIXTHMODE){
-                    addExpression(getString(R.string.boltzmannconstnum))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SEVENTHMODE){
-                    addExpression(getString(R.string.viswanathconstant))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.EIGHTMODE){
-                    addExpression(getString(R.string.plasticconstant))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.NINTHMODE){
-                    addExpression(getString(R.string.sgngamma_func))
-                    evaluate_expr()
-                }
-            }
-            R.id.factbutton -> {
-                if(mviewModel.calcMode == CalcMode.FIRSTMODE){
-                    addExpression(getString(R.string.factorialtext))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.SECONDMODE){
-                    addExpression(getString(R.string.moduloop))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.THIRDMODE){
-                    addExpression(getString(R.string.cuberootval))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FOURTHMODE){
-                    addExpression(getString(R.string.fourthrootval))
-                    evaluate_expr()
-                }
-                else if(mviewModel.calcMode == CalcMode.FIFTHMODE){
-                    addExpression(getString(R.string.powertower))
-                    evaluate_expr()
-                }
-                else{
-                    when (mviewModel.lastSetFactBt) {
-                        CalcMode.FIRSTMODE -> {
-                            addExpression(getString(R.string.factorialtext))
-                            evaluate_expr()
-                        }
-                        CalcMode.SECONDMODE -> {
-                            addExpression(getString(R.string.moduloop))
-                            evaluate_expr()
-                        }
-                        CalcMode.THIRDMODE -> {
-                            addExpression(getString(R.string.cuberootval))
-                            evaluate_expr()
-                        }
-                        CalcMode.FOURTHMODE -> {
-                            addExpression(getString(R.string.fourthrootval))
-                            evaluate_expr()
-                        }
-                        CalcMode.FIFTHMODE -> {
-                            addExpression(getString(R.string.powertower))
-                            evaluate_expr()
-                        }
-                        else -> {
-                            addExpression(getString(R.string.factorialtext))
-                            evaluate_expr()
-                        }
-                    }
                 }
             }
             R.id.gradbutton -> {
@@ -1165,6 +785,9 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             R.id.rightbracbutton -> {
                 addExpression(getString(R.string.rightbracket))
                 evaluate_expr()
+            }
+            R.id.signbutton -> {
+                switchSign()
             }
             R.id.pibutton -> {
                 addExpression(getString(R.string.pi_text))

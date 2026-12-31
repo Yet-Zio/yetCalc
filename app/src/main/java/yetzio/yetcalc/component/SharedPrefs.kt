@@ -14,12 +14,11 @@ object SharedPrefs {
     const val ABYSSENCOUNTEREDKEY = "abyssEncounter"
 
     const val DATEHISTKEY = "datehistkey"
-    const val ALMINTKEY = "almostintkey"
-    const val CANINTKEY = "canonintkey"
     const val DISABLESCINOTATIONKEY = "disablescinotationkey"
     const val APPENDTORESULTKEY = "appendtoresultkey"
     const val STRICTPERCENTKEY = "strictpercentkey"
     const val TEXTSIZEKEY = "textsizekey"
+    const val TEXTSIZEPGKEY = "textsizepgkey"
     const val SHOWFRACTIONKEY = "showfractionkey"
     const val PRECKEY = "precisionkey"
     const val HAPTICKEY = "hapticfdkey"
@@ -124,6 +123,16 @@ object SharedPrefs {
     // TIME ZONES
     const val TIME_PLACES = "timePlaces"
     const val TIME_HOME = "timeHome"
+
+    // GRAPHING
+    const val GRAPH = "graph"
+    const val SAVED_GRAPHS = "savedGraphs"
+
+    // EXTENSIONS AND TOOLS
+    const val EXTENSIONS = "extensions"
+    const val TOOLS = "tools"
+    const val THEME_CATALOG = "themeCatalog"
+    const val EXTENSION_CATALOG = "extensionCatalog"
 
     // PREFERRED MODE
     const val PREFMODEKEY = "prefmodekey"

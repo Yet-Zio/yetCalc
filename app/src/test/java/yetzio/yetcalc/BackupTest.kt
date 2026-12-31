@@ -11,6 +11,7 @@ import yetzio.yetcalc.component.BackupFormat
 import yetzio.yetcalc.component.CustomUnit
 import yetzio.yetcalc.component.SharedPrefs
 import yetzio.yetcalc.component.writeCustomUnits
+import yetzio.yetcalc.enums.NumberSystem
 import yetzio.yetcalc.enums.UnitType
 import yetzio.yetcalc.models.HistoryItem
 
@@ -35,11 +36,34 @@ class BackupTest {
     }
 
     @Test
+    fun keepsProgrammerHistory() {
+        val entry = HistoryItem("2026-01-02T03:04:05Z", "FF AND F", "F", NumberSystem.HEX)
+        val text = english.write(Backup(mapOf(SharedPrefs.TEXTSIZEPGKEY to "small"), emptyMap(), emptyList(), listOf(entry)))
+        val backup = english.read(text)!!
+        assertEquals(listOf(entry), backup.programmerHistory)
+        assertEquals("small", backup.settings[SharedPrefs.TEXTSIZEPGKEY])
+
+        assertEquals(emptyList<HistoryItem>(), english.read(text.replace("\"base\": 16", "\"base\": 7"))!!.programmerHistory)
+        assertNull(english.read(text.replace("programmerHistory", "other"))!!.programmerHistory)
+    }
+
+    @Test
     fun themeWorksInAnotherLanguage() {
         val text = english.write(Backup(mapOf(SharedPrefs.THEMEKEY to "Dark"), emptyMap(), null))
         val backup = format("Sombre").read(text)!!
         assertEquals("Sombre", backup.settings[SharedPrefs.THEMEKEY])
         assertNull(backup.history)
+    }
+
+    @Test
+    fun keepsModesOfExtensions() {
+        val format = BackupFormat(emptyList(), mapOf(SharedPrefs.PREFMODEKEY to mapOf("tools" to "Tools")))
+        for (mode in listOf("Tools", "fitness/training")) {
+            val text = format.write(Backup(mapOf(SharedPrefs.PREFMODEKEY to mode), emptyMap(), null))
+            assertEquals(mode, format.read(text)!!.settings[SharedPrefs.PREFMODEKEY])
+        }
+        val wrong = format.write(Backup(mapOf(SharedPrefs.PREFMODEKEY to "Outils"), emptyMap(), null))
+        assertNull(format.read(wrong)!!.settings[SharedPrefs.PREFMODEKEY])
     }
 
     @Test

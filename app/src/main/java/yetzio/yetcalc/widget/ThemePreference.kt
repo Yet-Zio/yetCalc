@@ -257,16 +257,21 @@ class ThemePreference(context: Context, attrs: AttributeSet) : Preference(contex
     private fun applyTheme(theme: String) = applyTheme(context, theme)
 }
 
-/** Shows the saved [theme] in every open screen. */
-fun applyTheme(context: Context, theme: String) {
+/** The [theme] decides whether screens use dark or light resources. This has to be known before a screen is created: Android drops a later change. */
+fun setNightMode(context: Context, theme: String) {
     when (theme) {
         context.getString(R.string.system_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         context.getString(R.string.light_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         context.getString(R.string.dark_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         context.getString(R.string.abyss_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         context.getString(R.string.materialyou_theme) -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-        else -> context.extraTheme()?.let { AppCompatDelegate.setDefaultNightMode(it.nightMode) }
+        else -> AppCompatDelegate.setDefaultNightMode(context.extraTheme()?.nightMode ?: AppCompatDelegate.MODE_NIGHT_YES)
     }
+}
+
+/** Shows the saved [theme] in every open screen. */
+fun applyTheme(context: Context, theme: String) {
+    setNightMode(context, theme)
 
     (context as? Activity)?.runOnUiThread {
         (context.applicationContext as YetCalc).activityTracker.recreateAllActivities()

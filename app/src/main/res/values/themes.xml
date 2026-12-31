@@ -126,22 +126,10 @@
         <item name="preferenceTheme">@style/PrefTheme</item>
     </style>
 
-    <style name="MatYouAboutLibStyle">
-        <item name="aboutLibrariesCardBackground">?attr/calcBackgroundDefault</item>
-        <item name="aboutLibrariesDescriptionTitle">?android:textColorPrimary</item>
-        <item name="aboutLibrariesDescriptionText">?android:textColorSecondary</item>
-        <item name="aboutLibrariesDescriptionDivider">@color/description_divider</item>
-        <item name="aboutLibrariesOpenSourceTitle">?android:textColorPrimary</item>
-        <item name="aboutLibrariesOpenSourceText">?android:textColorSecondary</item>
-        <item name="aboutLibrariesSpecialButtonText">?android:textColorPrimary</item>
-        <item name="aboutLibrariesOpenSourceDivider">@color/opensource_divider</item>
-    </style>
-
     <style name="MaterialYouTheme" parent="Theme.Material3.DayNight.NoActionBar">
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_neutral1_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_neutral2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_neutral1_900</item>
@@ -234,7 +222,6 @@
         <item name="tabNotSelectedColor">?attr/themeSecondary</item>
         <item name="tabSelectedColor">?attr/themeAccent</item>
 
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
         <item name="colorPrimary">?attr/calcBackgroundDefault</item>
         <item name="colorSurface">?attr/calcBackgroundDefault</item>
         <item name="android:navigationBarColor">?attr/darkViewColor</item>
@@ -344,7 +331,7 @@
         <item name="android:paddingBottom">0dp</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
         <item name="android:popupBackground">@drawable/dropdown_last_bg</item>
-        <item name="android:textSize">12dp</item>
+        <item name="android:textSize">14dp</item>
     </style>
 
     <style name="AutoCompleteTVThemeLand">
@@ -411,6 +398,36 @@
         <item name="android:insetBottom">0dp</item>
         <item name="android:insetLeft">0dp</item>
         <item name="shapeAppearanceOverlay">@style/CircularButtonOverlay</item>
+    </style>
+
+    <!-- Buttons on the graph -->
+    <style name="GraphButton" parent="CircularButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_margin">3dp</item>
+        <item name="backgroundTint">?attr/boxBackgroundColor</item>
+        <item name="rippleColor">?attr/altButtonClickedColor</item>
+        <item name="iconTint">?attr/calcTextDefaultColor</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="GraphPlainButton" parent="CircularButton">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="rippleColor">?attr/altButtonClickedColor</item>
+        <item name="iconTint">?attr/calcTextDefaultColor</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="CatalogButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="backgroundTint">?attr/numberButtonClickedColor</item>
+        <item name="android:textColor">?attr/textExpressionColor</item>
+        <item name="android:fontFamily">@font/nunitosans</item>
+        <item name="rippleColor">?attr/altRippleColor</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
     </style>
 
     <style name="PinButton" parent="Widget.Material3.Button.IconButton">
@@ -757,7 +774,6 @@
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_accent2_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_accent2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_accent2_900</item>
@@ -820,7 +836,6 @@
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_accent1_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_accent2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_accent1_900</item>
@@ -883,7 +898,6 @@
 
         <item name="calcBackgroundDefault" tools:targetApi="s">@android:color/system_accent3_900</item>
         <item name="calendarBackgroundColor" tools:targetApi="s">@android:color/system_accent2_800</item>
-        <item name="aboutLibrariesStyle">@style/MatYouAboutLibStyle</item>
 
         <!-- Button Colors -->
         <item name="altButtonBgColor" tools:targetApi="s">@android:color/system_accent3_900</item>

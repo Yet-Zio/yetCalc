@@ -25,6 +25,8 @@ class HistoryActivity : CalcBaseActivity() {
     private lateinit var clearBt: MaterialButton
     private lateinit var nohistorycontainer: LinearLayout
 
+    private val history get() = if(intent.getBooleanExtra(PROGRAMMER, false)) PGHistory else Calc.m_history
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_history)
@@ -48,14 +50,14 @@ class HistoryActivity : CalcBaseActivity() {
         histListView.adapter = adapter
         setupSwipeToDelete()
 
-        Calc.m_history.histViewModel?.histArrList?.observe(this) { newlist ->
+        history.histViewModel?.histArrList?.observe(this) { newlist ->
             adapter.setItems(newlist)
             histListView.isVisible = newlist.isNotEmpty()
             nohistorycontainer.isVisible = newlist.isEmpty()
         }
 
-        Calc.m_history.histViewModel?.listCount?.observe(this) { newcount ->
-            Calc.m_history.histViewModel?.histArrList?.value = Calc.m_history.getHistoryItems()
+        history.histViewModel?.listCount?.observe(this) { newcount ->
+            history.histViewModel?.histArrList?.value = history.getHistoryItems()
         }
 
         clearBt = findViewById(R.id.histdelbutton)
@@ -63,7 +65,7 @@ class HistoryActivity : CalcBaseActivity() {
             setVibOnClick(applicationContext)
             val selected = adapter.selectedPositions
             if(selected.isEmpty()){
-                Calc.m_history.emptyDB()
+                history.emptyDB()
             }
             else{
                 deleteItems(selected)
@@ -88,11 +90,11 @@ class HistoryActivity : CalcBaseActivity() {
     }
 
     private fun deleteItems(positions: Set<Int>){
-        val removed = Calc.m_history.removeItems(positions)
+        val removed = history.removeItems(positions)
         val message = resources.getQuantityString(R.plurals.history_deleted, removed.size, removed.size)
 
         Snackbar.make(histListView.parent as View, message, Snackbar.LENGTH_LONG)
-            .setAction(R.string.undo){ Calc.m_history.restoreItems(removed) }
+            .setAction(R.string.undo){ history.restoreItems(removed) }
             .show()
     }
 
@@ -107,5 +109,10 @@ class HistoryActivity : CalcBaseActivity() {
             }
         }
         ItemTouchHelper(callback).attachToRecyclerView(histListView)
+    }
+
+    companion object {
+        /** True to show the history of programmer mode. */
+        const val PROGRAMMER = "programmer"
     }
 }

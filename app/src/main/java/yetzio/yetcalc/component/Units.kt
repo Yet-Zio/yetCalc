@@ -1,5 +1,6 @@
 package yetzio.yetcalc.component
 
+import yetzio.yetcalc.engine.Rational
 import yetzio.yetcalc.enums.UnitType
 import java.math.BigDecimal
 import java.math.BigInteger

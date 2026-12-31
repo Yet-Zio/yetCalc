@@ -16,5 +16,8 @@ class HistoryViewModel: ViewModel(){
             }
             return instance!!
         }
+
+        /** The history of programmer mode. */
+        val programmer by lazy { HistoryViewModel() }
     }
 }

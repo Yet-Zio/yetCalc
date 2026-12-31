@@ -1,8 +1,8 @@
 <resources>
     <string name="author_name" translatable="false">Yet Zio</string>
     <string name="app_name" translatable="false">yetCalc</string>
-    <string name="VERSION_NUM" translatable="false">2.1.0</string>
-    <string name="VERSION_NAMEANDNUM">Northern Lights (2.1.0)</string>
+    <string name="VERSION_NUM" translatable="false">2.2.0</string>
+    <string name="VERSION_NAMEANDNUM">Full Bloom (2.2.0)</string>
     <string name="eastereggtoast">Congratulations, Now you are a Gigachad!</string>
     <string name="app_descrp">Yet another calculator by Yet Zio</string>
     <string name="ghbtext">View on GitHub</string>
@@ -27,7 +27,6 @@
     <string name="dividetext" translatable="false">÷</string>
     <string name="mulop" translatable="false">×</string>
     <string name="sqroot" translatable="false">√</string>
-    <string name="sqrootval" translatable="false">^(1/2)</string>
     <string name="numberfour" translatable="false">4</string>
     <string name="numberfive" translatable="false">5</string>
     <string name="numbersix" translatable="false">6</string>
@@ -57,129 +56,12 @@
     <string name="text_res">textres</string>
     <string name="mode_text">calcmode</string>
     <string name="angle_mode_text">anglemode</string>
-    <string name="squaretext" translatable="false">x\u00B2</string>
-    <string name="cosectext" translatable="false">csc</string>
-    <string name="sectext" translatable="false">sec</string>
-    <string name="cottext" translatable="false">cot</string>
-    <string name="eraisedtext" translatable="false">e\u02E3</string>
-    <string name="tenraisedtext" translatable="false">10\u02E3</string>
-    <string name="square_func" translatable="false">^2</string>
     <string name="rad_func" translatable="false">rad(</string>
     <string name="deg_func" translatable="false">deg(</string>
-    <string name="sine_func" translatable="false">sin(</string>
-    <string name="cosine_func" translatable="false">cos(</string>
-    <string name="cosec_func" translatable="false">csc(</string>
-    <string name="sec_func" translatable="false">sec(</string>
-    <string name="tan_func" translatable="false">tan(</string>
-    <string name="cot_func" translatable="false">cot(</string>
-    <string name="eraised_func" translatable="false">e^</string>
-    <string name="naturallog_func" translatable="false">ln(</string>
-    <string name="commonlog_func" translatable="false">log10(</string>
-    <string name="tenraised_func" translatable="false">10^</string>
-    <string name="mx_parser_init" translatable="false">mxparse</string>
-    <string name="eulermascheroni" translatable="false">γ</string>
-    <string name="eulermascheroni_text" translatable="false">[gam]</string>
     <string name="degreetext" translatable="false">DEG</string>
-    <string name="modulustext" translatable="false">|x|</string>
-    <string name="invsintext" translatable="false">sin⁻¹</string>
-    <string name="invcostext" translatable="false">cos⁻¹</string>
-    <string name="invtantext" translatable="false">tan⁻¹</string>
-    <string name="invcosectext" translatable="false">csc⁻¹</string>
-    <string name="invsectext" translatable="false">sec⁻¹</string>
-    <string name="invcottext" translatable="false">cot⁻¹</string>
-    <string name="abs_func" translatable="false">abs(</string>
-    <string name="invsin_func" translatable="false">arcsin(</string>
-    <string name="invcos_func" translatable="false">arccos(</string>
-    <string name="invtan_func" translatable="false">arctan(</string>
-    <string name="invcsc_func" translatable="false">arccsc(</string>
-    <string name="invsec_func" translatable="false">arcsec(</string>
-    <string name="invcot_func" translatable="false">arccot(</string>
-    <string name="signum_text" translatable="false">sgn</string>
-    <string name="sinhtext" translatable="false">sinh</string>
-    <string name="coshtext" translatable="false">cosh</string>
-    <string name="tanhtext" translatable="false">tanh</string>
-    <string name="cschtext" translatable="false">csch</string>
-    <string name="sechtext" translatable="false">sech</string>
-    <string name="cothtext" translatable="false">coth</string>
-    <string name="signum_func" translatable="false">sgn(</string>
-    <string name="sinh_func" translatable="false">sinh(</string>
-    <string name="cosh_func" translatable="false">cosh(</string>
-    <string name="tanh_func" translatable="false">tanh(</string>
-    <string name="csch_func" translatable="false">csch(</string>
-    <string name="sech_func" translatable="false">sech(</string>
-    <string name="coth_func" translatable="false">coth(</string>
-    <string name="sinc_text" translatable="false">sinc</string>
-    <string name="invsinhtext" translatable="false">sinh⁻¹</string>
-    <string name="invcoshtext" translatable="false">cosh⁻¹</string>
-    <string name="invtanhtext" translatable="false">tanh⁻¹</string>
-    <string name="invcosechtext" translatable="false">csch⁻¹</string>
-    <string name="invsechtext" translatable="false">sech⁻¹</string>
-    <string name="invcothtext" translatable="false">coth⁻¹</string>
-    <string name="sinc_func" translatable="false">sinc(</string>
-    <string name="invsinh_func" translatable="false">arcsinh(</string>
-    <string name="invcosh_func" translatable="false">arccosh(</string>
-    <string name="invtanh_func" translatable="false">arctanh(</string>
-    <string name="invcsch_func" translatable="false">arccsch(</string>
-    <string name="invsech_func" translatable="false">arcsech(</string>
-    <string name="invcoth_func" translatable="false">arccoth(</string>
     <string name="gradtext" translatable="false">grad(θ)</string>
     <string name="grad_func" translatable="false">grad(</string>
     <string name="goldenratio" translatable="false">ϕ</string>
-    <string name="goldenratio_text" translatable="false">[phi]</string>
-    <string name="ncr_text" translatable="false">nCr</string>
-    <string name="plancksconst" translatable="false">h</string>
-    <string name="speedoflight" translatable="false">c</string>
-    <string name="parabolicconst" translatable="false">P</string>
-    <string name="boltzmannconst" translatable="false">k</string>
-    <string name="integraltext" translatable="false">∫</string>
-    <string name="derivativetext" translatable="false">∂</string>
-    <string name="leftdertext" translatable="false">∂-</string>
-    <string name="rightdertext" translatable="false">∂+</string>
-    <string name="nthdertext" translatable="false">∂n</string>
-    <string name="fwd_difftext" translatable="false">∆</string>
-    <string name="npr_text" translatable="false">nPr</string>
-    <string name="viswanathconst" translatable="false">K</string>
-    <string name="backdifftext" translatable="false">∇</string>
-    <string name="eqsolvtext" translatable="false">sol</string>
-    <string name="stirlingnumonetext" translatable="false">Stirl1</string>
-    <string name="strlingnumtwotext" translatable="false">Stirl2</string>
-    <string name="berntext" translatable="false">Bern</string>
-    <string name="worptext" translatable="false">Worp</string>
-    <string name="kdelta_text" translatable="false">KDelta</string>
-    <string name="plasticconst" translatable="false">ρ</string>
-    <string name="sigmatext" translatable="false">∑</string>
-    <string name="prodtext" translatable="false">∏</string>
-    <string name="avgtext" translatable="false">avg</string>
-    <string name="varitext" translatable="false">vari</string>
-    <string name="stditext" translatable="false">stdi</string>
-    <string name="meantext" translatable="false">mean</string>
-    <string name="npr_func" translatable="false">nPr(n, r)</string>
-    <string name="boltzmannconstnum" translatable="false">1.380648509796223E-23</string>
-    <string name="ncr_func" translatable="false">nCr(n,r)</string>
-    <string name="kdelta_func" translatable="false">KDelta(i, j)</string>
-    <string name="integralfunc" translatable="false">int(expr, arg, from, to)</string>
-    <string name="backward_difffunc" translatable="false"><![CDATA[difb(expr, arg, <delta>)]]></string>
-    <string name="sigma_func" translatable="false"><![CDATA[sum(i, from, to, expr, <by>)]]></string>
-    <string name="derfunc" translatable="false"><![CDATA[der(expr, arg, <point>)]]></string>
-    <string name="eqsolvefunc" translatable="false">solve(expr, arg, from, to)</string>
-    <string name="prod_func" translatable="false"><![CDATA[prod(i, from, to, expr, <by>)]]></string>
-    <string name="stirlingnumfunc" translatable="false">Stirl1(n, k)</string>
-    <string name="avg_func" translatable="false"><![CDATA[avg(i, from, to, expr, <by>)]]></string>
-    <string name="nderfunc" translatable="false">dern(expr, n, arg)</string>
-    <string name="bernfunc" translatable="false">Bern(m,n)</string>
-    <string name="vari_func" translatable="false"><![CDATA[vari(i, from, to, expr, <by>)]]></string>
-    <string name="fwd_func" translatable="false"><![CDATA[diff(expr, arg, <delta>)]]></string>
-    <string name="worpfunc" translatable="false">Worp(n, k)</string>
-    <string name="stdi_func" translatable="false"><![CDATA[stdi(i, from, to, expr, <by>)]]></string>
-    <string name="leftderfunc" translatable="false"><![CDATA[der-(expr, arg, <point>)]]></string>
-    <string name="rightderfunc" translatable="false"><![CDATA[der+(expr, arg, <point>)]]></string>
-    <string name="stirlingnum2func" translatable="false">Stirl2(n, k)</string>
-    <string name="mean_func" translatable="false">mean(a1, …, an)</string>
-    <string name="parabolicconstant" translatable="false">[P2]</string>
-    <string name="lightspeed" translatable="false">2.99792458E8</string>
-    <string name="plancksconstant" translatable="false">[hP]</string>
-    <string name="viswanathconstant" translatable="false">[K.]</string>
-    <string name="plasticconstant" translatable="false">[PN]</string>
     <string name="commachar" translatable="false">,</string>
     <string name="spacetext">space</string>
     <string name="spacechar" translatable="false">" "</string>
@@ -187,25 +69,7 @@
     <string name="specialsym" translatable="false">=,θ,α,β</string>
     <string name="deftext" translatable="false">x</string>
     <string name="drop_downarr" translatable="false">▼</string>
-    <string name="modulotext" translatable="false">#(mod)</string>
-    <string name="cuberoottext" translatable="false">³√</string>
-    <string name="cuberootval" translatable="false">^(1/3)</string>
-    <string name="fourthroottext" translatable="false">⁴√</string>
-    <string name="fourthrootval" translatable="false">^(1/4)</string>
-    <string name="powertower" translatable="false">^^</string>
-    <string name="moduloop" translatable="false">#</string>
 
-    <string-array name="calcmode_array">
-        <item>1ST</item>
-        <item>2ND</item>
-        <item>3RD</item>
-        <item>4TH</item>
-        <item>5TH</item>
-        <item>6TH</item>
-        <item>7TH</item>
-        <item>8TH</item>
-        <item>9TH</item>
-    </string-array>
     <string name="action_settings">Settings</string>
     <string name="historybartext">History</string>
     <string name="settingsmenu">Settings</string>
@@ -257,22 +121,6 @@
     <string name="add" translatable="false">Add</string>
     <string name="subtract" translatable="false">Subtract</string>
     <string name="datetext" translatable="false">Date</string>
-    <string name="erf" translatable="false">erf</string>
-    <string name="erfc" translatable="false">erfc</string>
-    <string name="erfInv" translatable="false">erf⁻¹</string>
-    <string name="erfcInv" translatable="false">erfc⁻¹</string>
-    <string name="gamma" translatable="false">Γ</string>
-    <string name="sgngamma" translatable="false">sgnΓ</string>
-    <string name="loggamma" translatable="false">lnΓ</string>
-    <string name="digamma" translatable="false">ψ</string>
-    <string name="gamma_func" translatable="false">Gamma(</string>
-    <string name="loggamma_func" translatable="false">logGamma(</string>
-    <string name="erf_func" translatable="false">erf(</string>
-    <string name="erfc_func" translatable="false">erfc(</string>
-    <string name="digamma_func" translatable="false">diGamma(</string>
-    <string name="erfInv_func" translatable="false">erfInv(</string>
-    <string name="erfcInv_func" translatable="false">erfcInv(</string>
-    <string name="sgngamma_func" translatable="false">sgnGamma(</string>
     <string name="lambwzero_func" translatable="false">LambW0(</string>
     <string name="lambwnegone_func" translatable="false">LambW1(</string>
     <string name="key_theme">chosenTheme</string>
@@ -1118,11 +966,7 @@
     <string name="calculator">Calculator</string>
     <string name="programmer">Programmer</string>
 
-    <string name="defaultprectext" translatable="false">1.00000000000001</string>
-    <string name="secondprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000001</string>
-    <string name="thirdprectext" translatable="false">1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
-    <string name="fourthprectext" translatable="false">1.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001</string>
-    <string name="back_nin_naction">Northern\nLights</string>
+    <string name="back_nin_naction">Full\nBloom</string>
 
     <!-- prefs -->
     <string name="viewsourcetitle">View Source Code</string>
@@ -1146,11 +990,7 @@
     <string name="systemfonttitle">Use System Font</string>
     <string name="systemfontsubtext">System font will be used for expressions instead of the default font</string>
 
-    <string name="almostintrtitle">Almost Integer Rounding</string>
-    <string name="almostintrsubtext">A number is rounded to the nearest integer if it is close enough to an integer</string>
 
-    <string name="canonicalrtitle">Canonical Rounding</string>
-    <string name="canonicalrsubtext">Solves precision problems like 0.1 + 0.2. Enabling this might cause losing precision in really small numbers</string>
 
     <string name="disablescinotrtitle">Disable Scientific Notation</string>
     <string name="disablescinotrsubtext">If toggled, calculation results are never converted into scientific notation</string>
@@ -1178,6 +1018,39 @@
     <string name="error_too_large">Result is too large</string>
     <string name="error_undefined">Undefined result</string>
     <string name="error_invalid_expression">Invalid expression</string>
+    <string name="library_website">Website</string>
+    <string name="search_hint">Search</string>
+    <string name="solutions_title">Solutions</string>
+    <string name="solutions_more">There can be more solutions than these.</string>
+    <string name="solutions_hint">Tap a solution to continue with it.</string>
+
+    <!-- What the modes of the function keys are for, keep these short -->
+    <string name="keys_basic">Basic</string>
+    <string name="keys_powers">Powers</string>
+    <string name="keys_inverse">Inverse</string>
+    <string name="keys_hyperbolic">Hyperbolic</string>
+    <string name="keys_inverse_hyperbolic">Inverse hyperbolic</string>
+    <string name="keys_calculus">Calculus</string>
+    <string name="keys_solving">Solving, sequences</string>
+    <string name="keys_series">Series</string>
+    <string name="keys_gamma">Gamma, error function</string>
+    <string name="keys_algebra">Equations</string>
+    <string name="keys_whole_numbers">Whole numbers</string>
+    <string name="keys_rounding">Rounding, logic</string>
+    <string name="keys_statistics">Statistics</string>
+    <string name="keys_probability">Probability</string>
+    <string name="keys_special">Special functions</string>
+    <string name="keys_physics">Physics</string>
+    <string name="keys_more">Logarithms, money</string>
+
+    <plurals name="precision_digits">
+        <item quantity="one">%d digit</item>
+        <item quantity="other">%d digits</item>
+    </plurals>
+
+    <string name="error_too_slow">This takes too long to calculate</string>
+    <string name="error_no_solution">No solution found</string>
+    <string name="error_always_true">True for all numbers</string>
 
     <string name="date_mode">Date &amp; time</string>
     <string name="date_difference">Difference</string>
@@ -1289,7 +1162,7 @@
     <string name="generalsubtext">Adjust the app according to your needs</string>
 
     <string name="calculatortitle">Calculator</string>
-    <string name="calculatorsubtext">Rounding, precision, date format</string>
+    <string name="calculatorsubtext">Precision, results, date format</string>
 
     <string name="unitconvtitle">Unit Converter</string>
     <string name="unitconvsubtext">Recently used group, units and unit groups</string>
@@ -1422,4 +1295,446 @@
     <string name="help_summary">Questions and answers about the app</string>
     <string name="help_open">Open</string>
     <string name="help_closed">Closed</string>
+    <string name="plusminus" translatable="false">±</string>
+    <string name="change_sign">Change sign</string>
+    <string name="graph_mode">Graphing</string>
+    <string name="graph_view">Graph</string>
+    <string name="graph_hint">Type an expression</string>
+    <string name="graph_zoom_in">Zoom in</string>
+    <string name="graph_zoom_out">Zoom out</string>
+    <string name="graph_fit">Fit the graph to the screen</string>
+    <string name="graph_add">Add a line</string>
+    <string name="graph_options">Options of the graph</string>
+    <string name="graph_list_size">Show or hide the list</string>
+    <string name="graph_show_hide">Show or hide</string>
+    <string name="graph_line_menu">Options of this line</string>
+    <string name="graph_play">Move %1$s</string>
+    <string name="graph_pause">Stop %1$s</string>
+    <string name="graph_equals" translatable="false">%1$s = %2$s</string>
+    <string name="graph_backspace">Delete</string>
+    <string name="graph_left">Cursor to the left</string>
+    <string name="graph_right">Cursor to the right</string>
+    <string name="graph_next_line">Next line</string>
+    <string name="graph_more_keys">Functions</string>
+    <string name="graph_number_keys">Numbers</string>
+    <string name="graph_keys_trigonometry">Trigonometry</string>
+    <string name="graph_keys_inequalities">Inequalities</string>
+    <string name="graph_keys_functions">Functions</string>
+    <string name="graph_keys_calculus">Calculus, curves</string>
+    <string name="graph_keys_letters">Letters</string>
+    <string name="graph_zero">Zero</string>
+    <string name="graph_intercept">Crosses the y axis</string>
+    <string name="graph_minimum">Minimum</string>
+    <string name="graph_maximum">Maximum</string>
+    <string name="graph_inflection">Inflection point</string>
+    <string name="graph_intersection">Intersection</string>
+    <string name="graph_slope">Slope %1$s</string>
+    <string name="graph_more_points">%1$d more</string>
+    <string name="graph_range">Range</string>
+    <string name="graph_vertical_asymptotes">Vertical asymptotes</string>
+    <string name="graph_horizontal_asymptotes">Horizontal asymptotes</string>
+    <string name="graph_symmetry">Symmetry</string>
+    <string name="graph_even">Even, mirrored at the y axis</string>
+    <string name="graph_odd">Odd, turned around the origin</string>
+    <string name="graph_period">Period</string>
+    <string name="graph_derivative">Derivative</string>
+    <string name="graph_antiderivative">Antiderivative</string>
+    <string name="graph_analysis_note">Points are searched in and next to the visible part. Tap one to see it on the graph.</string>
+    <string name="graph_table_start">First x</string>
+    <string name="graph_table_step">Step</string>
+    <string name="graph_slider_value">Value</string>
+    <string name="graph_slider_min">Smallest value</string>
+    <string name="graph_slider_max">Largest value</string>
+    <string name="graph_slider_step">Step</string>
+    <string name="graph_slider_wrong">These numbers do not fit together.</string>
+    <string name="graph_save">Save</string>
+    <string name="graph_solid">Solid</string>
+    <string name="graph_dashed">Dashed</string>
+    <string name="graph_dotted">Dotted</string>
+    <string name="graph_too_many">A graph can have up to %1$d lines.</string>
+    <string name="graph_deleted">Deleted</string>
+    <string name="graph_replaced">The graph was replaced</string>
+    <string name="graph_undo">Undo</string>
+    <string name="graph_degrees">Angles in degrees</string>
+    <string name="graph_pi_labels">Label the x axis with π</string>
+    <string name="graph_grid">Grid</string>
+    <string name="graph_axes">Axes</string>
+    <string name="graph_labels">Numbers on the axes</string>
+    <string name="graph_points">Zeros, turning points and intersections</string>
+    <string name="graph_keep_ratio">Same scale for both axes</string>
+    <string name="graph_my_graphs">My graphs</string>
+    <string name="graph_save_this">Save this graph</string>
+    <string name="graph_none_saved">No saved graphs yet. The current graph is always kept.</string>
+    <string name="graph_name">Name</string>
+    <string name="graph_name_note">A graph with the same name is replaced.</string>
+    <string name="graph_examples">Examples</string>
+    <string name="graph_share">Share as a picture</string>
+    <string name="graph_clear">Start a new graph</string>
+    <string name="graph_delete">Delete</string>
+    <string name="graph_analyze">Analyze</string>
+    <string name="graph_table">Table</string>
+    <string name="graph_add_derivative">Add the derivative</string>
+    <string name="graph_add_antiderivative">Add an antiderivative</string>
+    <string name="graph_duplicate">Duplicate</string>
+    <string name="graph_fit_curve">Find a curve for the points</string>
+    <string name="graph_fit_note">Tap a curve to add it. 1 means that it goes through all points.</string>
+    <string name="graph_fit_quality">%1$s, R² = %2$s</string>
+    <string name="graph_fit_line">Line</string>
+    <string name="graph_fit_parabola">Parabola</string>
+    <string name="graph_fit_cubic">Cubic curve</string>
+    <string name="graph_fit_exponential">Exponential growth</string>
+    <string name="graph_fit_power">Power function</string>
+    <string-array name="graph_colors">
+        <item>Blue</item>
+        <item>Orange</item>
+        <item>Green</item>
+        <item>Pink</item>
+        <item>Yellow</item>
+        <item>Light blue</item>
+        <item>Purple</item>
+        <item>Red</item>
+    </string-array>
+
+    <!-- Lists of themes and extensions that others made -->
+    <string name="theme_catalog">Community themes</string>
+    <string name="theme_catalog_summary">Browse and install themes that others made</string>
+    <string name="theme_catalog_note">The list and the themes are loaded from GitHub when you open this screen. GitHub sees your IP address then, like every website. Nothing else is sent.</string>
+    <string name="extension_catalog">Browse extensions</string>
+    <string name="extension_catalog_summary">Functions, tools and modes that others made</string>
+    <string name="extension_catalog_note">The list and the extensions are loaded from GitHub when you open this screen. GitHub sees your IP address then, like every website. Nothing else is sent.</string>
+    <string name="catalog_popular">Popular</string>
+    <string name="catalog_new">New</string>
+    <string name="catalog_by_name">A–Z</string>
+    <string name="catalog_all">All</string>
+    <string name="catalog_dark">Dark</string>
+    <string name="catalog_light">Light</string>
+    <string name="catalog_loading">Loading…</string>
+    <string name="catalog_failed">The list could not be loaded</string>
+    <string name="catalog_failed_note">Check your internet connection.</string>
+    <string name="catalog_retry">Try again</string>
+    <string name="catalog_nothing">Nothing found</string>
+    <string name="catalog_more">Show more (%d)</string>
+    <string name="catalog_install">Install</string>
+    <string name="catalog_installing">Installing…</string>
+    <string name="catalog_update">Update</string>
+    <string name="catalog_use">Use</string>
+    <string name="catalog_open">Open</string>
+    <string name="catalog_install_failed">%s could not be loaded</string>
+    <string name="catalog_not_usable">%s has a mistake and was not added</string>
+    <string name="catalog_author">By %s</string>
+    <string name="catalog_version">Version %s</string>
+    <string name="catalog_license">License: %s</string>
+    <string name="catalog_added">Added on %s</string>
+    <string name="catalog_about">About</string>
+    <string name="catalog_address">Source</string>
+    <string name="catalog_address_note">The list comes from this address. You can use another one, for example your own copy of the repository. It has to contain the file index.json.</string>
+    <string name="catalog_address_hint">Address</string>
+    <string name="catalog_address_wrong">Enter an address that starts with https://</string>
+    <string name="catalog_address_default">Use the original source</string>
+    <plurals name="catalog_downloads">
+        <item quantity="one">%s download</item>
+        <item quantity="other">%s downloads</item>
+    </plurals>
+
+    <!-- Extensions -->
+    <string name="extensions">Extensions</string>
+    <string name="extensions_summary">Add functions, tools and modes</string>
+    <string name="extension_installed">Installed</string>
+    <string name="extension_none">No extensions yet</string>
+    <string name="extension_off">Off</string>
+    <string name="extension_more">Get more</string>
+    <string name="extension_import">Add from a file</string>
+    <string name="extension_import_summary">An extension that you got as a file, or made yourself</string>
+    <string name="extension_safety">Extensions contain only formulas, texts and numbers, no program code. They cannot read your files, use the internet or see what you calculate.</string>
+    <string name="extension_adds">Adds: %s</string>
+    <string name="extension_not_added">Extension not added</string>
+    <string name="extension_not_one">This file is not a yetCalc extension, or it is damaged.</string>
+    <string name="extension_too_new">This extension needs a newer version of yetCalc. %s</string>
+    <string name="extension_wrong">There is a mistake in this part of the file: %s</string>
+    <string name="extension_too_many">There are too many extensions. Delete one first.</string>
+    <string name="extension_use">Use this extension</string>
+    <string name="extension_value">Value</string>
+    <string name="extension_no_number">Enter a number</string>
+    <string name="extension_new_functions">New functions</string>
+    <string name="extension_new_constants">New constants</string>
+    <string name="extension_new_keys">New function keys</string>
+    <string name="extension_new_tools">New tools</string>
+    <string name="extension_new_modes">New modes</string>
+    <string name="extension_new_graphs">New graph examples</string>
+    <string name="extension_new_units">New units</string>
+    <plurals name="extension_functions">
+        <item quantity="one">%d function</item>
+        <item quantity="other">%d functions</item>
+    </plurals>
+    <plurals name="extension_constants">
+        <item quantity="one">%d constant</item>
+        <item quantity="other">%d constants</item>
+    </plurals>
+    <plurals name="extension_keys">
+        <item quantity="one">%d set of keys</item>
+        <item quantity="other">%d sets of keys</item>
+    </plurals>
+    <plurals name="extension_tools">
+        <item quantity="one">%d tool</item>
+        <item quantity="other">%d tools</item>
+    </plurals>
+    <plurals name="extension_modes">
+        <item quantity="one">%d mode</item>
+        <item quantity="other">%d modes</item>
+    </plurals>
+    <plurals name="extension_graphs">
+        <item quantity="one">%d graph</item>
+        <item quantity="other">%d graphs</item>
+    </plurals>
+    <plurals name="extension_units">
+        <item quantity="one">%d unit</item>
+        <item quantity="other">%d units</item>
+    </plurals>
+
+    <!-- Tools mode -->
+    <string name="tools_mode">Tools</string>
+    <string name="ask_hint">Jacket for $80, now 25% off</string>
+    <string name="ask_button">Make a tool from this sentence</string>
+    <string name="ask_thinking">Thinking…</string>
+    <string name="ask_thinking_note">The model is getting ready on this phone. This takes longer only the first time.</string>
+    <string name="ask_model_note">Made by the AI model on this phone. It can be wrong, so check the formula above.</string>
+    <string name="ask_model_instead">Ask the AI model instead</string>
+    <string name="ask_model_unknown">The AI model found no formula that uses all your numbers. Try other words.</string>
+
+    <!-- The campaign Keep Android Open, whose name stays in English -->
+    <string name="keep_open" translatable="false">Keep Android Open</string>
+    <string name="keep_open_support">We support</string>
+    <string name="keep_open_summary">Why it matters where your apps come from, and how you can help</string>
+    <string name="keep_open_what">What is happening?</string>
+    <string name="keep_open_what_text">Google wants the developers of all Android apps to register with it and to prove who they are. This started on September 30, 2026 with large app stores in Brazil, Indonesia, Singapore and Thailand. Google plans to extend it in 2027 to all apps on certified Android devices worldwide.\n\nApps of developers who did not register could then only be installed with a computer (adb), or after extra security steps. Google says that this protects people from scams and harmful apps.</string>
+    <string name="keep_open_why">Why does it matter?</string>
+    <string name="keep_open_why_text">Many free and open source apps, like yetCalc, are made in spare time and also shared outside of Google Play, for example on F-Droid. F-Droid calls the plan a threat to its existence.\n\nThe campaign Keep Android Open warns that one company would decide which apps can easily be installed on your own phone, and that developers would have to show an ID to that company just to share an app.</string>
+    <string name="keep_open_choice">Your device, your choice</string>
+    <string name="keep_open_choice_text">Think of a computer: one company makes it, and the system can come from another, like Windows or Linux. You install programs from a store or from a website. There may be a warning, but you decide.\n\nOn phones, the same thing is called sideloading, as if it was something strange. F-Droid says that putting software on your computer is simply called installing, whether it is in your pocket or on your desk. This freedom is also what made Android different from the iPhone.\n\nA store alone does not make apps safe: in September 2025, Google removed 224 malicious apps from Google Play, with more than 38 million downloads. Warnings are good. But you bought the phone, so the last word should be yours.</string>
+    <string name="keep_open_help">How can I help?</string>
+    <string name="keep_open_help_store">Use F-Droid, and tell others about it</string>
+    <string name="keep_open_help_sign">Sign the petition and share the open letter</string>
+    <string name="keep_open_help_write">Write to the consumer or competition authority of your country</string>
+    <string name="keep_open_more">Find out more</string>
+    <string name="keep_open_visit">Go to Keep Android Open</string>
+    <string name="keep_open_google">What Google says about it</string>
+
+    <!-- The optional language model that runs on the phone -->
+    <string name="model">AI model</string>
+    <string name="model_summary">Optional help with questions in Tools</string>
+    <string name="model_about">The Tools mode can answer many questions without AI. For the others, you can add a small AI model that writes a formula. The calculator then does the maths.</string>
+    <string name="model_note">The model runs on this phone. Your questions never leave it and are not used for training. Only downloading needs the internet: the model comes from huggingface.co, which sees your IP address then.</string>
+    <string name="model_yours">Your model</string>
+    <string name="model_choose">Choose a model</string>
+    <string name="model_details">%1$s, for phones with %2$d GB of memory or more</string>
+    <string name="model_ready">%s. Tap to delete.</string>
+    <string name="model_loading">%1$s of %2$s (%3$s)</string>
+    <string name="model_waiting">Waiting for a connection</string>
+    <string name="model_checking">Checking the model…</string>
+    <string name="model_cancel_note">Goes on in the background. Tap to cancel.</string>
+    <string name="model_cancel">Cancel the download?</string>
+    <string name="model_delete">Delete the model from this phone?</string>
+    <string name="model_import">Use my own file</string>
+    <string name="model_import_summary">A GGUF file of a small Llama, Qwen2 or Qwen3 model (Q4_K_M, Q4_0 or Q8_0)</string>
+    <string name="model_warning">This downloads %1$s. You need a good phone with at least %2$d GB of memory. On slow phones, an answer can take minutes. The phone can get warm, and the battery empties faster while the model is thinking. Small models make mistakes, so check the formula.</string>
+    <string name="model_weak">This phone has only %s GB of memory. The model may be very slow, or not work at all.</string>
+    <string name="model_source">Made by %1$s, licence: %2$s</string>
+    <string name="model_download_wifi">Download with Wi-Fi only</string>
+    <string name="model_download_any">Download with any connection</string>
+    <string name="model_no_space">There is not enough free space for this model.</string>
+    <string name="model_failed">The model could not be added. Check your connection and the free space, and try again.</string>
+    <string name="model_not_usable">yetCalc cannot use this model. The file is damaged, or of a kind that is not supported.</string>
+    <string name="model_no_memory">There is not enough free memory for this model. Try a smaller one.</string>
+
+    <string name="ask_related">These tools may fit. If not, you can ask the AI model.</string>
+    <string name="ask_ai">Ask AI</string>
+    <string name="ask_ai_about">For questions that no tool fits</string>
+    <string name="ask_ai_optional">Optional, with a model on your phone</string>
+    <string name="ask_ai_empty">Write your question first, then tap Ask AI again</string>
+    <string name="ask_unknown">I could not find a calculation in this sentence. Try other words, or pick a tool below.</string>
+    <string name="tool_all">All tools</string>
+    <string name="tool_found">Matching tools</string>
+    <string name="tool_show_all">Show all tools</string>
+    <string name="tool_mine">My tools</string>
+    <string name="tool_from_extensions">From extensions</string>
+    <string name="tool_templates">Templates</string>
+    <string name="tool_own">Make your own</string>
+    <string name="tool_own_about">From one or more formulas</string>
+    <string name="tool_own_name">My tool</string>
+    <string name="tool_save">Save</string>
+    <string name="tool_save_title">Save this tool</string>
+    <string name="tool_save_note">You find it under My tools and can use it again with other numbers.</string>
+    <string name="tool_options">Options of this tool</string>
+    <string name="tool_rename">Rename</string>
+    <string name="tool_edit">Change the formulas</string>
+    <string name="tool_copy_of">Copy of %s</string>
+    <string name="tool_deleted">%s was deleted</string>
+    <string name="tool_formula_note">Write one formula in each line, like: total = price*amount. Every name becomes a field, and later lines can use the results of earlier ones.</string>
+    <string name="tool_formulas">Formulas</string>
+    <string name="tool_formula_wrong">One of the formulas has a mistake</string>
+    <string name="tool_copied">Copied</string>
+    <string name="tool_impossible">Not possible</string>
+    <string name="tool_yes">Yes</string>
+    <string name="tool_no">No</string>
+
+    <!-- Names of the templates, their fields and results -->
+    <string name="tool_tip">Tip</string>
+    <string name="tool_tip_about">Bill with tip, alone or shared</string>
+    <string name="tool_split">Split a bill</string>
+    <string name="tool_split_about">The same share for everyone</string>
+    <string name="tool_discount">Discount</string>
+    <string name="tool_discount_about">What something costs in a sale</string>
+    <string name="tool_tax">Sales tax</string>
+    <string name="tool_tax_about">Price with tax</string>
+    <string name="tool_loan">Loan</string>
+    <string name="tool_loan_about">Monthly payment and interest</string>
+    <string name="tool_savings">Savings</string>
+    <string name="tool_savings_about">What regular saving gives you</string>
+    <string name="tool_percent">Percent of a number</string>
+    <string name="tool_percent_about">Like 15% of 80</string>
+    <string name="tool_share">What percent is it?</string>
+    <string name="tool_share_about">Like 30 out of 120</string>
+    <string name="tool_change">Percent change</string>
+    <string name="tool_change_about">From one number to another</string>
+    <string name="tool_three">Rule of three</string>
+    <string name="tool_three_about">If 3 cost 4.50, what do 7 cost?</string>
+    <string name="tool_margin">Profit and margin</string>
+    <string name="tool_margin_about">From cost and selling price</string>
+    <string name="tool_wage">Wage</string>
+    <string name="tool_wage_about">Hourly pay per month and year</string>
+    <string name="tool_fuel">Fuel for a trip</string>
+    <string name="tool_fuel_about">Costs and amount</string>
+    <string name="tool_travel">Travel time</string>
+    <string name="tool_travel_about">From distance and speed</string>
+    <string name="tool_bmi">BMI</string>
+    <string name="tool_bmi_about">Body mass index of adults</string>
+    <string name="tool_energy">Electricity costs</string>
+    <string name="tool_energy_about">What a device costs to run</string>
+    <string name="tool_recipe">Recipe</string>
+    <string name="tool_recipe_about">Amounts for more or fewer portions</string>
+    <string name="tool_bill">Bill</string>
+    <string name="tool_tip_rate">Tip</string>
+    <string name="tool_people">People</string>
+    <string name="tool_each">Per person</string>
+    <string name="tool_tip_amount">Tip in total</string>
+    <string name="tool_total">Total</string>
+    <string name="tool_amount">Amount</string>
+    <string name="tool_price">Price</string>
+    <string name="tool_discount_rate">Discount</string>
+    <string name="tool_new_price">New price</string>
+    <string name="tool_saved">You save</string>
+    <string name="tool_price_net">Price without tax</string>
+    <string name="tool_tax_rate">Tax rate</string>
+    <string name="tool_with_tax">Price with tax</string>
+    <string name="tool_tax_amount">Tax</string>
+    <string name="tool_interest_rate">Interest per year</string>
+    <string name="tool_years">Years</string>
+    <string name="tool_monthly">Each month</string>
+    <string name="tool_interest_total">Interest in total</string>
+    <string name="tool_start">Start amount</string>
+    <string name="tool_each_month">Added each month</string>
+    <string name="tool_saved_total">At the end</string>
+    <string name="tool_paid_in">Paid in</string>
+    <string name="tool_percentage">Percentage</string>
+    <string name="tool_of">Of</string>
+    <string name="tool_part">Part</string>
+    <string name="tool_result">Result</string>
+    <string name="tool_before">Before</string>
+    <string name="tool_after">After</string>
+    <string name="tool_change_result">Change</string>
+    <string name="tool_difference">Difference</string>
+    <string name="tool_quantity">Quantity</string>
+    <string name="tool_costs">Costs</string>
+    <string name="tool_new_quantity">New quantity</string>
+    <string name="tool_one">Price for one</string>
+    <string name="tool_cost">Cost</string>
+    <string name="tool_sale">Selling price</string>
+    <string name="tool_profit">Profit</string>
+    <string name="tool_margin_rate">Margin</string>
+    <string name="tool_markup">Markup</string>
+    <string name="tool_hourly">Per hour</string>
+    <string name="tool_hours_week">Hours per week</string>
+    <string name="tool_per_week">Per week</string>
+    <string name="tool_per_month">Per month</string>
+    <string name="tool_per_year">Per year</string>
+    <string name="tool_distance">Distance</string>
+    <string name="tool_consumption">Consumption</string>
+    <string name="tool_economy">Fuel economy</string>
+    <string name="tool_price_liter">Price per liter</string>
+    <string name="tool_price_gallon">Price per gallon</string>
+    <string name="tool_needed_fuel">Fuel</string>
+    <string name="tool_speed">Average speed</string>
+    <string name="tool_hours">Hours</string>
+    <string name="tool_minutes">and minutes</string>
+    <string name="tool_weight">Weight</string>
+    <string name="tool_height">Height</string>
+    <string name="tool_bmi_low">Normal weight from</string>
+    <string name="tool_bmi_high">Normal weight up to</string>
+    <string name="tool_power">Power</string>
+    <string name="tool_hours_day">Hours per day</string>
+    <string name="tool_price_kwh">Price per kWh</string>
+    <string name="tool_energy_year">Energy per year</string>
+    <string name="tool_portions_old">Portions in the recipe</string>
+    <string name="tool_portions_new">Portions you want</string>
+
+    <!-- What people write in sentences, with commas between the words. Translations should list the usual words of their language, not translate one by one. -->
+    <string name="ask_tip">tip, gratuity</string>
+    <string name="ask_split">split, divide, share the bill, each pay, per person, between</string>
+    <string name="ask_discount">off, discount, sale, reduced, reduction, coupon</string>
+    <string name="ask_tax">tax, vat, gst, sales tax</string>
+    <string name="ask_loan">loan, mortgage, borrow, credit, repay, installment</string>
+    <string name="ask_savings">save, saving, invest, deposit, compound interest, grow</string>
+    <string name="ask_percent">% of, percent of</string>
+    <string name="ask_share">what percent, what percentage, as a percentage, how many percent, out of</string>
+    <string name="ask_change">change, increase, decrease, went up, went down, grew, growth, rose, fell, dropped, from</string>
+    <string name="ask_three">cost, how much do, how much for, how much would, how much are, price of</string>
+    <string name="ask_margin">margin, markup, profit, sell for, sell it for, sold for, sold it for, selling price</string>
+    <string name="ask_wage">per hour, an hour, hourly, wage, salary, earn</string>
+    <string name="ask_fuel">fuel, gas, petrol, diesel, gasoline, trip cost, consumption</string>
+    <string name="ask_travel">how long, drive, travel, trip, arrive, driving</string>
+    <string name="ask_bmi">bmi, body mass, overweight, underweight, tall</string>
+    <string name="ask_energy">electricity, power bill, watt, kwh, energy</string>
+    <string name="ask_recipe">recipe, portions, servings, serves</string>
+    <string name="ask_hint_bill">bill, check, meal, dinner, lunch</string>
+    <string name="ask_hint_people">for, between, among, people, ways</string>
+    <string name="ask_hint_interest">interest, rate, at</string>
+    <string name="ask_hint_start">start, starting, have, invest</string>
+    <string name="ask_hint_monthly">month, monthly, each month, every month</string>
+    <string name="ask_hint_from">from, serves, for</string>
+    <string name="ask_hint_to">to, instead</string>
+    <string name="ask_hint_of">of, out of</string>
+    <string name="ask_hint_cost">cost, costs, buy, bought, for</string>
+    <string name="ask_hint_sale">sell, sold, selling, sale</string>
+    <string name="ask_unit_money">dollar, euro, pound sterling, bucks, usd, eur, gbp, cent</string>
+    <string name="ask_unit_percent">%, percent, per cent</string>
+    <string name="ask_unit_people">people, person, friend, guest, way, adult, portion, serving, of us</string>
+    <string name="ask_unit_year">year, yr, yrs</string>
+    <string name="ask_unit_month">month</string>
+    <string name="ask_unit_week">week</string>
+    <string name="ask_unit_day">day</string>
+    <string name="ask_unit_hour">hour, hr, hrs, h</string>
+    <string name="ask_unit_minute">minute, min, mins</string>
+    <string name="ask_unit_km">kilometer, kilometre, km</string>
+    <string name="ask_unit_mile">mile, mi</string>
+    <string name="ask_unit_meter">meter, metre, m</string>
+    <string name="ask_unit_cm">centimeter, centimetre, cm</string>
+    <string name="ask_unit_foot">foot, feet, ft</string>
+    <string name="ask_unit_inch">inch, inches, in</string>
+    <string name="ask_unit_kg">kilogram, kilo, kg</string>
+    <string name="ask_unit_gram">gram, g</string>
+    <string name="ask_unit_lb">pound, lb, lbs</string>
+    <string name="ask_unit_ounce">ounce, oz</string>
+    <string name="ask_unit_liter">liter, litre, l</string>
+    <string name="ask_unit_gallon">gallon, gal</string>
+    <string name="ask_unit_kmh">kilometers per hour, km/h, kmh, kph</string>
+    <string name="ask_unit_mph">miles per hour, mph</string>
+    <string name="ask_unit_l100">l/100 km, l/100km, liters per 100 km, litres per 100 km</string>
+    <string name="ask_unit_mpg">miles per gallon, mpg</string>
+    <string name="ask_unit_watt">watt, w</string>
+    <string name="ask_unit_kilowatt">kilowatt, kw</string>
+    <string name="ask_unit_kwh">kilowatt hour, kwh</string>
+    <!-- Words for numbers. Words with * multiply the number before them. -->
+    <string name="ask_numbers">one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9, ten=10, eleven=11, twelve=12, half=0.5, *thousand=1000, *million=1000000, *billion=1000000000, *dozen=12</string>
+    <!-- Words of a calculation and what they mean. Words that mean nothing are left out. -->
+    <string name="ask_math">what is=, what\'s=, how much is=, how many is=, calculate=, compute=, the=, plus=+, added to=+, and=+, minus=-, less=-, times=*, multiplied by=*, x=*, divided by=/, over=/, squared=^2, cubed=^3, to the power of=^, square root of=√, percent of=%*, % of=%*, percent=%, equals=</string>
 </resources>
