@@ -16,6 +16,22 @@
         <item>Rounding up the usual digits…</item>
     </string-array>
 
+    <!-- Shown while the list of extensions is loaded -->
+    <string-array name="loading_extensions_lines">
+        <item>Looking for missing pieces…</item>
+        <item>Carrying more functions…</item>
+        <item>Checking who brought new formulas…</item>
+        <item>Adding things up…</item>
+    </string-array>
+
+    <!-- Shown while the list of themes is loaded -->
+    <string-array name="loading_themes_lines">
+        <item>Mixing the colors…</item>
+        <item>Washing the brushes…</item>
+        <item>Waiting for the paint to dry…</item>
+        <item>Choosing a good shade…</item>
+    </string-array>
+
     <string-array name="date_array">
         <item>YYYY-MM-DD</item>
         <item>DD-MM-YYYY</item>

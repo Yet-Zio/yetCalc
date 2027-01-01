@@ -2,6 +2,48 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2027-01-01: Live result after changing modes, animations in the catalogues
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The calculator calculates an unfinished expression again when it is opened from the list of modes. Before, only the expression came back. After a
+  rotation, the solutions of an equation can be opened again (`onPostCreate` in `CalculatorActivity`).
+- While the lists of themes and extensions load, the small calculator of the AI model is shown with icons or paint around it (`LoadingRow`, `ThinkingView.around`).
+- The button of an entry fills with waves while it is installed and ends with a check mark (`InstallingView`). Only the button is drawn again, not the list.
+- Leaving the screen during an installation no longer leaves the entry marked as installing.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator with a slow network, without a network, with animations turned off, and in dark and light themes.
+
+**Notes**
+
+- The files are very small, so installing is shown for at least 0.9 seconds, and the end for 0.75. Without animations there is no waiting.
+
+## 2027-01-01: Version 2.2.1, complete lists in the calculator
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- On some phones the list of function modes only showed the current one. Android filters such lists by the text in the box when that text is set again,
+  which `setSingleLine()` in `fitModeName` can do. That call is gone, and `ChoiceAdapter` never filters. All lists of this kind use it.
+- The calculator applies settings and extensions that were changed from another mode while it was still open. It compares the settings when it comes back
+  (`settingsOnPause` in `CalculatorActivity`), instead of waiting for the result of its own settings button.
+- Version code 27, version name 2.2.1 and changelog. The code name stays.
+
+**Checks**
+
+- Unit tests, debug and release builds, and the lists on an Android 15 emulator: first start, both orientations and after the settings.
+- An extension turned off and on and a setting changed from Graphing, with the calculator open behind it.
+- The problem did not appear on the emulator by itself. With the text set again on purpose, the old list had one entry and the new one all of them.
+
+**Notes**
+
+- `ResultLoaderTest` depends on time and can fail while the computer is very busy.
+
 ## 2027-01-01: Order of the help
 
 **Model:** Claude Opus 5.6

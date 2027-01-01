@@ -4,14 +4,13 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.TextView
 import yetzio.yetcalc.R
 import yetzio.yetcalc.utils.getThemeColor
 
 class ModeSelectAdapter(context: Context, private val items: List<Pair<String, Int>>) :
-    ArrayAdapter<Pair<String, Int>>(context, R.layout.list_item, items){
+    ChoiceAdapter<Pair<String, Int>>(context, R.layout.list_item, items){
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.list_item, parent, false)
@@ -30,4 +29,4 @@ class ModeSelectAdapter(context: Context, private val items: List<Pair<String, I
     override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
         return super.getDropDownView(position, convertView, parent)
     }
-}
+}

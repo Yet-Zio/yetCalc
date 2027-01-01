@@ -54,11 +54,26 @@
             android:textColor="?attr/textResultColor"
             android:textSize="14sp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/catalogButton"
-            style="@style/CatalogButton"
+        <RelativeLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="end" />
+            android:layout_gravity="end">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/catalogButton"
+                style="@style/CatalogButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <yetzio.yetcalc.widget.InstallingView
+                android:id="@+id/catalogInstalling"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_alignStart="@id/catalogButton"
+                android:layout_alignTop="@id/catalogButton"
+                android:layout_alignEnd="@id/catalogButton"
+                android:layout_alignBottom="@id/catalogButton"
+                android:visibility="gone" />
+        </RelativeLayout>
     </LinearLayout>
 </LinearLayout>

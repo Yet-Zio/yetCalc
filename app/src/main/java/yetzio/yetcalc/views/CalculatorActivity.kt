@@ -12,7 +12,7 @@ import android.text.TextPaint
 import android.text.style.StyleSpan
 import android.util.TypedValue
 import android.view.View
-import android.widget.ArrayAdapter
+import yetzio.yetcalc.adapters.ChoiceAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -67,7 +67,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var settingsButton: MaterialButton
 
     private lateinit var histLauncher: ActivityResultLauncher<Intent>
-    private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
+    private var settingsOnPause: Map<String, *>? = null
 
     private lateinit var textexpression: CalcText
     private lateinit var textres: MaterialTextView
@@ -317,25 +317,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             }
         }
 
-        settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
-            val newFontPref = preferences.getBoolean(SharedPrefs.SYSFONTCALCKEY, false)
-            if(newFontPref){
-                textexpression.typeface = Typeface.DEFAULT
-            }
-            else{
-                val customFont = ResourcesCompat.getFont(this, R.font.nunitosans)
-                textexpression.typeface = customFont
-            }
-            setupDisplay(textexpression, textres)
-
-            mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
-            initCalculationPrefs()
-            setupCalcModeSelector()
-
-            if(textexpression.text!!.isNotEmpty())
-                evaluate_expr()
-        }
-
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val setIntent = Intent(Intent.ACTION_MAIN)
@@ -355,6 +336,32 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             putBoolean(SharedPrefs.CALCEXPRISRESULT, expression == mviewModel.lastResult)
             putString(SharedPrefs.CALCANGLEMODE, mviewModel.angleMode.name)
         }
+        settingsOnPause = preferences.all
+    }
+
+    // Settings and extensions can also be changed from another mode, while this screen waits behind it
+    override fun onResume() {
+        super.onResume()
+        if(settingsOnPause != null && settingsOnPause != preferences.all) applySettings()
+    }
+
+    private fun applySettings(){
+        val newFontPref = preferences.getBoolean(SharedPrefs.SYSFONTCALCKEY, false)
+        if(newFontPref){
+            textexpression.typeface = Typeface.DEFAULT
+        }
+        else{
+            val customFont = ResourcesCompat.getFont(this, R.font.nunitosans)
+            textexpression.typeface = customFont
+        }
+        setupDisplay(textexpression, textres)
+
+        mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
+        initCalculationPrefs()
+        setupCalcModeSelector()
+
+        if(textexpression.text!!.isNotEmpty())
+            evaluate_expr()
     }
 
     // Every mode switch creates a new activity, so the expression has to be brought back
@@ -401,6 +408,16 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     }
 
+    // Only the texts are brought back, not what was calculated from them
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        val expression = textexpression.text.toString()
+        if(expression.isEmpty() || expression == mviewModel.lastResult) return
+
+        if(savedInstanceState == null) evaluate_expr()
+        else resultLoader.load(expression){ solutions = it as? CalcResult.Solutions }
+    }
+
     private fun setAngleButtonsFirstMode(){
         anglebt.setText(AngleMode.RADIAN.str)
         angleconvbt.setText(getString(R.string.radconvtext))
@@ -428,7 +445,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         val varTV = (varSelector.editText as? AutoCompleteTextView)
 
-        val varadapter = ArrayAdapter(this, R.layout.list_item_alt, variable_charlist)
+        val varadapter = ChoiceAdapter(this, R.layout.list_item_alt, variable_charlist)
         varTV?.setAdapter(varadapter)
 
         varTV?.setOnItemClickListener { parent, view, position, id ->
@@ -454,7 +471,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         // The list says what each mode is for, there is no space for that in the closed box
         val titles = keyModes.map { "${it.name}  ${it.title ?: getString(it.titleId)}" }
-        calcModeTV?.setAdapter(ArrayAdapter(this, R.layout.list_item_alt, titles))
+        calcModeTV?.setAdapter(ChoiceAdapter(this, R.layout.list_item_alt, titles))
         calcModeTV?.dropDownWidth = (280 * resources.displayMetrics.density).toInt()
 
         calcModeTV?.setOnItemClickListener { _, _, position, _ ->
@@ -470,7 +487,9 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     // Small phones have little space next to the arrow, and names like 10TH must not break
     private fun fitModeName(name: TextView){
-        name.setSingleLine()
+        // Not setSingleLine(), which sets the text again
+        name.maxLines = 1
+        name.setHorizontallyScrolling(true)
         val size = name.textSize
         name.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             val space = name.width - name.compoundPaddingLeft - name.compoundPaddingRight
@@ -776,7 +795,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             }
             R.id.settingsButton -> {
                 val settingsIntent = Intent(this, SettingsActivity::class.java)
-                settingsLauncher.launch(settingsIntent)
+                startActivity(settingsIntent)
             }
             R.id.leftbracbutton -> {
                 addExpression(getString(R.string.leftbracket))

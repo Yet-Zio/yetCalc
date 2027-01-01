@@ -75,6 +75,8 @@ We’d love your help translating **yetCalc** into more languages!
 - [Community themes and extensions](#community-themes-and-extensions), installed with one tap
 - Optional AI model for questions in Tools, which runs only on your phone
 
+2.2.1 fixes the lists of function modes and variables, which showed only one entry on some phones.
+
 ## Requirements
 
 - Android 9.0 or above.
@@ -180,7 +182,7 @@ Releases on GitHub and F-Droid are signed with the same key. You can check a dow
 build tools, or with an app like [AppVerifier](https://github.com/soupslurpr/AppVerifier):
 
 ```
-apksigner verify --print-certs yetCalc-v2.2.0.apk
+apksigner verify --print-certs yetCalc-v2.2.1.apk
 ```
 
 - Package name: `yetzio.yetcalc`

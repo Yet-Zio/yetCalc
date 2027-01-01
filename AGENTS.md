@@ -63,6 +63,7 @@ Nothing is pinned.
   calculates with ordinary numbers and is only for graphs and searches. Long loops have to notice that their thread is interrupted.
 - **Keys get their fill from `layout_keyRole`** (number, operator or equals), which the key styles set. `KeypadLayout` computes the shades from the
   theme, so do not set key backgrounds in layouts.
+- **Lists that open from a box use `ChoiceAdapter`**, not `ArrayAdapter`, which Android filters down to the current choice.
 - **Settings screens are drawn as cards by `SettingsCards`.** Custom preference layouts need their own padding and no background.
 - **Do not give calculator keys fixed sizes.** `KeypadLayout` sizes them for every screen. Check a small phone, a large system font and
   a tablet after layout changes.

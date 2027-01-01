@@ -1,0 +1,8 @@
+Version 2.2.1 fixes problems of 2.2.0:
+
+- The lists of function modes and variables in the calculator show all their entries again. Some phones only listed the current one.
+- The calculator notices extensions and settings that you change from another mode.
+- Results are still there after changing modes.
+- New animations for loading and installing themes and extensions.
+
+New in 2.2.0: graphing, equations, tools, community themes, extensions, an optional AI model and a new calculation engine.

@@ -4,7 +4,9 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -13,6 +15,7 @@ import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.ViewModel
@@ -29,6 +32,7 @@ import java.io.IOException
 import java.text.NumberFormat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import yetzio.yetcalc.R
@@ -53,6 +57,7 @@ import yetzio.yetcalc.extension.search
 import yetzio.yetcalc.extension.webAddress
 import yetzio.yetcalc.utils.getThemeColor
 import yetzio.yetcalc.views.SettingsActivity
+import yetzio.yetcalc.widget.InstallingView
 import yetzio.yetcalc.widget.ThemePicture
 import yetzio.yetcalc.widget.applyTheme
 
@@ -85,11 +90,15 @@ abstract class CatalogFragment(
     /** The size of the picture in the list, and its height on the page of an entry, in dp. */
     protected open val pictureSize = Triple(60, 84, 200)
     protected open val hasBrightness = false
+    /** What circles the small calculator while the list is loaded, and what it says. */
+    protected abstract val loadingPictures: List<Drawable>
+    protected abstract val loadingLines: Int
 
     private lateinit var state: CatalogState
     private lateinit var list: PreferenceCategory
     private var loading: Job? = null
-    private val installing = HashSet<String>()
+    private val installing = HashMap<String, Installing>()
+    private val rows = HashMap<String, CatalogRow>()
 
     private val address get() = requireContext().getDefSharedPrefs().getString(addressKey, null)?.let(::webAddress) ?: defaultAddress
 
@@ -102,6 +111,8 @@ abstract class CatalogFragment(
         screen.addPreference(FilterRow(context, state, hasBrightness) { state.shown = PAGE; showEntries() })
         list = PreferenceCategory(context)
         screen.addPreference(list)
+        // Rows that are added later fade in, and then a fast answer would leave nothing to see
+        if (needsLoading) showLoading()
         val about = PreferenceCategory(context).apply { setTitle(R.string.catalog_about) }
         screen.addPreference(about)
         about.addPreference(textRow(getString(note)))
@@ -115,7 +126,7 @@ abstract class CatalogFragment(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         (activity as? SettingsActivity)?.setTitle(getString(title))
-        if (state.catalog == null || state.address != address) load() else showEntries()
+        if (needsLoading) load() else showEntries()
     }
 
     private fun textRow(text: String) = Preference(preferenceManager.context).apply {
@@ -126,11 +137,18 @@ abstract class CatalogFragment(
         title = text
     }
 
+    private val needsLoading get() = state.catalog == null || state.address != address
+
+    private fun showLoading() {
+        if (list.preferenceCount == 1 && list.getPreference(0) is LoadingRow) return
+        list.removeAll()
+        list.addPreference(LoadingRow(preferenceManager.context, loadingPictures, resources.getStringArray(loadingLines).random()))
+    }
+
     private fun load() {
         val address = address
         loading?.cancel()
-        list.removeAll()
-        list.addPreference(textRow(getString(R.string.catalog_loading)))
+        showLoading()
         loading = viewLifecycleOwner.lifecycleScope.launch {
             val catalog = withContext(Dispatchers.IO) {
                 try {
@@ -156,6 +174,7 @@ abstract class CatalogFragment(
         val catalog = state.catalog ?: return
         val found = catalog.entries.search(state.words, state.order).filter { state.isDark == null || !hasBrightness || it.theme?.isDark == state.isDark }
         list.removeAll()
+        rows.clear()
         if (found.isEmpty()) list.addPreference(textRow(getString(R.string.catalog_nothing)))
         for (entry in found.take(state.shown)) list.addPreference(row(entry))
         if (found.size > state.shown) list.addPreference(textRow(getString(R.string.catalog_more, found.size - state.shown)).apply {
@@ -170,11 +189,21 @@ abstract class CatalogFragment(
         description = entry.description
         icon = picture(entry)
         iconSize = pictureSize.first to pictureSize.second
-        val action = action(entry)
-        button = getString(if (entry.id in installing) R.string.catalog_installing else action.label)
-        isButtonEnabled = entry.id !in installing && action != Action.IN_USE
+        showButton(entry)
         onButton = { act(entry) }
         setOnPreferenceClickListener { showDetails(entry); true }
+        rows[entry.id] = this
+    }
+
+    private fun CatalogRow.showButton(entry: CatalogEntry) {
+        val now = installing[entry.id]
+        // The button keeps its text and its size behind the picture until everything is done
+        if (now == null || button.isEmpty()) {
+            val action = action(entry)
+            button = getString(action.label)
+            isButtonEnabled = action != Action.IN_USE
+        }
+        showInstalling(now)
     }
 
     private fun downloads(entry: CatalogEntry) =
@@ -191,30 +220,49 @@ abstract class CatalogFragment(
     private fun download(entry: CatalogEntry) {
         val catalog = state.catalog ?: return
         val address = state.address
-        if (!installing.add(entry.id)) return
-        showEntries()
+        if (entry.id in installing) return
+        val start = SystemClock.uptimeMillis()
+        installing[entry.id] = Installing(start)
+        rows[entry.id]?.showButton(entry)
         viewLifecycleOwner.lifecycleScope.launch {
-            val content = withContext(Dispatchers.IO) {
-                try {
-                    CatalogLoader.file(address, catalog, entry)
-                } catch (_: IOException) {
-                    null
-                }
+            try {
+                finish(entry, catalog, address, start)
+            } finally {
+                // Also when the screen is left before the end
+                installing -= entry.id
             }
-            installing -= entry.id
-            val message = when (content) {
-                null -> getString(R.string.catalog_install_failed, entry.name)
-                else -> try {
-                    install(entry, content)
-                } catch (_: ThemeFileException) {
-                    getString(R.string.catalog_not_usable, entry.name)
-                } catch (e: ExtensionException) {
-                    getString(if (e.reason == ExtensionException.Reason.TOO_NEW) R.string.extension_too_new else R.string.catalog_not_usable, entry.name)
-                }
-            }
-            Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
-            showEntries()
+            rows[entry.id]?.showButton(entry)
         }
+    }
+
+    private suspend fun finish(entry: CatalogEntry, catalog: Catalog, address: String, start: Long) {
+        val content = withContext(Dispatchers.IO) {
+            try {
+                CatalogLoader.file(address, catalog, entry)
+            } catch (_: IOException) {
+                null
+            }
+        }
+        var isDone = false
+        val message = when (content) {
+            null -> getString(R.string.catalog_install_failed, entry.name)
+            else -> try {
+                install(entry, content).also { isDone = true }
+            } catch (_: ThemeFileException) {
+                getString(R.string.catalog_not_usable, entry.name)
+            } catch (e: ExtensionException) {
+                getString(if (e.reason == ExtensionException.Reason.TOO_NEW) R.string.extension_too_new else R.string.catalog_not_usable, entry.name)
+            }
+        }
+        if (isDone) {
+            // The files are so small that nobody would see anything otherwise
+            delay(start + InstallingView.minimum - SystemClock.uptimeMillis())
+            val now = Installing(start, SystemClock.uptimeMillis())
+            installing[entry.id] = now
+            rows[entry.id]?.showInstalling(now)
+            delay(InstallingView.ending)
+        }
+        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
     }
 
     private fun showDetails(entry: CatalogEntry) {
@@ -279,6 +327,11 @@ class ThemeCatalogFragment : CatalogFragment(
     SharedPrefs.THEME_CATALOG, "https://raw.githubusercontent.com/Yet-Zio/yetCalc-themes/main/", R.string.theme_catalog, R.string.theme_catalog_note
 ) {
     override val hasBrightness = true
+    override val loadingLines = R.array.loading_themes_lines
+    // Paint in the colors of a rainbow, the same in every theme
+    override val loadingPictures get() = listOf(0xFFE57373, 0xFFFFB74D, 0xFFFFD54F, 0xFF81C784, 0xFF64B5F6, 0xFFBA68C8).map { color ->
+        GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color.toInt()) }
+    }
 
     override fun picture(entry: CatalogEntry) = entry.theme?.let { ThemePicture(resources.displayMetrics.density, it) }
 
@@ -318,8 +371,12 @@ class ExtensionCatalogFragment : CatalogFragment(
     SharedPrefs.EXTENSION_CATALOG, "https://raw.githubusercontent.com/Yet-Zio/yetCalc-extensions/main/", R.string.extension_catalog, R.string.extension_catalog_note
 ) {
     override val pictureSize = Triple(32, 32, 48)
+    override val loadingLines = R.array.loading_extensions_lines
+    override val loadingPictures get() = listOf("extension", "atom", "shapes", "electronics", "fitness", "music").map(::icon)
 
-    override fun picture(entry: CatalogEntry): Drawable = ContextCompat.getDrawable(requireContext(), extensionIcon(entry.icon))!!.mutate()
+    override fun picture(entry: CatalogEntry): Drawable = icon(entry.icon)
+
+    private fun icon(name: String): Drawable = ContextCompat.getDrawable(requireContext(), extensionIcon(name))!!.mutate()
         .apply { setTint(requireContext().getThemeColor(R.attr.calcTextDefaultColor)) }
 
     override fun action(entry: CatalogEntry): Action {
@@ -337,6 +394,9 @@ class ExtensionCatalogFragment : CatalogFragment(
     override fun open(entry: CatalogEntry) = parentFragmentManager.openSettings(ExtensionFragment.of(entry.id))
 }
 
+/** When installing started, and when it was done. */
+class Installing(val start: Long, val end: Long? = null)
+
 /** An entry with its picture, a short description and a button. */
 class CatalogRow(context: Context) : Preference(context) {
     var description = ""
@@ -344,6 +404,8 @@ class CatalogRow(context: Context) : Preference(context) {
     var isButtonEnabled = true
     var onButton: () -> Unit = {}
     var iconSize = 60 to 84
+    private var installing: Installing? = null
+    private var root: View? = null
 
     init {
         isPersistent = false
@@ -363,11 +425,31 @@ class CatalogRow(context: Context) : Preference(context) {
             text = description
             isVisible = description.isNotEmpty()
         }
-        (holder.findViewById(R.id.catalogButton) as MaterialButton).apply {
+        root = holder.itemView.apply { setTag(R.id.catalogButton, this@CatalogRow) }
+        drawButton()
+    }
+
+    /** Changes only the button, because drawing the list again would flash. */
+    fun showInstalling(now: Installing?) {
+        installing = now
+        drawButton()
+    }
+
+    private fun drawButton() {
+        // Views are used again for other rows
+        val view = root?.takeIf { it.getTag(R.id.catalogButton) === this } ?: return
+        val now = installing
+        val buttonView = view.findViewById<MaterialButton>(R.id.catalogButton).apply {
             text = button
             isEnabled = isButtonEnabled
+            isInvisible = now != null
             contentDescription = "$button, $title"
             setOnClickListener { onButton() }
+        }
+        view.findViewById<InstallingView>(R.id.catalogInstalling).apply {
+            isVisible = now != null
+            contentDescription = "${context.getString(R.string.catalog_installing)}, $title"
+            if (now != null) show(now.start, now.end, buttonView.insetTop)
         }
     }
 }
