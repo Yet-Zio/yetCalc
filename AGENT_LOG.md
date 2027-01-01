@@ -2,6 +2,24 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2027-01-02: Nano (XNO) in the currency converter
+
+**Model:** Claude Opus 5.5
+
+**Changes**
+
+- Added `XNO` (Nano) to `currencies_one`. The rate source (fawazahmed0 exchange-api) already serves `xno`, but the list did not offer it.
+- It is at the end of the array rather than in alphabetical order, because `getUnitsList` fills a shorter translated array from the end of the English one. Translations that have not added it yet still show it.
+
+**Checks**
+
+- `strings.xml` parses. The live `usd.json` of the first API URL contains `xno`, and the list now holds every code that file offers except EURC, MBX, ORDI, PI, POL, XCG and ZWG.
+- No Gradle build or emulator run was done.
+
+**Notes**
+
+- Codes that are newly offered by the API can be appended the same way.
+
 ## 2027-01-01: Live result after changing modes, animations in the catalogues
 
 **Model:** Claude Opus 5.6
