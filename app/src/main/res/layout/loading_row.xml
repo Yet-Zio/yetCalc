@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="28dp">
+
+    <yetzio.yetcalc.widget.ThinkingView
+        android:id="@+id/loadingPicture"
+        android:layout_width="168dp"
+        android:layout_height="168dp"
+        android:contentDescription="@string/catalog_loading" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/loadingLine"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/nunitosans"
+        android:gravity="center"
+        android:textColor="?attr/textExpressionColor"
+        android:textSize="17sp" />
+</LinearLayout>

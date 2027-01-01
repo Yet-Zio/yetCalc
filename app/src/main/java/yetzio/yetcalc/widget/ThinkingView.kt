@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.drawable.Drawable
 import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.View
@@ -20,6 +21,7 @@ private const val TURN = 2 * PI.toFloat()
 private const val WAVES = 14
 // The language model needs the processor more than the picture does
 private const val FRAME_TIME = 40L
+private const val AROUND_SIZE = 12f
 
 /** A small calculator that thinks, with signs around it, in a ring of waves that shows the progress. */
 class ThinkingView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
@@ -33,6 +35,11 @@ class ThinkingView @JvmOverloads constructor(context: Context, attrs: AttributeS
     /** The calculator is happy once it knows what to write. */
     var isWriting = false
         set(value) { field = value; invalidate() }
+
+    /** Pictures that circle the calculator instead of the signs. */
+    var around: List<Drawable> = emptyList()
+    /** How long one picture of the animation stays, in milliseconds. */
+    var frameTime = FRAME_TIME
 
     private val isMoving = ValueAnimator.areAnimatorsEnabled()
     private val start = SystemClock.uptimeMillis()
@@ -66,10 +73,10 @@ class ThinkingView @JvmOverloads constructor(context: Context, attrs: AttributeS
         canvas.translate(width / 2f, height / 2f)
         canvas.scale(unit, unit)
         drawRing(canvas, time)
-        drawSigns(canvas, time)
+        if (around.isEmpty()) drawSigns(canvas, time) else drawAround(canvas, time)
         drawCalculator(canvas, time)
         canvas.restore()
-        if (isMoving && isShown) postInvalidateDelayed(FRAME_TIME)
+        if (isMoving && isShown) postInvalidateDelayed(frameTime)
     }
 
     private fun drawRing(canvas: Canvas, time: Float) {
@@ -117,6 +124,21 @@ class ThinkingView @JvmOverloads constructor(context: Context, attrs: AttributeS
             text.color = faded(if (i % 2 == 0) accent else signColor, 0.75f + 0.25f * beat)
             val radius = 33.5f + 1.5f * beat
             canvas.drawText(sign, radius * cos(angle), radius * sin(angle) - (text.ascent() + text.descent()) / 2, text)
+        }
+    }
+
+    private fun drawAround(canvas: Canvas, time: Float) {
+        for ((i, picture) in around.withIndex()) {
+            val angle = TURN * i / around.size + time * 0.7f
+            val beat = sin(time * 2.2f + i * 1.7f)
+            canvas.save()
+            canvas.translate(33f * cos(angle), 33f * sin(angle))
+            // Drawables have whole numbers as bounds, so they are drawn large and made smaller
+            val scale = (AROUND_SIZE + 1.5f * beat) / 100
+            canvas.scale(scale, scale)
+            picture.setBounds(-50, -50, 50, 50)
+            picture.draw(canvas)
+            canvas.restore()
         }
     }
 

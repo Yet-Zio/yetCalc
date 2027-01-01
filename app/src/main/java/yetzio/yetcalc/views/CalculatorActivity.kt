@@ -408,6 +408,16 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     }
 
+    // Only the texts are brought back, not what was calculated from them
+    override fun onPostCreate(savedInstanceState: Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        val expression = textexpression.text.toString()
+        if(expression.isEmpty() || expression == mviewModel.lastResult) return
+
+        if(savedInstanceState == null) evaluate_expr()
+        else resultLoader.load(expression){ solutions = it as? CalcResult.Solutions }
+    }
+
     private fun setAngleButtonsFirstMode(){
         anglebt.setText(AngleMode.RADIAN.str)
         angleconvbt.setText(getString(R.string.radconvtext))

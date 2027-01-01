@@ -2,6 +2,26 @@
 
 Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENTS.md) for what may be recorded here.
 
+## 2027-01-01: Live result after changing modes, animations in the catalogues
+
+**Model:** Claude Opus 5.6
+
+**Changes**
+
+- The calculator calculates an unfinished expression again when it is opened from the list of modes. Before, only the expression came back. After a
+  rotation, the solutions of an equation can be opened again (`onPostCreate` in `CalculatorActivity`).
+- While the lists of themes and extensions load, the small calculator of the AI model is shown with icons or paint around it (`LoadingRow`, `ThinkingView.around`).
+- The button of an entry fills with waves while it is installed and ends with a check mark (`InstallingView`). Only the button is drawn again, not the list.
+- Leaving the screen during an installation no longer leaves the entry marked as installing.
+
+**Checks**
+
+- Unit tests, debug and release builds, and an Android 15 emulator with a slow network, without a network, with animations turned off, and in dark and light themes.
+
+**Notes**
+
+- The files are very small, so installing is shown for at least 0.9 seconds, and the end for 0.75. Without animations there is no waiting.
+
 ## 2027-01-01: Version 2.2.1, complete lists in the calculator
 
 **Model:** Claude Opus 5.6
