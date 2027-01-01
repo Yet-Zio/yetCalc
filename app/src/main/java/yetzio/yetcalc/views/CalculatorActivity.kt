@@ -67,7 +67,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var settingsButton: MaterialButton
 
     private lateinit var histLauncher: ActivityResultLauncher<Intent>
-    private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
+    private var settingsOnPause: Map<String, *>? = null
 
     private lateinit var textexpression: CalcText
     private lateinit var textres: MaterialTextView
@@ -317,25 +317,6 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             }
         }
 
-        settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
-            val newFontPref = preferences.getBoolean(SharedPrefs.SYSFONTCALCKEY, false)
-            if(newFontPref){
-                textexpression.typeface = Typeface.DEFAULT
-            }
-            else{
-                val customFont = ResourcesCompat.getFont(this, R.font.nunitosans)
-                textexpression.typeface = customFont
-            }
-            setupDisplay(textexpression, textres)
-
-            mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
-            initCalculationPrefs()
-            setupCalcModeSelector()
-
-            if(textexpression.text!!.isNotEmpty())
-                evaluate_expr()
-        }
-
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val setIntent = Intent(Intent.ACTION_MAIN)
@@ -355,6 +336,32 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             putBoolean(SharedPrefs.CALCEXPRISRESULT, expression == mviewModel.lastResult)
             putString(SharedPrefs.CALCANGLEMODE, mviewModel.angleMode.name)
         }
+        settingsOnPause = preferences.all
+    }
+
+    // Settings and extensions can also be changed from another mode, while this screen waits behind it
+    override fun onResume() {
+        super.onResume()
+        if(settingsOnPause != null && settingsOnPause != preferences.all) applySettings()
+    }
+
+    private fun applySettings(){
+        val newFontPref = preferences.getBoolean(SharedPrefs.SYSFONTCALCKEY, false)
+        if(newFontPref){
+            textexpression.typeface = Typeface.DEFAULT
+        }
+        else{
+            val customFont = ResourcesCompat.getFont(this, R.font.nunitosans)
+            textexpression.typeface = customFont
+        }
+        setupDisplay(textexpression, textres)
+
+        mviewModel.hapticPref = preferences.getBoolean(SharedPrefs.HAPTICKEY, true)
+        initCalculationPrefs()
+        setupCalcModeSelector()
+
+        if(textexpression.text!!.isNotEmpty())
+            evaluate_expr()
     }
 
     // Every mode switch creates a new activity, so the expression has to be brought back
@@ -778,7 +785,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
             }
             R.id.settingsButton -> {
                 val settingsIntent = Intent(this, SettingsActivity::class.java)
-                settingsLauncher.launch(settingsIntent)
+                startActivity(settingsIntent)
             }
             R.id.leftbracbutton -> {
                 addExpression(getString(R.string.leftbracket))

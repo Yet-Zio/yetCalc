@@ -10,11 +10,14 @@ Short record of changes made with AI agents, newest first. See [AGENTS.md](AGENT
 
 - On some phones the list of function modes only showed the current one. Android filters such lists by the text in the box when that text is set again,
   which `setSingleLine()` in `fitModeName` can do. That call is gone, and `ChoiceAdapter` never filters. All lists of this kind use it.
+- The calculator applies settings and extensions that were changed from another mode while it was still open. It compares the settings when it comes back
+  (`settingsOnPause` in `CalculatorActivity`), instead of waiting for the result of its own settings button.
 - Version code 27, version name 2.2.1 and changelog. The code name stays.
 
 **Checks**
 
 - Unit tests, debug and release builds, and the lists on an Android 15 emulator: first start, both orientations and after the settings.
+- An extension turned off and on and a setting changed from Graphing, with the calculator open behind it.
 - The problem did not appear on the emulator by itself. With the text set again on purpose, the old list had one entry and the new one all of them.
 
 **Notes**
