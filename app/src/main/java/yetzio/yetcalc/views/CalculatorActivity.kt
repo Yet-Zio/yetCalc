@@ -12,7 +12,7 @@ import android.text.TextPaint
 import android.text.style.StyleSpan
 import android.util.TypedValue
 import android.view.View
-import android.widget.ArrayAdapter
+import yetzio.yetcalc.adapters.ChoiceAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -428,7 +428,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         val varTV = (varSelector.editText as? AutoCompleteTextView)
 
-        val varadapter = ArrayAdapter(this, R.layout.list_item_alt, variable_charlist)
+        val varadapter = ChoiceAdapter(this, R.layout.list_item_alt, variable_charlist)
         varTV?.setAdapter(varadapter)
 
         varTV?.setOnItemClickListener { parent, view, position, id ->
@@ -454,7 +454,7 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         // The list says what each mode is for, there is no space for that in the closed box
         val titles = keyModes.map { "${it.name}  ${it.title ?: getString(it.titleId)}" }
-        calcModeTV?.setAdapter(ArrayAdapter(this, R.layout.list_item_alt, titles))
+        calcModeTV?.setAdapter(ChoiceAdapter(this, R.layout.list_item_alt, titles))
         calcModeTV?.dropDownWidth = (280 * resources.displayMetrics.density).toInt()
 
         calcModeTV?.setOnItemClickListener { _, _, position, _ ->
@@ -470,7 +470,9 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     // Small phones have little space next to the arrow, and names like 10TH must not break
     private fun fitModeName(name: TextView){
-        name.setSingleLine()
+        // Not setSingleLine(), which sets the text again
+        name.maxLines = 1
+        name.setHorizontallyScrolling(true)
         val size = name.textSize
         name.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             val space = name.width - name.compoundPaddingLeft - name.compoundPaddingRight

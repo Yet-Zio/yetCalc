@@ -5,7 +5,7 @@ import android.content.DialogInterface
 import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.ArrayAdapter
+import yetzio.yetcalc.adapters.ChoiceAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
@@ -260,7 +260,7 @@ private fun showCustomUnitDialog(context: Context, type: UnitType, unit: CustomU
     sizeField.setText(unit?.size)
     offsetField.setText(unit?.offset)
     referenceField.setText(names[reference], false)
-    referenceField.setAdapter(ArrayAdapter(context, R.layout.list_item_unitconv, references.map { names[it] }))
+    referenceField.setAdapter(ChoiceAdapter(context, R.layout.list_item_unitconv, references.map { names[it] }))
     referenceField.setOnItemClickListener { _, _, position, _ ->
         reference = references[position]
         update()
